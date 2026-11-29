@@ -55,6 +55,9 @@ for rep in ["stft", "wpd", "wpds"]:            # Phase-3 G2 (scripts/p3_g2_run.p
         SETFILE[f"{sel}_{rep}"] = "data/interim/g2/features/r{r}_f{k}/rec_features_" + sel + "_" + rep + ".csv"
 for name in ["Wstft_SCq", "Wwpd_SCq", "SCq_only"]:
     SETFILE[f"G2_{name}"] = "data/interim/g2/features/r{r}_f{k}/rec_features_G2_" + name + ".csv"
+for rep in ["stft", "wpd"]:                    # Phase-5 timing (scripts/p5_run.py; docs/PROTOCOL_V4_PREREG.md + P5-A1, P5-A2)
+    for arm in ["P5A", "P5C"] + [f"P5{x}{s}" for x in "BS" for s in [101, 202, 303, 404, 505]]:
+        SETFILE[f"{arm}_{rep}"] = "data/interim/p5/features/r{r}_f{k}/rec_features_" + arm + "_" + rep + ".csv"
 B1_USED = ["b1_entropy_cv", "b1_slope", "b1_Hurst_spectral_mode", "b1_LeftSlope", "b1_RightSlope",
            "b1_LeftTangent", "b1_LeftTangentPoint", "b1_RightTangentPoint"]
 

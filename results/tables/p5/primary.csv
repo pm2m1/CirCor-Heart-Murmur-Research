@@ -1,0 +1,14 @@
+kind,contrast,n_patients,delta,ci95_lo,ci95_hi,ci90_lo,ci90_hi,superiority,equivalence,overall,n_boot_used,folds_A_gt,n_patients_excluded,positives
+primary,Dbar = mean_k AUROC(A) - AUROC(B_k),874,0.1577541095615128,0.1169688750428393,0.1993681134308383,0.12346240819911525,0.19299738902124608,timing effect larger than the margin,equivalence not shown,timing effect larger than the margin,2000.0,,,
+per_seed,A - B101,874,0.12196053213295299,0.0756844476663295,0.17109598769714243,,,,,,,25/25,,
+per_seed,A - B202,874,0.20153530806639608,0.14963056472624164,0.2582867828867827,,,,,,,25/25,,
+per_seed,A - B303,874,0.1417105421807805,0.08715721883080527,0.19598184661305817,,,,,,,25/25,,
+per_seed,A - B404,874,0.17103814155379615,0.12012792567910342,0.22309790765813967,,,,,,,25/25,,
+per_seed,A - B505,874,0.15252602387363856,0.10111996945838217,0.2032457728048452,,,,,,,25/25,,
+leave_one_seed_out,Dbar without seed 101,874,0.16670250391865282,0.12576938979785524,0.2099152660982059,0.1309686853841352,0.2031466813765492,timing effect larger than the margin,equivalence not shown,timing effect larger than the margin,2000.0,,,
+leave_one_seed_out,Dbar without seed 202,874,0.146808809935292,0.10475531527322705,0.18908888810398022,0.11167050473599155,0.18178135273762944,timing effect larger than the margin,equivalence not shown,timing effect larger than the margin,2000.0,,,
+leave_one_seed_out,Dbar without seed 303,874,0.16176500140669592,0.12132703923198662,0.2028261136477232,0.12819375523286228,0.19582356714379998,timing effect larger than the margin,equivalence not shown,timing effect larger than the margin,2000.0,,,
+leave_one_seed_out,Dbar without seed 404,874,0.15443310156344203,0.11273625169292847,0.19658136082847355,0.11892039759659159,0.18994719250535147,timing effect larger than the margin,equivalence not shown,timing effect larger than the margin,2000.0,,,
+leave_one_seed_out,Dbar without seed 505,874,0.1590611309834814,0.11869524112112124,0.20175179902165144,0.12478498248013571,0.1944378591340957,timing effect larger than the margin,equivalence not shown,timing effect larger than the margin,2000.0,,,
+sensitivity_subset,Dbar on subset,865,0.1568716712542959,0.1155031665845231,0.19756371835890646,0.12241106577484293,0.19165388121399723,timing effect larger than the margin,equivalence not shown,timing effect larger than the margin,2000.0,,9.0,179.0
+strict_subset_descriptive,Dbar on subset,846,0.15250324986316366,0.11394205996934306,0.1930732772689454,0.11964788788355644,0.18633596298891617,descriptive,descriptive,descriptive,2000.0,,28.0,174.0

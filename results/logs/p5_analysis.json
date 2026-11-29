@@ -1,0 +1,158 @@
+{
+  "governing": {
+    "tag": "protocol-v4-prereg-a2",
+    "commit": "1023ac64adcc92d95e88399354762c541672a9e0",
+    "lock": "configs/protocol_v4_lock_a2.sha256"
+  },
+  "gate_G_A": [
+    {
+      "rep": "stft",
+      "rows_p5": 8740,
+      "rows_g2": 8740,
+      "matched": 8740,
+      "max_abs_score_diff": 0.0,
+      "max_abs_thr_spec80_diff": 0.0,
+      "max_abs_thr_wacc_diff": 0.0,
+      "pass": true
+    },
+    {
+      "rep": "wpd",
+      "rows_p5": 8740,
+      "rows_g2": 8740,
+      "matched": 8740,
+      "max_abs_score_diff": 0.0,
+      "max_abs_thr_spec80_diff": 0.0,
+      "max_abs_thr_wacc_diff": 0.0,
+      "pass": true
+    }
+  ],
+  "primary": {
+    "clf": "RF",
+    "rep": "stft",
+    "n_patients": 874,
+    "n_boot_used": 2000,
+    "delta_bar": 0.1577541095615128,
+    "ci95": [
+      0.1169688750428393,
+      0.1993681134308383
+    ],
+    "ci90": [
+      0.12346240819911525,
+      0.19299738902124608
+    ],
+    "superiority": "timing effect larger than the margin",
+    "equivalence": "equivalence not shown",
+    "overall": "timing effect larger than the margin"
+  },
+  "per_seed": {
+    "101": {
+      "delta": 0.12196053213295299,
+      "ci95": [
+        0.0756844476663295,
+        0.17109598769714243
+      ],
+      "residual_agreement": 0.09312172042979713,
+      "chance_agreement": 0.29478878317259727
+    },
+    "202": {
+      "delta": 0.20153530806639608,
+      "ci95": [
+        0.14963056472624164,
+        0.2582867828867827
+      ],
+      "residual_agreement": 0.09412445203545063,
+      "chance_agreement": 0.29478878317259727
+    },
+    "303": {
+      "delta": 0.1417105421807805,
+      "ci95": [
+        0.08715721883080527,
+        0.19598184661305817
+      ],
+      "residual_agreement": 0.09330539751539742,
+      "chance_agreement": 0.29478878317259727
+    },
+    "404": {
+      "delta": 0.17103814155379615,
+      "ci95": [
+        0.12012792567910342,
+        0.22309790765813967
+      ],
+      "residual_agreement": 0.09189324175051547,
+      "chance_agreement": 0.29478878317259727
+    },
+    "505": {
+      "delta": 0.15252602387363856,
+      "ci95": [
+        0.10111996945838217,
+        0.2032457728048452
+      ],
+      "residual_agreement": 0.09198746379161955,
+      "chance_agreement": 0.29478878317259727
+    }
+  },
+  "seed_sd": 0.030245528462444497,
+  "seed_range": [
+    0.12196053213295299,
+    0.20153530806639608
+  ],
+  "leave_one_seed_out": [
+    {
+      "dropped": 101,
+      "delta": 0.16670250391865282,
+      "superiority": "timing effect larger than the margin",
+      "equivalence": "equivalence not shown"
+    },
+    {
+      "dropped": 202,
+      "delta": 0.146808809935292,
+      "superiority": "timing effect larger than the margin",
+      "equivalence": "equivalence not shown"
+    },
+    {
+      "dropped": 303,
+      "delta": 0.16176500140669592,
+      "superiority": "timing effect larger than the margin",
+      "equivalence": "equivalence not shown"
+    },
+    {
+      "dropped": 404,
+      "delta": 0.15443310156344203,
+      "superiority": "timing effect larger than the margin",
+      "equivalence": "equivalence not shown"
+    },
+    {
+      "dropped": 505,
+      "delta": 0.1590611309834814,
+      "superiority": "timing effect larger than the margin",
+      "equivalence": "equivalence not shown"
+    }
+  ],
+  "sensitive_to_shift_realization": false,
+  "subset_sensitivity": {
+    "sensitivity_subset": {
+      "n_patients": 865,
+      "n_patients_excluded": 9,
+      "delta": 0.1568716712542959,
+      "ci95_lo": 0.1155031665845231,
+      "ci95_hi": 0.19756371835890646,
+      "ci90_lo": 0.12241106577484293,
+      "ci90_hi": 0.19165388121399723,
+      "superiority": "timing effect larger than the margin",
+      "equivalence": "equivalence not shown",
+      "overall": "timing effect larger than the margin"
+    },
+    "strict_subset_descriptive": {
+      "n_patients": 846,
+      "n_patients_excluded": 28,
+      "delta": 0.15250324986316366,
+      "ci95_lo": 0.11394205996934306,
+      "ci95_hi": 0.1930732772689454,
+      "ci90_lo": 0.11964788788355644,
+      "ci90_hi": 0.18633596298891617,
+      "superiority": "descriptive",
+      "equivalence": "descriptive",
+      "overall": "descriptive"
+    }
+  }
+}
