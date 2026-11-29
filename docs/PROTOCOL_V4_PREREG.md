@@ -230,3 +230,39 @@ files as they were at tag `protocol-v4-prereg`.
    inconclusive. The margin is not changed.
 5. Part-1 report items 3–7 accepted as written (margin provenance, all five B seeds built, 3,007 recordings, G-A checks
    `thr_spec80` and `thr_wacc`, relation to E2 H5d).
+
+### P5-A2 — 2026-11-29, added before any Phase-5 prediction or AUROC exists
+**State when written.** The Part-2 build under P5-A1 was interrupted by the author on purpose. No build process was
+running; no WEKA run, `results/predictions/p5_*` file, analysis script or AUROC existed. The interrupted build had left
+140 recording-level feature files (14 sets × folds r0_f0–r1_f4) in `data/interim/p5/` and a log containing only a
+multiprocessing warning; these were never read and were deleted. The build is rerun from scratch under this
+amendment. Governing lock: `configs/protocol_v4_lock_a2.sha256` (tag `protocol-v4-prereg-a2`); the original and a1
+lock files are unchanged.
+
+1. **Secondary support-preserving control S_k** (sets `P5S<seed>_<rep>`, the same five seeds, stft and wpd):
+   * P = the columns of lab0 (before selection, in time order) whose label is in {1, 2, 4}. S2 (label 3) and zero
+     columns never move.
+   * Rotate the label values along P: `shifted = lab0.copy(); shifted[P] = np.roll(lab0[P], d'_r)`
+     (`phase_shift.rotate_support`).
+   * `d'_r = round(u · T'_r)`; `T'_r` = median number of P-positions per complete cardiac cycle of lab0 (automatic
+     segmentation; complete cycles as for T_r; same fallback rule: fewer than 2 complete cycles → median T'_r of the
+     training-patient recordings of the same (r, k)); `u ~ Uniform(0.2, 0.8)`, one draw from
+     `np.random.default_rng(zlib.crc32(f"p5s:{seed}:{rec_id}".encode()))`.
+   * Then the E4q mask, then `aligned_stats`. Eligibility comes from Arm A, as for B.
+   * Hard failures, for every recording, fold, representation and seed: the effective feature support (valid selected
+     columns with label in {1, 2, 4}) differs from Arm A's; a zero-column S1, systole or diastole phase; a non-finite
+     feature value (the non-finite check also applies to B_k and C).
+   * S_k is **not a literal temporal shift**: S2 columns stay where they are while the S1/systole/diastole values
+     rotate past them, so the phase order across an S2 gap is not preserved. Unlike B_k, S_k feeds exactly the same
+     columns (identical audio) into the statistics as A; only their grouping into S1, systole and diastole changes.
+2. **Analysis (secondary, descriptive; same joint subject bootstrap, 2000 resamples, seed 2; 95 % CIs; no labels —
+   decision labels exist only for the primary):** A − S̄ = phase-grouping component; S̄ − B̄ = S2-location component;
+   per-seed A − S_k and S_k − B_k (same seed number). S̄ = mean of the S_k AUROCs (no score averaging). RF and SMO,
+   stft and wpd. The S sets are added to the WEKA run list.
+3. **Effective-support audit** (`results/tables/p5/support_audit.csv`), for every recording, fold, representation and
+   seed: selected column count; effective support count for A, B_k and S_k; intersection, union and Jaccard of A vs
+   B_k; valid selected S1/systole/diastole counts for B_k and S_k (A's are in `phase_counts.csv`). Summarised in
+   `docs/P5_RESULTS.md`. Log tables larger than 50 MB are committed gzip-compressed (`.csv.gz`, identical content).
+4. **Interpretation (added to 1.4).** Inference is conditional on the frozen folds, the fitted models, Arm-A
+   eligibility and the five prespecified shift realizations (B and S); the subject bootstrap does not cover model
+   retraining or shift-generator randomness.

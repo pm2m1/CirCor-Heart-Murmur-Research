@@ -46,6 +46,13 @@
       "labels": "Arm-A labels -> pooled_features on the valid columns with label in {1,2,4} (the columns Arm A uses; S2 excluded, P5-A1) (coverage inherited from A)",
       "prefix": "{rep}C",
       "features_per_recording": 17
+    },
+    "S": {
+      "set": "P5S{seed}_{rep}",
+      "labels": "lab0 -> rotate label values along the positions with label in {1,2,4} by d'_r (S2 and zeros fixed) -> E4q mask -> aligned_stats (coverage inherited from A)",
+      "prefix": "{rep}A",
+      "features_per_recording": 34,
+      "role": "secondary, descriptive"
     }
   },
   "shift": {
@@ -94,7 +101,33 @@
     "script": "scripts/06_run_patient_level_weka.py",
     "tag": "p5",
     "feature_root": "data/interim/p5/features",
-    "njvm": 8
+    "njvm": 8,
+    "sets": [
+      "P5A_stft",
+      "P5A_wpd",
+      "P5B101_stft",
+      "P5B101_wpd",
+      "P5B202_stft",
+      "P5B202_wpd",
+      "P5B303_stft",
+      "P5B303_wpd",
+      "P5B404_stft",
+      "P5B404_wpd",
+      "P5B505_stft",
+      "P5B505_wpd",
+      "P5S101_stft",
+      "P5S101_wpd",
+      "P5S202_stft",
+      "P5S202_wpd",
+      "P5S303_stft",
+      "P5S303_wpd",
+      "P5S404_stft",
+      "P5S404_wpd",
+      "P5S505_stft",
+      "P5S505_wpd",
+      "P5C_stft",
+      "P5C_wpd"
+    ]
   },
   "estimand": {
     "primary": "Dbar = (1/K) * sum_k [AUROC(A) - AUROC(B_k)], RF, stft",
@@ -167,11 +200,12 @@
     "shift_log": "results/tables/p5/shift_log.csv",
     "build_folds": "results/logs/p5_build_folds.csv",
     "predictions": "results/predictions/p5_predictions.csv",
-    "tables": "results/tables/p5/{gate,auroc,primary,secondary,agreement,phase_counts_summary}.csv",
+    "tables": "results/tables/p5/{gate,auroc,primary,secondary,agreement,phase_counts_summary,support_audit_summary}.csv",
     "analysis_json": "results/logs/p5_analysis.json",
     "results_doc": "docs/P5_RESULTS.md",
     "figure": "results/figures/p5_primary.png",
-    "phase_counts": "results/tables/p5/phase_counts.csv"
+    "phase_counts": "results/tables/p5/phase_counts.csv",
+    "support_audit": "results/tables/p5/support_audit.csv"
   },
   "lock_files": [
     "docs/PROTOCOL_V4_PREREG.md",
@@ -180,10 +214,13 @@
     "tests/test_p5_shift.py"
   ],
   "governing": {
-    "amendment": "P5-A1",
-    "lock_file": "configs/protocol_v4_lock_a1.sha256",
-    "tag": "protocol-v4-prereg-a1",
-    "original_lock_file": "configs/protocol_v4_lock.sha256 (unchanged; verifies at tag protocol-v4-prereg)"
+    "amendment": "P5-A2",
+    "lock_file": "configs/protocol_v4_lock_a2.sha256",
+    "tag": "protocol-v4-prereg-a2",
+    "earlier_lock_files": [
+      "configs/protocol_v4_lock.sha256 (verifies at tag protocol-v4-prereg)",
+      "configs/protocol_v4_lock_a1.sha256 (verifies at tag protocol-v4-prereg-a1)"
+    ]
   },
   "phase_counts": {
     "file": "results/tables/p5/phase_counts.csv",
@@ -197,6 +234,44 @@
     "bootstrap": "subject_bootstrap on the subset, n_boot 2000, seed 2"
   },
   "amendments": [
-    "P5-A1 (2026-11-29): coverage rule accepted + phase_counts log + subset sensitivity; Arm C uses labels {1,2,4}; S2 interpretation note; equivalence feasibility note; all five B seeds built"
-  ]
+    "P5-A1 (2026-11-29): coverage rule accepted + phase_counts log + subset sensitivity; Arm C uses labels {1,2,4}; S2 interpretation note; equivalence feasibility note; all five B seeds built",
+    "P5-A2 (2026-11-29): secondary support-preserving control S_k; A - Sbar and Sbar - Bbar components; effective-support audit; inference-scope statement; partial interrupted build (features only, no prediction or AUROC) deleted"
+  ],
+  "shift_S": {
+    "seeds": "same as shift.seeds",
+    "u_range": [
+      0.2,
+      0.8
+    ],
+    "rng": "numpy.random.default_rng(zlib.crc32(f'p5s:{seed}:{rec_id}'.encode())).uniform(*u_range), one draw",
+    "offset": "d'_r = round(u * T'_r) positions along P (Python round)",
+    "T_prime_r": "median number of {1,2,4} positions per complete cycle of lab0",
+    "min_complete_cycles": 2,
+    "fallback": "median T'_r of the training-patient recordings of the same (repeat, outer fold) with >= 2 complete cycles",
+    "offset_bound_tolerance_positions": 1
+  },
+  "secondary_S": {
+    "A_minus_Sbar": "phase-grouping component",
+    "Sbar_minus_Bbar": "S2-location component",
+    "per_seed": [
+      "A - S_k",
+      "S_k - B_k (same seed number)"
+    ],
+    "Sbar": "mean of the S_k AUROCs, no score averaging",
+    "bootstrap": "the same joint subject resamples (2000, seed 2)",
+    "ci": 95,
+    "labels": "none (descriptive)"
+  },
+  "support_audit": {
+    "file": "results/tables/p5/support_audit.csv",
+    "per": "recording, (repeat, outer fold), rep, seed",
+    "columns": "selected columns; effective support (valid selected {1,2,4}) for A, B_k, S_k; |A∩B_k|, |A∪B_k|, Jaccard(A,B_k); valid selected S1/systole/diastole counts for B_k and S_k (A in phase_counts.csv)"
+  },
+  "hard_failures_extra": [
+    "S_k effective support differs from A's (any recording, fold, rep, seed)",
+    "zero valid selected S1, systole or diastole columns in B_k or S_k for a recording with A features",
+    "non-finite feature value in B_k, S_k or C"
+  ],
+  "large_log_rule": "a log table larger than 50 MB is committed gzip-compressed with the same name plus .gz (identical content)",
+  "inference_scope": "conditional on the frozen folds, the fitted models, Arm-A eligibility and the five prespecified shift realizations (B and S); the subject bootstrap does not cover model retraining or shift-generator randomness"
 }

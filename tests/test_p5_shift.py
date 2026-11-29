@@ -135,3 +135,45 @@ def test_phase_counts():
     E[:, 0] = np.nan
     lab = np.r_[1, 1, 2, 2, 2, 3, 4, 4, 4, 4, np.zeros(20, int)]
     assert P.phase_counts(E, lab) == (1, 3, 4)
+
+
+# ---- P5-A2: support-preserving control S_k
+def test_rotate_support_keeps_s2_zeros_and_multiset():
+    lab0 = with_gaps()
+    for d in [1, 9, 29, 58, 300]:
+        s = P.rotate_support(lab0, d)
+        assert np.array_equal(s == 0, lab0 == 0)                   # zero columns (outside and internal gaps) fixed
+        assert np.array_equal(s == 3, lab0 == 3)                   # S2 columns fixed
+        assert np.array_equal(np.isin(s, (1, 2, 4)), np.isin(lab0, (1, 2, 4)))
+        assert sorted(s[s > 0]) == sorted(lab0[lab0 > 0])
+    assert not np.array_equal(P.rotate_support(lab0, 29), lab0)
+
+
+def test_rotate_support_effective_support_identical_to_a():
+    rng = np.random.default_rng(5)
+    lab0 = with_gaps()
+    E = rng.random((16, lab0.size)) + 0.1
+    E[:, :2] = np.nan
+    E[:, -3:] = np.nan
+    mask = np.zeros(lab0.size, bool)
+    mask[30:140] = mask[170:330] = True
+    a = P.apply_mask(lab0, mask)
+    sup_a = P.effective_support(E, a)
+    for d in [3, 17, 41]:
+        s = P.apply_mask(P.rotate_support(lab0, d), mask)
+        assert np.array_equal(P.effective_support(E, s), sup_a)
+        # the temporal shift B_k does NOT in general keep the effective support (S2 moves)
+    b = P.apply_mask(P.shift_labels(lab0, 17), mask)
+    assert not np.array_equal(P.effective_support(E, b), sup_a)
+
+
+def test_support_cycle_counts_and_s_offset():
+    lab = with_gaps()
+    assert np.all(P.support_cycle_counts(lab) == 58)              # 8 + 20 + 30 per complete 65-column cycle
+    assert P.median_support_cycle(lab) == 58.0
+    assert P.median_support_cycle(cycles(2)) is None
+    for seed in SEEDS:
+        d = P.offset(seed, "13918_AV", 58.0, tag="p5s")
+        assert d == P.offset(seed, "13918_AV", 58.0, tag="p5s")
+        assert 0.2 * 58 - 1 <= d <= 0.8 * 58 + 1
+    assert P.draw_u(101, "13918_AV", tag="p5s") != P.draw_u(101, "13918_AV")   # S and B draws are distinct

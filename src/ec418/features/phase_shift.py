@@ -9,6 +9,11 @@ Arm B_k  zero-preserving circular shift of the label VALUES along the labelled p
 Arm C    the columns Arm A uses (labels 1, 2, 4 inside the selection; not S2) pooled as one segment
          (phase identities removed; amendment P5-A1).
 
+Arm S_k  (P5-A2) support-preserving control: rotate the label VALUES along the lab0 positions with label in {1, 2, 4}
+         (S2 and zero columns never move) by d'_r = round(u * T'_r), u from crc32("p5s:<seed>:<rec_id>"),
+         T'_r = median number of {1,2,4} positions per complete cycle; then the mask; then aligned_stats.
+         Not a literal temporal shift; phase order across an S2 gap is not preserved.
+
 Missingness (pre-registered): the coverage minimum of ``aligned_features`` is applied once, to Arm A.
 B_k and C have features exactly for the recordings (and representation) where A has features.
 """
@@ -49,19 +54,50 @@ def median_cycle_cols(lab: np.ndarray, min_cycles: int = 2) -> float | None:
     return float(np.median(c)) if c.size >= min_cycles else None
 
 
+def support_cycle_counts(lab: np.ndarray, labels=ARM_A_LABELS) -> np.ndarray:
+    """Per complete cycle (as in cycle_lengths): number of positions whose label is in ``labels``."""
+    lab = np.asarray(lab)
+    s, _, v = runs(lab)
+    out = [np.isin(lab[s[i]:s[i + 4]], labels).sum() for i in range(len(v) - 4)
+           if tuple(v[i:i + 4]) == CYCLE and v[i + 4] == 1]
+    return np.asarray(out, dtype=float)
+
+
+def median_support_cycle(lab: np.ndarray, min_cycles: int = 2) -> float | None:
+    """T'_r: median number of {1,2,4} positions per complete cycle, or None if fewer than ``min_cycles`` cycles."""
+    c = support_cycle_counts(lab)
+    return float(np.median(c)) if c.size >= min_cycles else None
+
+
+def rotate_support(lab0: np.ndarray, d: int, labels=ARM_A_LABELS) -> np.ndarray:
+    """S_k: rotate the label values along the positions whose label is in ``labels``; all other positions
+    (S2 and unlabelled) keep their value."""
+    lab0 = np.asarray(lab0)
+    pos = np.flatnonzero(np.isin(lab0, labels))
+    out = lab0.copy()
+    out[pos] = np.roll(lab0[pos], d)
+    return out
+
+
+def effective_support(E: np.ndarray, labels: np.ndarray, phases=ARM_A_LABELS) -> np.ndarray:
+    """Boolean column mask of the columns that enter the aligned statistics: valid and label in {1,2,4}."""
+    return np.isin(np.asarray(labels), phases) & ~np.isnan(E).any(axis=0)
+
+
 def internal_zeros(lab: np.ndarray) -> int:
     """Number of unlabelled columns strictly between the first and the last labelled column."""
     idx = np.flatnonzero(lab)
     return 0 if idx.size == 0 else int((np.asarray(lab)[idx[0]:idx[-1] + 1] == 0).sum())
 
 
-def draw_u(seed: int, rec_id: str, u_range=(0.2, 0.8)) -> float:
-    return float(np.random.default_rng(zlib.crc32(f"p5:{seed}:{rec_id}".encode())).uniform(*u_range))
+def draw_u(seed: int, rec_id: str, u_range=(0.2, 0.8), tag: str = "p5") -> float:
+    """One uniform draw from default_rng(crc32(f"{tag}:{seed}:{rec_id}")); tag "p5" for B_k, "p5s" for S_k."""
+    return float(np.random.default_rng(zlib.crc32(f"{tag}:{seed}:{rec_id}".encode())).uniform(*u_range))
 
 
-def offset(seed: int, rec_id: str, t_r: float, u_range=(0.2, 0.8)) -> int:
-    """d_r = round(u * T_r) labelled positions (Python round; ties have probability 0)."""
-    return int(round(draw_u(seed, rec_id, u_range) * t_r))
+def offset(seed: int, rec_id: str, t_r: float, u_range=(0.2, 0.8), tag: str = "p5") -> int:
+    """d_r = round(u * T_r) positions (Python round; ties have probability 0)."""
+    return int(round(draw_u(seed, rec_id, u_range, tag) * t_r))
 
 
 def shift_labels(lab0: np.ndarray, d: int) -> np.ndarray:
