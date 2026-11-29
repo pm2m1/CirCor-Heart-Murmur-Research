@@ -1,8 +1,10 @@
 """Phase 5 analysis (docs/PROTOCOL_V4_PREREG.md section 1.4 + amendments P5-A1, P5-A2). RF decides, SMO descriptive.
 
-Starts by verifying the governing lock (configs/protocol_v4_lock_a2.sha256) and reading every parameter from
-configs/protocol_v4.json. Gate G-A first (P5A_<rep> == E4q_<rep> of results/predictions/p3_g2_predictions.csv): if it
-fails, only results/tables/p5/gate.csv is written and the script exits without computing any other number.
+Starts by verifying the governing lock (configs/protocol_v4_lock_a2.sha256) and reading the parameters, input and
+output paths and the large-log (.gz) rule from configs/protocol_v4.json; fails if the governing tag cannot be resolved.
+Gate G-A first (P5A_<rep> == E4q_<rep> of results/predictions/p3_g2_predictions.csv: same rows, no missing values, no
+duplicate keys, same y, scores and thresholds): if it fails, only results/tables/p5/gate.csv is written and the script
+exits without computing any other number. Any non-finite bootstrap value is a hard failure.
 
 AUROC: patient scores averaged over the 5 repeats, roc_auc_score. One joint subject bootstrap per (clf, rep)
 (ec418.evaluation.metrics.subject_bootstrap, 2000 resamples, seed 2) evaluates A, all B_k, all S_k and C on the same
@@ -16,6 +18,7 @@ usage: .venv/bin/python scripts/p5_analyze.py
 import hashlib
 import json
 import os
+import re
 import subprocess
 
 import numpy as np
@@ -44,7 +47,21 @@ SL = CFG["decision"]["superiority_labels"]
 EQ = CFG["decision"]["equivalence"]
 KEY = ["patient_id", "subject_id", "y"]
 GOV = CFG["governing"]
-GOV_COMMIT = subprocess.run(["git", "rev-parse", GOV["tag"] + "^{commit}"], capture_output=True, text=True).stdout.strip()
+_gc = subprocess.run(["git", "rev-parse", GOV["tag"] + "^{commit}"], capture_output=True, text=True)
+GOV_COMMIT = _gc.stdout.strip()
+if _gc.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", GOV_COMMIT):
+    raise SystemExit(f"cannot resolve governing tag {GOV['tag']!r} to a commit (git: {_gc.stderr.strip()!r})")
+
+
+def large_log_path(path):
+    """The JSON's large_log_rule: a table above the limit is stored as <path>.gz. Exactly one of the two must exist."""
+    m = re.search(r"plus (\.gz)\b", CFG["large_log_rule"])
+    if not m:
+        raise SystemExit(f"cannot parse large_log_rule: {CFG['large_log_rule']!r}")
+    have = [p for p in (path, path + m.group(1)) if os.path.exists(p)]
+    if len(have) != 1:
+        raise SystemExit(f"expected exactly one of {path} / {path + m.group(1)}, found {have}")
+    return have[0]
 
 pred = pd.read_csv(CFG["outputs"]["predictions"])
 g2 = pd.read_csv(CFG["data"]["g2_predictions"])
@@ -54,13 +71,22 @@ gate_rows = []
 for rep in REPS:
     a = pred[pred.set == f"P5A_{rep}"]
     b = g2[g2.set == f"E4q_{rep}"]
-    J = a.merge(b, on=["patient_id", "clf", "repeat", "fold"], suffixes=("_p5", "_g2"))
+    gkey = ["patient_id", "clf", "repeat", "fold"]
+    vcols = ["y", "score"] + GA["thr_columns"]
+    J = a.merge(b, on=gkey, suffixes=("_p5", "_g2"))
     g = dict(rep=rep, rows_p5=len(a), rows_g2=len(b), matched=len(J),
              max_abs_score_diff=float((J.score_p5 - J.score_g2).abs().max()))
     for c in GA["thr_columns"]:
         g[f"max_abs_{c}_diff"] = float((J[f"{c}_p5"] - J[f"{c}_g2"]).abs().max())
-    g["pass"] = bool(g["matched"] == g["rows_p5"] == g["rows_g2"] and g["max_abs_score_diff"] < GA["max_abs_score_diff_lt"]
+    # hard conditions not shown as columns (gate.csv layout unchanged): no missing value, no duplicate key, same y
+    strict = {"no missing value": not (a[gkey + vcols].isna().any().any() or b[gkey + vcols].isna().any().any()),
+              "no duplicate key": not (a.duplicated(gkey).any() or b.duplicated(gkey).any()),
+              "y identical": len(J) > 0 and bool((J.y_p5 == J.y_g2).all())}
+    g["pass"] = bool(all(strict.values()) and g["matched"] == g["rows_p5"] == g["rows_g2"]
+                     and g["max_abs_score_diff"] < GA["max_abs_score_diff_lt"]
                      and all(g[f"max_abs_{c}_diff"] < GA["max_abs_thr_diff_lt"] for c in GA["thr_columns"]))
+    if not all(strict.values()):
+        print(f"G-A {rep}: failed conditions:", [k for k, v in strict.items() if not v])
     gate_rows.append(g)
 G = pd.DataFrame(gate_rows)
 G.to_csv(f"{T}/gate.csv", index=False)
@@ -104,6 +130,9 @@ def boot(W):
 
 
 def ci(v, q):
+    v = np.asarray(v, float)
+    if v.size == 0 or not np.isfinite(v).all():
+        raise SystemExit("missing or non-finite bootstrap value: no CI is reported")
     return float(np.percentile(v, q[0])), float(np.percentile(v, q[1]))
 
 
@@ -253,12 +282,19 @@ AG = pd.concat([st.groupby(["seed", "murmur"]).agg(n=("rec_id", "size"), residua
 AG.to_csv(f"{T}/agreement.csv", index=False)
 
 # ---- support audit summary (P5-A2 item 3)
-SA = pd.read_csv(CFG["outputs"]["support_audit"] + ".gz")
+SA = pd.read_csv(large_log_path(CFG["outputs"]["support_audit"]))
+# S_support_identical_to_A compares column SETS: the build compares S's and A's effective-support column sets in every
+# (recording, rep, seed) row (hard failure otherwise) and logs how many rows it compared; require that every row of the
+# support audit was compared and every fold passed, in addition to equal column counts.
+BF = pd.read_csv(CFG["outputs"]["build_folds"])
+if "n_S_support_set_compared" not in BF.columns:
+    raise SystemExit(f"{CFG['outputs']['build_folds']} has no set-level S support check (rebuild with scripts/p5_run.py)")
+S_SET_OK = bool(BF.invariants_pass.all() and int(BF.n_S_support_set_compared.sum()) == len(SA))
 sa_rows = []
 for (rep, seed), d in SA.groupby(["rep", "seed"]):
     e = d[d.A_has_features]
     sa_rows.append(dict(rep=rep, seed=seed, rows=len(d), rows_with_A_features=len(e),
-                        S_support_identical_to_A=bool((d.sup_S == d.sup_A).all()),
+                        S_support_identical_to_A=S_SET_OK and bool((d.sup_S == d.sup_A).all()),
                         n_selected_median=float(e.n_selected.median()), sup_A_median=float(e.sup_A.median()),
                         sup_B_median=float(e.sup_B.median()), share_sup_B_ne_A=float((e.sup_B != e.sup_A).mean()),
                         jaccard_AB_mean=float(e.jaccard_AB.mean()), jaccard_AB_p05=float(e.jaccard_AB.quantile(0.05)),
