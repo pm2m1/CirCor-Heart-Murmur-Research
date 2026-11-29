@@ -90,8 +90,11 @@ columns were added to the shift log for this description; they are not pre-regis
 
 ## Coverage (P5-A1) and effective-support audit (P5-A2)
 * Recordings with A features that fall below 40/40/10 under some B_k (counted with `phase_counts`): 133 of 74,654
-  recording-fold rows (0.18 %); 31 of 14,938 outer-test rows (0.21 %); per seed 62–86 (all rows), 15–22 (test). The
-  counts are identical for stft and wpd.
+  recording-fold rows (0.18 %); 31 of 14,938 outer-test rows (0.21 %); per seed 62–86 (all rows), 15–22 (test). Among
+  recordings with A features these below-minimum counts are identical for stft and wpd: the pass/fail flags differ
+  between the representations in only 14 rows, all without A features. (The per-phase column counts themselves differ
+  in 20,037 of 75,175 rows, 19,818 of them with A features, because the STFT map has NaN edge columns and the WPD map
+  none; no such difference changes a pass/fail flag in a row with A features.)
 * Effective support (valid selected columns with label 1, 2 or 4; rows with A features): median 1,500 selected columns,
   A 1,192 (stft) / 1,193 (wpd), B_k 1,189–1,190. B_k's support differs from A's in 96 % of rows; Jaccard(A, B_k) mean
   0.629, median 0.633, 5th percentile 0.483, minimum 0.422 (all seeds and both representations alike). S_k's support
@@ -134,3 +137,7 @@ right, Δ̄ with 95 % (thin) and 90 % (thick) CI against the ±0.03 band, per-se
 5. The figure also shows the S_k arms (not required by the prompt). After the first render, the y-axis headroom was
    increased so the arm labels do not overlap A's interval; the tables were byte-identical on the re-run.
 6. `scripts/06_run_patient_level_weka.py`: only the `P5*` feature-file entries were added.
+
+**Independent audit (2026-11-29):** clean; every result reproduces byte-for-byte and none of the 19 findings changes a
+number or label. Findings, resolutions and the verification of the post-results code hardening are in
+[`P5_AUDIT.md`](P5_AUDIT.md).
