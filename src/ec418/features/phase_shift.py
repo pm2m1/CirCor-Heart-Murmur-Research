@@ -6,7 +6,8 @@ Arm A    correct automatic labels, E4q selection mask, ``aligned_features`` (= G
 Arm B_k  zero-preserving circular shift of the label VALUES along the labelled positions of the
          unmasked labels (lab0), offset d_r = round(u * T_r) positions, u ~ U(0.2, 0.8) drawn from
          default_rng(crc32("p5:<seed>:<rec_id>")); then the same mask; then the same statistics.
-Arm C    the same selected-and-labelled columns as Arm A pooled as one segment (phase identities removed).
+Arm C    the columns Arm A uses (labels 1, 2, 4 inside the selection; not S2) pooled as one segment
+         (phase identities removed; amendment P5-A1).
 
 Missingness (pre-registered): the coverage minimum of ``aligned_features`` is applied once, to Arm A.
 B_k and C have features exactly for the recordings (and representation) where A has features.
@@ -20,6 +21,7 @@ import numpy as np
 from .extract import EPS, _entropy
 
 CYCLE = (1, 2, 3, 4)
+ARM_A_LABELS = (1, 2, 4)          # S1, systole, diastole: the columns aligned_features uses
 
 
 def runs(lab: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -112,10 +114,11 @@ def aligned_stats(E: np.ndarray, labels: np.ndarray, prefix: str) -> dict:
 
 
 def pooled_features(E: np.ndarray, labels: np.ndarray, prefix: str) -> dict:
-    """Arm C: phase identities removed. Pool every valid column with label in {1,2,3,4}:
+    """Arm C: phase identities removed. Pool every valid column with label in {1, 2, 4} (the columns Arm A uses;
+    S2 = 3 excluded, amendment P5-A1):
     e_b = mean band energy + EPS; <prefix>_poolrel<b> = log(e_b / sum_b e_b) (nb features);
     <prefix>_pool_entropy = spectral entropy of e (1 feature). Raises ValueError if the support is empty."""
-    sup = (np.asarray(labels) != 0) & ~np.isnan(E).any(axis=0)
+    sup = np.isin(np.asarray(labels), ARM_A_LABELS) & ~np.isnan(E).any(axis=0)
     if not sup.any():
         raise ValueError("empty support")
     e = E[:, sup].mean(axis=1) + EPS
@@ -123,3 +126,9 @@ def pooled_features(E: np.ndarray, labels: np.ndarray, prefix: str) -> dict:
     f = {f"{prefix}_poolrel{b:02d}": float(np.log(e[b] / tot)) for b in range(E.shape[0])}
     f[f"{prefix}_pool_entropy"] = _entropy(e)
     return f
+
+
+def phase_counts(E: np.ndarray, labels: np.ndarray) -> tuple[int, int, int]:
+    """Valid selected columns per phase (S1, systole, diastole), as counted by the aligned_features coverage minimum."""
+    valid = ~np.isnan(E).any(axis=0)
+    return tuple(int(((labels == s) & valid).sum()) for s in (1, 2, 4))

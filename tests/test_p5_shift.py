@@ -112,13 +112,26 @@ def test_aligned_stats_equals_aligned_features_when_covered():
 
 def test_pooled_features():
     rng = np.random.default_rng(1)
-    E = rng.random((16, 300)) + 0.1
     lab = np.r_[np.zeros(20, int), cycles(4)]
-    E = E[:, :lab.size]
+    E = rng.random((16, lab.size)) + 0.1
     f = P.pooled_features(E, lab, "stftC")
     assert len(f) == 17
     assert np.isclose(sum(np.exp(f[f"stftC_poolrel{b:02d}"]) for b in range(16)), 1.0)
-    # phase identities removed: relabelling the same support gives identical features
-    assert P.pooled_features(E, P.shift_labels(lab, 17), "stftC") == f
+    # only the columns Arm A uses (S1, systole, diastole) enter; S2 and unlabelled columns do not (P5-A1)
+    E2 = E.copy()
+    E2[:, (lab == 3) | (lab == 0)] *= 50.0
+    assert P.pooled_features(E2, lab, "stftC") == f
+    # phase identities removed: permuting labels among the S1/systole/diastole columns gives identical features
+    lab_p = lab.copy()
+    i = np.flatnonzero(np.isin(lab, (1, 2, 4)))
+    lab_p[i] = np.random.default_rng(3).permutation(lab[i])
+    assert P.pooled_features(E, lab_p, "stftC") == f
     with pytest.raises(ValueError):
-        P.pooled_features(E, np.zeros(lab.size, int), "stftC")
+        P.pooled_features(E, np.where(lab > 0, 3, 0), "stftC")     # S2 only -> empty support
+
+
+def test_phase_counts():
+    E = np.ones((16, 30))
+    E[:, 0] = np.nan
+    lab = np.r_[1, 1, 2, 2, 2, 3, 4, 4, 4, 4, np.zeros(20, int)]
+    assert P.phase_counts(E, lab) == (1, 3, 4)

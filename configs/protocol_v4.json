@@ -1,7 +1,12 @@
 {
   "protocol": "PROTOCOL_V4_PREREG (Phase 5: does correct cardiac-phase timing matter?)",
   "prereg_doc": "docs/PROTOCOL_V4_PREREG.md",
-  "base": {"branch": "phase5-timing", "parent_commit": "4966715", "parent_branch": "phase4-writeup", "descends_from_tag": "phase3-results"},
+  "base": {
+    "branch": "phase5-timing",
+    "parent_commit": "4966715",
+    "parent_branch": "phase4-writeup",
+    "descends_from_tag": "phase3-results"
+  },
   "data": {
     "raw": "data/raw/circor_training_data",
     "hsmm_cache": "data/interim/e1b/springer",
@@ -24,14 +29,38 @@
     "omp_num_threads": 1
   },
   "arms": {
-    "A": {"set": "P5A_{rep}", "labels": "lab0 -> E4q mask -> aligned_features (with coverage minimum)", "prefix": "{rep}A", "features_per_recording": 34},
-    "B": {"set": "P5B{seed}_{rep}", "labels": "lab0 -> zero-preserving shift by d_r -> E4q mask -> aligned_stats (same 34 statistics, coverage inherited from A)", "prefix": "{rep}A", "features_per_recording": 34},
-    "C": {"set": "P5C_{rep}", "labels": "Arm-A labels -> pooled_features on all valid columns with label in {1,2,3,4} (coverage inherited from A)", "prefix": "{rep}C", "features_per_recording": 17}
+    "A": {
+      "set": "P5A_{rep}",
+      "labels": "lab0 -> E4q mask -> aligned_features (with coverage minimum)",
+      "prefix": "{rep}A",
+      "features_per_recording": 34
+    },
+    "B": {
+      "set": "P5B{seed}_{rep}",
+      "labels": "lab0 -> zero-preserving shift by d_r -> E4q mask -> aligned_stats (same 34 statistics, coverage inherited from A)",
+      "prefix": "{rep}A",
+      "features_per_recording": 34
+    },
+    "C": {
+      "set": "P5C_{rep}",
+      "labels": "Arm-A labels -> pooled_features on the valid columns with label in {1,2,4} (the columns Arm A uses; S2 excluded, P5-A1) (coverage inherited from A)",
+      "prefix": "{rep}C",
+      "features_per_recording": 17
+    }
   },
   "shift": {
     "K": 5,
-    "seeds": [101, 202, 303, 404, 505],
-    "u_range": [0.2, 0.8],
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "u_range": [
+      0.2,
+      0.8
+    ],
     "rng": "numpy.random.default_rng(zlib.crc32(f'p5:{seed}:{rec_id}'.encode())).uniform(*u_range), one draw",
     "offset": "d_r = round(u * T_r) labelled positions (Python round)",
     "T_r": "median complete-cycle length in columns of lab0 (automatic segmentation, before masking)",
@@ -42,18 +71,51 @@
   "coverage": {
     "applied_to": "A only (aligned_features minimum: systole >= 40, diastole >= 40, S1 >= 10 valid selected columns)",
     "B_and_C": "features iff A has features (per recording and representation)",
-    "hard_failure": "a B_k recording with A features but zero valid S1, systole or diastole columns"
+    "hard_failure": "a B_k recording with A features but zero valid selected S1, systole or diastole columns",
+    "minimum": {
+      "systole": 40,
+      "diastole": 40,
+      "s1": 10
+    }
   },
-  "representations": {"primary": "stft", "secondary": ["wpd"]},
-  "classifiers": {"decides": "RF", "descriptive": ["SMO"]},
-  "weka": {"script": "scripts/06_run_patient_level_weka.py", "tag": "p5", "feature_root": "data/interim/p5/features", "njvm": 8},
+  "representations": {
+    "primary": "stft",
+    "secondary": [
+      "wpd"
+    ]
+  },
+  "classifiers": {
+    "decides": "RF",
+    "descriptive": [
+      "SMO"
+    ]
+  },
+  "weka": {
+    "script": "scripts/06_run_patient_level_weka.py",
+    "tag": "p5",
+    "feature_root": "data/interim/p5/features",
+    "njvm": 8
+  },
   "estimand": {
     "primary": "Dbar = (1/K) * sum_k [AUROC(A) - AUROC(B_k)], RF, stft",
     "auroc": "repeat-averaged patient-level scores (mean over the 5 repeats per patient), as scripts/p3_g2_analyze.py",
     "no_score_averaging_over_seeds": true
   },
-  "bootstrap": {"function": "ec418.evaluation.metrics.subject_bootstrap", "group": "subject_id", "n_boot": 2000, "seed": 2,
-                "joint": "one subject resample per iteration applied to A, all B_k and C", "ci95": [2.5, 97.5], "ci90": [5.0, 95.0]},
+  "bootstrap": {
+    "function": "ec418.evaluation.metrics.subject_bootstrap",
+    "group": "subject_id",
+    "n_boot": 2000,
+    "seed": 2,
+    "joint": "one subject resample per iteration applied to A, all B_k and C",
+    "ci95": [
+      2.5,
+      97.5
+    ],
+    "ci90": [
+      5.0,
+      95.0
+    ]
+  },
   "margin": 0.03,
   "decision": {
     "superiority_ci": 95,
@@ -63,15 +125,41 @@
       "upper_lt_0": "misaligned phases score higher — no timing benefit; investigate",
       "otherwise": "no significant difference"
     },
-    "equivalence": {"method": "TOST alpha 0.05 via 90% CI", "inside": "practically equivalent within ±0.03", "outside": "equivalence not shown"},
+    "equivalence": {
+      "method": "TOST alpha 0.05 via 90% CI",
+      "inside": "practically equivalent within ±0.03",
+      "outside": "equivalence not shown"
+    },
     "overall_inconclusive": "neither one of the first three superiority labels nor equivalence applies"
   },
-  "seed_sensitivity": ["Delta_k with 95% CI", "SD and range of Delta_k", "residual phase agreement per seed", "leave-one-seed-out Dbar labels"],
-  "secondary": ["A - C", "Bbar - C (Bbar = mean of B_k AUROCs, no score averaging)", "same for wpd", "SMO for all", "folds with A > B_k out of 25", "residual vs chance agreement by murmur class"],
+  "seed_sensitivity": [
+    "Delta_k with 95% CI",
+    "SD and range of Delta_k",
+    "residual phase agreement per seed",
+    "leave-one-seed-out Dbar labels"
+  ],
+  "secondary": [
+    "A - C",
+    "Bbar - C (Bbar = mean of B_k AUROCs, no score averaging)",
+    "same for wpd",
+    "SMO for all",
+    "folds with A > B_k out of 25",
+    "residual vs chance agreement by murmur class"
+  ],
   "gates": {
-    "G1": {"what": "detector parameters equal results/logs/e4_models/r<r>_f<k>.json", "max_abs_diff_lt": 1e-8},
-    "G_A": {"what": "P5A_stft/P5A_wpd predictions equal E4q_stft/E4q_wpd rows of p3_g2_predictions.csv (RF and SMO; same rows)",
-            "max_abs_score_diff_lt": 1e-9, "max_abs_thr_diff_lt": 1e-9, "thr_columns": ["thr_spec80", "thr_wacc"]},
+    "G1": {
+      "what": "detector parameters equal results/logs/e4_models/r<r>_f<k>.json",
+      "max_abs_diff_lt": 1e-08
+    },
+    "G_A": {
+      "what": "P5A_stft/P5A_wpd predictions equal E4q_stft/E4q_wpd rows of p3_g2_predictions.csv (RF and SMO; same rows)",
+      "max_abs_score_diff_lt": 1e-09,
+      "max_abs_thr_diff_lt": 1e-09,
+      "thr_columns": [
+        "thr_spec80",
+        "thr_wacc"
+      ]
+    },
     "invariants": "section 1.3 of the pre-registration, every recording, fold and seed"
   },
   "outputs": {
@@ -79,10 +167,36 @@
     "shift_log": "results/tables/p5/shift_log.csv",
     "build_folds": "results/logs/p5_build_folds.csv",
     "predictions": "results/predictions/p5_predictions.csv",
-    "tables": "results/tables/p5/{gate,auroc,primary,secondary,agreement}.csv",
+    "tables": "results/tables/p5/{gate,auroc,primary,secondary,agreement,phase_counts_summary}.csv",
     "analysis_json": "results/logs/p5_analysis.json",
     "results_doc": "docs/P5_RESULTS.md",
-    "figure": "results/figures/p5_primary.png"
+    "figure": "results/figures/p5_primary.png",
+    "phase_counts": "results/tables/p5/phase_counts.csv"
   },
-  "lock_files": ["docs/PROTOCOL_V4_PREREG.md", "configs/protocol_v4.json", "src/ec418/features/phase_shift.py", "tests/test_p5_shift.py"]
+  "lock_files": [
+    "docs/PROTOCOL_V4_PREREG.md",
+    "configs/protocol_v4.json",
+    "src/ec418/features/phase_shift.py",
+    "tests/test_p5_shift.py"
+  ],
+  "governing": {
+    "amendment": "P5-A1",
+    "lock_file": "configs/protocol_v4_lock_a1.sha256",
+    "tag": "protocol-v4-prereg-a1",
+    "original_lock_file": "configs/protocol_v4_lock.sha256 (unchanged; verifies at tag protocol-v4-prereg)"
+  },
+  "phase_counts": {
+    "file": "results/tables/p5/phase_counts.csv",
+    "what": "per recording, (repeat, outer fold) and representation: valid selected S1/systole/diastole columns for A and each B_k, and pass flags for 40/40/10",
+    "report": "number of B_k recordings (A passes) below 40/40/10, overall and among outer-test recordings"
+  },
+  "sensitivity_subset": {
+    "what": "primary Dbar (95% and 90% CIs, both labels) on a patient subset; reported next to the primary result, which stays the full-sample one",
+    "subset": "patients none of whose recordings, in any of the 5 repeats (outer fold where the patient is a test patient), has A features while any B_k is below 40/40/10 (representation stft for the primary)",
+    "strict_descriptive": "patients all of whose recordings pass 40/40/10 in A and in all five B_k in every repeat (descriptive only)",
+    "bootstrap": "subject_bootstrap on the subset, n_boot 2000, seed 2"
+  },
+  "amendments": [
+    "P5-A1 (2026-11-29): coverage rule accepted + phase_counts log + subset sensitivity; Arm C uses labels {1,2,4}; S2 interpretation note; equivalence feasibility note; all five B seeds built"
+  ]
 }

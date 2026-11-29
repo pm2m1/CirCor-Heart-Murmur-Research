@@ -197,3 +197,36 @@ every parameter from `configs/protocol_v4.json`.
 
 ## Amendments
 (none at lock time)
+
+### P5-A1 — 2026-11-29, after review of the Part-1 report (before any Phase-5 feature, prediction or AUROC exists)
+Approved by the author with the following changes. Governing lock from now on: `configs/protocol_v4_lock_a1.sha256`
+(tag `protocol-v4-prereg-a1`). The original lock `configs/protocol_v4_lock.sha256` is kept unchanged and verifies the
+files as they were at tag `protocol-v4-prereg`.
+
+1. **Coverage rule accepted** as written in 1.2: the 40/40/10 minimum is applied once, through Arm A; B_k and C have
+   features exactly where A does; B_k uses `aligned_stats` without re-checking the minimum; the run stops only if a
+   shifted S1, systole or diastole phase has zero valid selected columns in a recording with A features. Added:
+   * a) **Phase-count log.** For every recording, (repeat, outer fold) and representation, the valid selected S1,
+     systole and diastole column counts for A and each B_k, with 40/40/10 pass flags, are written to
+     `results/tables/p5/phase_counts.csv` (`phase_shift.phase_counts`). Reported: the number of B_k recordings (with A
+     features) below 40/40/10, overall and among outer-fold test recordings.
+   * b) **Pre-registered sensitivity analysis.** The primary Δ̄ (RF, stft; 95 % and 90 % CIs; superiority, equivalence
+     and overall labels) is recomputed on the subset of patients none of whose recordings, in any of the 5 repeats (the
+     outer fold in which the patient is a test patient), has A features while any B_k is below 40/40/10. Recordings
+     without A features are missing in every arm and do not exclude a patient. The models are unchanged (trained on
+     the full sample); only the evaluated patients are restricted; subject bootstrap on the subset, 2000 resamples,
+     seed 2. Reported next to the primary result; **the primary result stays the full-sample one.** A stricter subset
+     (every recording passes 40/40/10 in A and in all five B_k in every repeat) is reported as descriptive only.
+2. **Arm C uses only the columns Arm A uses**: valid selected columns with Arm-A label 1, 2 or 4 (S1, systole,
+   diastole); S2 columns are excluded. Feature definition otherwise unchanged: 16 `poolrel` + 1 `pool_entropy` =
+   **17 features per recording, 34 patient features** (unchanged count). `phase_shift.pooled_features` and its test are
+   updated accordingly.
+3. **Interpretation (added to 1.4).** Because A excludes S2 columns, the shift changes which columns enter B_k's
+   features: true S2 audio can enter B_k's S1/systole/diastole pools, and columns now labelled S2 drop out. A and B_k
+   share the same selected-and-labelled support, not identical audio. A − B therefore measures phase grouping plus
+   knowledge of where S2 is, which together are the timing information under test.
+4. **Feasibility (added to 1.5).** Given the historical implied 90 % half-widths (0.043–0.048 for label-only
+   contrasts), equivalence within ±0.03 is unlikely to be demonstrable; the realistic outcomes are superiority or
+   inconclusive. The margin is not changed.
+5. Part-1 report items 3–7 accepted as written (margin provenance, all five B seeds built, 3,007 recordings, G-A checks
+   `thr_spec80` and `thr_wacc`, relation to E2 H5d).
