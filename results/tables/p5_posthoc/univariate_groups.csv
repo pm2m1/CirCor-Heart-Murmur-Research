@@ -1,0 +1,10 @@
+status,arm,group,n_features,median_auroc,max_auroc,best_feature,median_auroc_B101,max_auroc_B101,median_auroc_Bbar,median_loss_B101,median_loss_Bbar,n_reversed_B101,median_dirfree_B101,median_dirfree_Bbar,median_dirfree_loss_B101
+post-hoc (not pre-registered),A,"cross-phase: systole / S1 (sysrel, 16 bands)",32,0.5465495759816728,0.7178650375788754,stftA_sysrel02__med,0.5182227402435593,0.5528154013102367,0.5053374060528114,0.04960411559020941,0.054038824806077024,11.0,0.5251195691491499,0.5186921747518187,0.01695671395844217
+post-hoc (not pre-registered),A,"cross-phase: systole / diastole (sdratio, 16 bands)",32,0.6757646396849001,0.784606728025401,stftA_sdratio02__med,0.45039990354085446,0.5525019090872554,0.440774888469113,0.23147381536111888,0.23257666492504314,30.0,0.554583818978337,0.559225111530887,0.10772878903581051
+post-hoc (not pre-registered),A,systole only (systolic spectral entropy),2,0.6156384389694949,0.6329166834130461,stftA_sys_entropy__max,0.4934287207105824,0.5006390418391544,0.5107897592540493,0.12220971825891241,0.10484867971544554,1.0,0.507210321128572,0.5135460793376472,0.10842811784092282
+post-hoc (not pre-registered),A,diastole only (diastolic spectral entropy),2,0.5910574333829026,0.6051605642860014,stftA_dia_entropy__med,0.4859531369317953,0.4917165708773763,0.48796591776857845,0.1051042964511073,0.10309151561432417,2.0,0.5140468630682047,0.5167686186246534,0.07701057031469793
+post-hoc (not pre-registered),C,"C: pooled band share (poolrel, 16 bands)",32,0.5638519352116074,0.6463727342148626,stftC_poolrel02__med,,,,,,,,,
+post-hoc (not pre-registered),C,C: pooled spectral entropy,2,0.5110887826052007,0.5207588119448575,stftC_pool_entropy__max,,,,,,,,,
+post-hoc (not pre-registered),W_stft,"W: whole-signal band share (rel, 16 bands)",32,0.5686507777018609,0.5919858526586552,stftW_rel15__med,,,,,,,,,
+post-hoc (not pre-registered),W_stft,"W: within-band burstiness q90/q50 (burst, 16 bands)",32,0.5601302198464693,0.6618222740243559,stftW_burst01__max,,,,,,,,,
+post-hoc (not pre-registered),W_stft,W: spectral / frame entropy,4,0.548816365901692,0.5827498894738958,stftW_entropy__med,,,,,,,,,
