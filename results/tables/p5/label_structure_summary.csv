@@ -1,0 +1,16 @@
+,value
+recordings,3007
+decode_failed,0
+n_samples_cache_eq_preproc,True
+recordings_with_internal_zeros,0
+internal_zeros_total,0
+labelled_frac_median,0.9996551724137931
+leading_zeros_median,1.0
+trailing_zeros_median,0.0
+complete_cycles_median,38.0
+complete_cycles_p05,16.0
+fallback_n,0
+fallback_share,0.0
+T_r_cols_median,70.0
+T_r_cols_p05,51.0
+T_r_cols_p95,107.0
