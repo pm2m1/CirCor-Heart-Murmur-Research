@@ -1,0 +1,5 @@
+gate,rep,a,b,rows_a,rows_b,matched,max_abs_score_diff,max_abs_thr_spec80_diff,max_abs_thr_wacc_diff,no_missing,no_duplicate_key,y_identical,pass
+G-A,stft,P6A_stft (R1),P5A_stft,8740,8740,8740,0.0,0.0,0.0,True,True,True,True
+G-R2,stft,P6A_stft (R2),P6A_stft (R1),8740,8740,8740,0.0,0.0,0.0,True,True,True,True
+G-A,wpd,P6A_wpd (R1),P5A_wpd,8740,8740,8740,0.0,0.0,0.0,True,True,True,True
+G-R2,wpd,P6A_wpd (R2),P6A_wpd (R1),8740,8740,8740,0.0,0.0,0.0,True,True,True,True
