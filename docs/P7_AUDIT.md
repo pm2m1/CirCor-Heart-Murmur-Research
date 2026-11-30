@@ -139,6 +139,11 @@ essentially equal.
 
 Agreement is conditional on the reviewed reference spans and is not representative of all raw audio.
 
+**Summary recorded under amendment P7A-A1 (descriptive).** Agreement failures (no reference onset matched within
+150 ms) are **not concentrated in murmur-present recordings**: 7/616 Present vs 39/2,391 Absent recordings, difference
+−0.5 percentage points, 95 % CI −1.5 to +0.7 (subject-clustered bootstrap). They are associated with **infants, shorter
+recordings and a low reference-annotated fraction** (descriptive associations, not evidence of label leakage).
+
 ## Dose design (outcome-blind; `results/tables/p7/dose_design.csv`, `patient_mix.csv`)
 See `docs/PROTOCOL_PHASE7A.md` 2.2: u distinct for every seed, no u equal to a dose, nesting verified, the dose-0.5
 subset equal to the Phase-6 SW_half_k flags in all 75,175 recording-fold rows, realized fractions per dose, class and

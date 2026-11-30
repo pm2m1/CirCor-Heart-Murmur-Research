@@ -5,8 +5,11 @@
   "base": {
     "branch": "phase7-reliability",
     "branched_from": "phase6-tolerance @ 626404a75f24e53e6f2168a362acba7144cbc93e",
-    "tags": {"phase5-results": "e42eb6c12a22c30e3a1dcd78afd5808a6129bd6d", "phase6-results": "7358d759f1c02e2c3bba48a61147b2277e0a1870",
-             "protocol-v5-prereg-a1": "governing Phase-6 protocol (pipeline reused unchanged)"}
+    "tags": {
+      "phase5-results": "e42eb6c12a22c30e3a1dcd78afd5808a6129bd6d",
+      "phase6-results": "7358d759f1c02e2c3bba48a61147b2277e0a1870",
+      "protocol-v5-prereg-a1": "governing Phase-6 protocol (pipeline reused unchanged)"
+    }
   },
   "data": {
     "raw": "data/raw/circor_training_data",
@@ -25,7 +28,10 @@
   },
   "pipeline": {
     "source": "configs/protocol_v5.json 'pipeline', 'T_r', 'eligibility' (Phase 6, tag protocol-v5-prereg-a1), unchanged; build code path of scripts/p6_run.py up to the E4q mask",
-    "fs": 2000, "hop_columns": 16, "ms_per_column": 8.0, "bands": 16,
+    "fs": 2000,
+    "hop_columns": 16,
+    "ms_per_column": 8.0,
+    "bands": 16,
     "hsmm_seed": "1000*r + 10*k (outer); 1000*r + 10*k + i + 1 (inner i)",
     "features_phase_arms": "phase_shift.aligned_stats (34 statistics; S1, systole, diastole; S2 excluded) with prefix '{rep}A'; Arm A = aligned_features (coverage minimum)",
     "aggregation": "patient = [median, max] over recordings",
@@ -37,9 +43,29 @@
     "seed_string": "p6h:{seed}:{rec_id}",
     "draw": "u = np.random.default_rng(zlib.crc32(seed_string.encode())).random()  (ec418.features.convention_mix_p7.draw_u)",
     "rule": "recording swapped at dose p iff u < p (strict)",
-    "seeds": [101, 202, 303, 404, 505],
-    "doses": [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0],
-    "intermediate_doses": [0.1, 0.25, 0.5, 0.75, 0.9],
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "doses": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      1.0
+    ],
+    "intermediate_doses": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
     "nested": "for each seed the swapped set grows with p (u < p implies u < p')",
     "stratification": "none (no stratification by murmur status, patient, site or fold; realized fractions reported)",
     "independence": "the draw depends only on (seed, rec_id): identical in every repeat, outer fold, inner fold, role (train/test), regime, family, representation and classifier; recordings of one patient (and of linked patients) are drawn independently",
@@ -49,15 +75,48 @@
     "patient_level_sensitivity": "not registered"
   },
   "families": {
-    "F": {"mapping": {"1": 3, "3": 1, "2": 4, "4": 2}, "role": "primary (convention mixture of the Phase-6 SW_full swap)",
-          "already_observed": {"0.0": "P6A (Arm A)", "0.5": "P6SWhalfk{seed} (Phase-6 SW_half_k, R1 and R2)", "1.0": "P6SWfull (Phase-6 SW_full, R1 and R2)"},
-          "new_doses": [0.1, 0.25, 0.75, 0.9]},
-    "D": {"mapping": {"2": 4, "4": 2}, "role": "secondary mechanism control (support-preserving systole/diastole swap on the identical recording subsets)",
-          "already_observed": {"0.0": "P6A (Arm A)", "1.0": "P6SWsd (Phase-6 SW_sd, R1 and R2)"},
-          "new_doses": [0.1, 0.25, 0.5, 0.75, 0.9]}
+    "F": {
+      "mapping": {
+        "1": 3,
+        "3": 1,
+        "2": 4,
+        "4": 2
+      },
+      "role": "primary (convention mixture of the Phase-6 SW_full swap)",
+      "already_observed": {
+        "0.0": "P6A (Arm A)",
+        "0.5": "P6SWhalfk{seed} (Phase-6 SW_half_k, R1 and R2)",
+        "1.0": "P6SWfull (Phase-6 SW_full, R1 and R2)"
+      },
+      "new_doses": [
+        0.1,
+        0.25,
+        0.75,
+        0.9
+      ]
+    },
+    "D": {
+      "mapping": {
+        "2": 4,
+        "4": 2
+      },
+      "role": "secondary mechanism control (support-preserving systole/diastole swap on the identical recording subsets)",
+      "already_observed": {
+        "0.0": "P6A (Arm A)",
+        "1.0": "P6SWsd (Phase-6 SW_sd, R1 and R2)"
+      },
+      "new_doses": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9
+      ]
+    }
   },
   "phase_free": {
-    "name": "PF", "prefix": "{rep}PF",
+    "name": "PF",
+    "prefix": "{rep}PF",
     "definition": "ec418.features.extract.whole_features on the valid selected columns with label in {1,2,3,4} (convention_mix_p7.phase_free_features), Arm-A eligibility",
     "n_features": 34,
     "invariance": "identical under every family, dose and seed (gate G-PF); evaluated once (R1); its R2 equals R1 by construction"
@@ -65,51 +124,129 @@
   "eligibility": "Arm A (configs/protocol_v5.json eligibility): coverage minimum applied once, to Arm A's labels; every other set (F, D, PF) has features exactly where A has; zero valid S1, systole or diastole column in an eligible recording of any phase arm, or an empty PF support, is a hard failure",
   "sets": {
     "naming": "P7<family><dose code 3 digits>k<seed>_<rep>, e.g. P7F025k101_stft; P7F100_<rep>, P7D100_<rep> (seed-independent); P7A_<rep>; P7PF_<rep>",
-    "built": ["P7A", "P7F{010,025,050,075,090}k{seed}", "P7F100", "P7D{010,025,050,075,090}k{seed}", "P7D100", "P7PF"],
-    "gate_only_not_weka": ["P7A", "P7F050k{seed} except P7F050k101_stft", "P7F100", "P7D100"],
-    "weka_r1_per_rep": "P7F{010,025,075,090}k{seed} (20) + P7D{010,025,050,075,090}k{seed} (25) + P7PF (1) = 46; plus P7F050k101_stft (reproducibility gate)",
-    "weka_r2_per_rep": "the 45 phase sets above + test arm A (gate G-R2); plus P7F050k101_stft (reproducibility gate)",
-    "analysis_sources": {"A": "P6A_<rep> (p6_r1; R2 equals R1, Phase-6 gate G-R2)", "F_0.5": "P6SWhalfk{seed}_<rep> (p6_r1, p6_r2)",
-                         "F_1.0": "P6SWfull_<rep> (p6_r1, p6_r2)", "D_1.0": "P6SWsd_<rep> (p6_r1, p6_r2)",
-                         "new": "p7_r1, p7_r2 predictions"}
+    "built": [
+      "P7A",
+      "P7F{010,025,050,075,090}k{seed}",
+      "P7F100",
+      "P7D{010,025,050,075,090}k{seed}",
+      "P7D100",
+      "P7PF"
+    ],
+    "gate_only_not_weka": [
+      "P7A",
+      "P7F100",
+      "P7D100"
+    ],
+    "weka_r1_per_rep": "P7F{010,025,075,090}k{seed} (20) + P7D{010,025,050,075,090}k{seed} (25) + P7PF (1) = 46; plus P7F050k{seed} (5; gate G-HALF)",
+    "weka_r2_per_rep": "the 45 phase sets above + test arm A (gate G-R2) + P7F050k{seed} (5; gate G-HALF)",
+    "analysis_sources": {
+      "A": "P6A_<rep> (p6_r1; R2 equals R1, Phase-6 gate G-R2)",
+      "F_0.5": "P6SWhalfk{seed}_<rep> (p6_r1, p6_r2)",
+      "F_1.0": "P6SWfull_<rep> (p6_r1, p6_r2)",
+      "D_1.0": "P6SWsd_<rep> (p6_r1, p6_r2)",
+      "new": "p7_r1, p7_r2 predictions"
+    }
   },
-  "representations": {"primary": "stft", "secondary": ["wpd"]},
-  "classifiers": {"decides": "RF", "descriptive": ["SMO"]},
+  "representations": {
+    "primary": "stft",
+    "secondary": [
+      "wpd"
+    ]
+  },
+  "classifiers": {
+    "decides": "RF",
+    "descriptive": [
+      "SMO"
+    ]
+  },
   "regimes": {
     "R1": "retrained: each set trained and tested on its own labels, own inner-fold thresholds (scripts/06_run_patient_level_weka.py; only P7 set entries added)",
     "R2": "deployed: Arm A's model per (repeat, outer fold, classifier, representation) scores the set's outer-test features with Arm A's inner-fold thresholds (ec418.weka.cross, locked in Phase 6; script scripts/p7_weka_cross.py)"
   },
-  "weka": {"feature_root": "data/interim/p7/features", "r1_tag": "p7_r1", "r2_tag": "p7_r2", "njvm": 8,
-           "r1_jobs": 18600, "r2_jobs": 4650},
-  "bootstrap": {"function": "ec418.evaluation.metrics.subject_bootstrap", "groups": "subject_id (816 linked subjects)", "n_boot": 2000, "seed": 2,
-                "joint": "one subject resample per iteration shared by every set, dose, seed, family, regime and PF within a classifier x representation (wide table on [patient_id, subject_id, y], rows sorted by patient_id, as scripts/p6_analyze.py)",
-                "ci95": [2.5, 97.5], "ci90": [5.0, 95.0], "simultaneous": "max-|t| band (p7_estimands.simultaneous_band), 95 %, over the six non-zero doses of a curve"},
+  "weka": {
+    "feature_root": "data/interim/p7/features",
+    "r1_tag": "p7_r1",
+    "r2_tag": "p7_r2",
+    "njvm": 8,
+    "r1_jobs": 20400,
+    "r2_jobs": 5100
+  },
+  "bootstrap": {
+    "function": "ec418.evaluation.metrics.subject_bootstrap",
+    "groups": "subject_id (816 linked subjects)",
+    "n_boot": 2000,
+    "seed": 2,
+    "joint": "one subject resample per iteration shared by every set, dose, seed, family, regime and PF within a classifier x representation (wide table on [patient_id, subject_id, y], rows sorted by patient_id, as scripts/p6_analyze.py)",
+    "ci95": [
+      2.5,
+      97.5
+    ],
+    "ci90": [
+      5.0,
+      95.0
+    ],
+    "simultaneous": "max-|t| band (p7_estimands.simultaneous_band), 95 %, over the six non-zero doses of a curve"
+  },
   "auroc": "patient scores averaged over the 5 repeats; roc_auc_score; seed-level AUROCs averaged, scores never averaged across seeds",
   "estimands": {
     "loss": "L_R(p) = AUROC_R1(A) - mean_k AUROC_R(arm_{p,k})",
     "D": "D(p) = L_R2(p) - L_R1(p) = mean_k AUROC_R1(arm_{p,k}) - mean_k AUROC_R2(arm_{p,k})",
-    "primary": {"name": "ID_F", "definition": "sum_p w_p D_F(p), p in intermediate_doses, family F, RF, stft",
-                "weights": [0.09375, 0.25, 0.3125, 0.25, 0.09375],
-                "weights_rule": "normalized trapezoid over the knots 0.1, 0.25, 0.5, 0.75, 0.9 (p7_estimands.trapezoid_weights)",
-                "already_observed_component": "D_F(0.5) (weight 0.3125) uses Phase-6 SW_half_k predictions; Phase-6 point estimates R2 0.1434, R1 0.0827"},
-    "replication": {"name": "D_F(0.5)", "status": "replication of existing Phase-6 evidence (same arm definition, same predictions)"},
-    "secondary": ["L_R1,F(p), L_R2,F(p), D_F(p) for p in 0.1..1.0 with pointwise 95 % CIs and 95 % simultaneous bands",
-                  "per-seed values and the SD over seeds",
-                  "H_R1,F = IL_R1,F - (L_R1,F(0) + L_R1,F(1)) / 2 (intermediate hump of the retrained loss; IL = trapezoid mean over the intermediate doses)",
-                  "H_R2,F likewise; G_R2,F = L_R2,F(0.9) - L_R2,F(0.1) (growth of the deployed loss)",
-                  "family D: every quantity above, and ID_D",
-                  "support mechanism: IL_R,F - IL_R,D for R1 and R2, and ID_F - ID_D",
-                  "AUROC(set) - AUROC(PF) for A and every set, R1 and R2",
-                  "AUPRC, Brier, sensitivity and specificity at thr_spec80 and thr_wacc, calibration intercept and slope, coverage",
-                  "pair-type decomposition (patient level)",
-                  "SMO and wpd: every quantity, descriptive"]
+    "primary": {
+      "name": "MD_F",
+      "definition": "(1/4) sum_p D_F(p), p in new_doses, family F, RF, stft; D_F(p) from seed-mean AUROCs (scores never averaged); joint subject bootstrap",
+      "new_doses": [
+        0.1,
+        0.25,
+        0.75,
+        0.9
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "excluded": "dose 0.5 excluded because it was already observed in Phase 6 (SW_half_k: retrained loss 0.083, deployed loss 0.143); dose 1.0 observed; D(0) = 0",
+      "amendment": "P7A-A1"
+    },
+    "replication": {
+      "name": "D_F(0.5)",
+      "status": "replication of existing Phase-6 evidence (same arm definition, same predictions)"
+    },
+    "secondary": [
+      "L_R1,F(p), L_R2,F(p), D_F(p) for p in 0.1..1.0 with pointwise 95 % CIs and 95 % simultaneous bands",
+      "per-seed values and the SD over seeds",
+      "H_R1,F = IL_R1,F - (L_R1,F(0) + L_R1,F(1)) / 2 (intermediate hump of the retrained loss; IL = trapezoid mean over the intermediate doses)",
+      "H_R2,F likewise; G_R2,F = L_R2,F(0.9) - L_R2,F(0.1) (growth of the deployed loss)",
+      "family D: every quantity above, and ID_D",
+      "support mechanism: IL_R,F - IL_R,D for R1 and R2, and ID_F - ID_D",
+      "AUROC(set) - AUROC(PF) for A and every set, R1 and R2",
+      "AUPRC, Brier, sensitivity and specificity at thr_spec80 and thr_wacc, calibration intercept and slope, coverage",
+      "pair-type decomposition (patient level)",
+      "SMO and wpd: every quantity, descriptive"
+    ],
+    "secondary_trapezoid": {
+      "name": "ID_F",
+      "definition": "sum_p w_p D_F(p), p in intermediate_doses, family F, RF, stft",
+      "weights": [
+        0.09375,
+        0.25,
+        0.3125,
+        0.25,
+        0.09375
+      ],
+      "weights_rule": "normalized trapezoid over the knots 0.1, 0.25, 0.5, 0.75, 0.9 (p7_estimands.trapezoid_weights)",
+      "status": "secondary (registered as primary at tag protocol-phase7a-prereg; P7A-A1)"
+    }
   },
   "margin": 0.03,
   "decision": {
-    "primary_labels_95": {"lo > 0.03": "deployed loss exceeds retrained loss by more than the margin",
-                          "0 < lo <= 0.03": "deployed loss exceeds retrained loss; a difference >= 0.03 is not established",
-                          "hi < 0": "retrained loss exceeds deployed loss",
-                          "otherwise": "no significant difference"},
+    "primary_labels_95": {
+      "lo > 0.03": "deployed loss exceeds retrained loss by more than the margin",
+      "0 < lo <= 0.03": "deployed loss exceeds retrained loss; a difference >= 0.03 is not established",
+      "hi < 0": "retrained loss exceeds deployed loss",
+      "otherwise": "no significant difference"
+    },
     "equivalence_90": "90 % CI inside (-0.03, +0.03) -> practically equivalent within +/-0.03; otherwise equivalence not shown",
     "overall": "superiority label if one of the first three and/or the equivalence label if inside, joined by '; '; neither -> inconclusive",
     "secondary": "95 % CIs and simultaneous bands only; no labels, no per-dose significance claims"
@@ -130,12 +267,12 @@
     "G-F100": "P7F100_<rep> byte-identical to P6SWfull_<rep>",
     "G-D100": "P7D100_<rep> byte-identical to P6SWsd_<rep>",
     "G-PF": "PF features computed from the labels of every set (family, dose, seed) identical (np.array_equal) to PF from Arm A's labels, every recording, fold and representation",
-    "G-REPRO": "R1 and R2 predictions of P7F050k101_stft (RF and SMO) equal the committed P6SWhalfk101_stft predictions exactly (same keys and y; max |score diff| = 0; thresholds identical)",
     "G-R2": "R2 with test arm A equals P6A_<rep> R1 exactly (RF and SMO, stft and wpd)",
     "G-KEYS": "every set x classifier x regime: 874 patients x 5 repeats, identical keys (patient, repeat, fold), subject and y; no missing or duplicate key",
     "G-P6": "A, SW_sd, SW_full, SW_half_k (and their seed means) R1 and R2 AUROCs and 95 % CIs reproduce results/tables/p6/auroc.csv (|diff| <= 1e-12)",
     "invariants": "one selection mask for all sets; nested swapped subsets per seed; F/D labels equal the swap of lab0 when selected and lab0 otherwise; zeros preserved; swaps involutive; D effective support identical to A; eligible recordings have non-empty valid S1, systole, diastole columns in every phase set; identical missingness across all sets",
-    "on_failure": "stop and report; no outcome number is computed or printed until every gate passes"
+    "on_failure": "stop and report; no outcome number is computed or printed until every gate passes",
+    "G-HALF": "P7A-A1: dose 0.5 of family F reproduces Phase-6 SW_half exactly: for every seed and both representations the P7F050k<seed> feature files are byte-identical to P6SWhalfk<seed>, the swapped flags equal the Phase-6 shift-log flags, and the rerun R1 and R2 predictions of P7F050k<seed>_<rep> (RF and SMO) equal the committed P6SWhalfk<seed>_<rep> predictions exactly (same keys and y; max |score diff| = 0; identical thresholds)"
   },
   "outputs": {
     "features": "data/interim/p7/features/r{r}_f{k}/rec_features_{SET}.csv",
@@ -147,36 +284,168 @@
     "r2_predictions": "results/predictions/p7_r2_predictions.csv",
     "tables": "results/tables/p7/",
     "analysis_json": "results/logs/p7_analysis.json",
-    "figures": ["results/figures/p7_dose_response.png"],
+    "figures": [
+      "results/figures/p7_dose_response.png"
+    ],
     "results_doc": "docs/P7A_RESULTS.md"
   },
   "large_log_rule": "a log table larger than 50 MB is committed gzip-compressed (gzip -n -9) with the same name plus .gz (identical content)",
-  "lock_files": ["docs/PROTOCOL_PHASE7A.md", "configs/protocol_phase7a.json", "src/ec418/features/convention_mix_p7.py",
-                 "src/ec418/evaluation/p7_estimands.py", "tests/test_p7.py"],
-  "governing": {"lock_file": "configs/protocol_phase7a_lock.sha256", "tag": "protocol-phase7a-prereg"},
+  "lock_files": [
+    "docs/PROTOCOL_PHASE7A.md",
+    "configs/protocol_phase7a.json",
+    "src/ec418/features/convention_mix_p7.py",
+    "src/ec418/evaluation/p7_estimands.py",
+    "tests/test_p7.py",
+    "tests/test_p7_protocol.py"
+  ],
+  "governing": {
+    "lock_file": "configs/protocol_phase7a_lock_a1.sha256",
+    "tag": "protocol-phase7a-prereg-a1",
+    "original_lock_file": "configs/protocol_phase7a_lock.sha256",
+    "original_tag": "protocol-phase7a-prereg"
+  },
   "part1_measurements": {
-    "flow": {"patients": 942, "recordings": 3163, "unknown_patients": 68, "unknown_recordings": 156, "labelled_patients": 874,
-             "present": 179, "absent": 695, "subjects_labelled": 816, "subjects_all": 872, "binary_recordings": 3007,
-             "present_recordings": 616, "absent_recordings": 2391},
-    "linkage": {"patients_with_additional_id": 140, "linked_pairs": 70, "max_component_size": 2, "dangling": 0, "asymmetric": 0,
-                "pairs_with_label_conflict": 15, "present_absent_conflicts": 4, "pairs_fully_in_binary_task": 58, "pairs_partly_in_binary_task": 11},
-    "agreement_by_class": {"failures_present": "7/616 (1.1 %)", "failures_absent": "39/2391 (1.6 %)",
-                           "failure_rate_present_minus_absent": [-0.0049, -0.0147, 0.0068],
-                           "share_any_unmatched_present_minus_absent": [-0.0644, -0.1166, -0.0096],
-                           "share_onsets_unmatched_present_minus_absent": [-0.0156, -0.0333, 0.0035],
-                           "eligible_share_present_minus_absent": [-0.0017, -0.0111, 0.0060]},
-    "realized_swap_fraction_range_over_seeds": {"0.1": [0.0938, 0.1028], "0.25": [0.2414, 0.2567], "0.5": [0.4902, 0.5038],
-                                                "0.75": [0.7320, 0.7602], "0.9": [0.8866, 0.9052]},
-    "compute_from_phase6_logs": {"p6_r1": "13,200 jobs in 510 s (8 JVMs)", "p6_r2": "3,300 jobs in 207 s", "p6_build": "25 folds, 114-148 s each, NPROC=10",
-                                 "p7_estimate": "R1 18,600 jobs ~ 12 min; R2 4,650 jobs ~ 5 min; build ~ 10 min"}
+    "flow": {
+      "patients": 942,
+      "recordings": 3163,
+      "unknown_patients": 68,
+      "unknown_recordings": 156,
+      "labelled_patients": 874,
+      "present": 179,
+      "absent": 695,
+      "subjects_labelled": 816,
+      "subjects_all": 872,
+      "binary_recordings": 3007,
+      "present_recordings": 616,
+      "absent_recordings": 2391
+    },
+    "linkage": {
+      "patients_with_additional_id": 140,
+      "linked_pairs": 70,
+      "max_component_size": 2,
+      "dangling": 0,
+      "asymmetric": 0,
+      "pairs_with_label_conflict": 15,
+      "present_absent_conflicts": 4,
+      "pairs_fully_in_binary_task": 58,
+      "pairs_partly_in_binary_task": 11
+    },
+    "agreement_by_class": {
+      "failures_present": "7/616 (1.1 %)",
+      "failures_absent": "39/2391 (1.6 %)",
+      "failure_rate_present_minus_absent": [
+        -0.0049,
+        -0.0147,
+        0.0068
+      ],
+      "share_any_unmatched_present_minus_absent": [
+        -0.0644,
+        -0.1166,
+        -0.0096
+      ],
+      "share_onsets_unmatched_present_minus_absent": [
+        -0.0156,
+        -0.0333,
+        0.0035
+      ],
+      "eligible_share_present_minus_absent": [
+        -0.0017,
+        -0.0111,
+        0.006
+      ]
+    },
+    "realized_swap_fraction_range_over_seeds": {
+      "0.1": [
+        0.0938,
+        0.1028
+      ],
+      "0.25": [
+        0.2414,
+        0.2567
+      ],
+      "0.5": [
+        0.4902,
+        0.5038
+      ],
+      "0.75": [
+        0.732,
+        0.7602
+      ],
+      "0.9": [
+        0.8866,
+        0.9052
+      ]
+    },
+    "compute_from_phase6_logs": {
+      "p6_r1": "13,200 jobs in 510 s (8 JVMs)",
+      "p6_r2": "3,300 jobs in 207 s",
+      "p6_build": "25 folds, 114-148 s each, NPROC=10",
+      "p7_estimate": "R1 20,400 jobs ~ 13 min; R2 5,100 jobs ~ 5.5 min; build ~ 10 min"
+    }
   },
   "prior_results": {
-    "p5_primary_A_minus_Bbar": {"value": 0.1578, "ci95": [0.1170, 0.1994], "source": "results/tables/p5/primary.csv; docs/P5_RESULTS.md", "status": "pre-registered"},
-    "p5_posthoc_A_minus_Wstft": {"value": 0.0487, "ci95": [0.0005, 0.0976], "source": "docs/P5_POSTHOC.md", "status": "post hoc"},
-    "p6_R2_A_minus_SWsd": {"value": 0.2032, "ci95": [0.1445, 0.2567], "source": "results/tables/p6/contrasts.csv", "status": "pre-registered, descriptive (no label)"},
-    "p6_R2_A_minus_SWfull": {"value": 0.1936, "ci95": [0.1336, 0.2465]},
-    "p6_R1_A_minus_SWhalf": {"value": 0.0827, "ci95": [0.0512, 0.1147]},
-    "p6_R2_A_minus_SWhalf": {"value": 0.1434, "ci95": [0.1063, 0.1772]},
+    "p5_primary_A_minus_Bbar": {
+      "value": 0.1578,
+      "ci95": [
+        0.117,
+        0.1994
+      ],
+      "source": "results/tables/p5/primary.csv; docs/P5_RESULTS.md",
+      "status": "pre-registered"
+    },
+    "p5_posthoc_A_minus_Wstft": {
+      "value": 0.0487,
+      "ci95": [
+        0.0005,
+        0.0976
+      ],
+      "source": "docs/P5_POSTHOC.md",
+      "status": "post hoc"
+    },
+    "p6_R2_A_minus_SWsd": {
+      "value": 0.2032,
+      "ci95": [
+        0.1445,
+        0.2567
+      ],
+      "source": "results/tables/p6/contrasts.csv",
+      "status": "pre-registered, descriptive (no label)"
+    },
+    "p6_R2_A_minus_SWfull": {
+      "value": 0.1936,
+      "ci95": [
+        0.1336,
+        0.2465
+      ]
+    },
+    "p6_R1_A_minus_SWhalf": {
+      "value": 0.0827,
+      "ci95": [
+        0.0512,
+        0.1147
+      ]
+    },
+    "p6_R2_A_minus_SWhalf": {
+      "value": 0.1434,
+      "ci95": [
+        0.1063,
+        0.1772
+      ]
+    },
     "p6_tolerance": "meaningful loss established at f = 0.05 (28 ms); at f = 0.02 not established (global per-recording offsets; not a clinical threshold for beat-to-beat errors)"
-  }
+  },
+  "amendments": [
+    {
+      "id": "P7A-A1",
+      "date": "2026-12-01",
+      "before_any_outcome": true,
+      "changes": [
+        "primary endpoint = equal-weight mean of D_F over new doses 0.1, 0.25, 0.75, 0.9; trapezoid secondary; dose 0.5 replication",
+        "decisions 1-3 of the Part-1 report accepted (family D, PF, Bernoulli p6h assignment, ledger unchanged)",
+        "gate G-HALF (exact reproduction of SW_half at dose 0.5, all seeds, both representations) replaces G-REPRO; job counts 20,400 / 5,100",
+        "P7_AUDIT records agreement failures not concentrated in Present recordings; associated with infants, shorter recordings, low reference-annotated fraction",
+        "tests/test_p7_protocol.py added to the lock"
+      ]
+    }
+  ]
 }

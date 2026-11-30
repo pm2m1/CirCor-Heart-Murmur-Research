@@ -8,6 +8,10 @@ over this file, the JSON, `src/ec418/features/convention_mix_p7.py`, `src/ec418/
 `docs/P7_AUDIT.md`. Literature evidence ledger: `docs/P7_LITERATURE_LEDGER.md`. The Phase-6 pipeline and locked
 modules (`phase_shift.py`, `phase_shift_p6.py`, `ec418.weka.cross`) are reused unchanged.
 
+**Amended by P7A-A1** (2026-12-01, before any Phase-7 feature, prediction or AUROC exists; see "Amendments"). Governing
+lock: `configs/protocol_phase7a_lock_a1.sha256`, tag `protocol-phase7a-prereg-a1`; changed passages are marked "P7A-A1".
+The original text is unchanged at tag `protocol-phase7a-prereg` and verified by `configs/protocol_phase7a_lock.sha256`.
+
 **Run authorization.** Nothing below is run until the researcher replies `APPROVE PHASE 7A RUN`. Any change after the
 lock is a timestamped amendment with a new lock file and a new immutable tag, committed before the affected run, and
 needs renewed approval. Phases 7B and 7C are not covered by this protocol.
@@ -115,12 +119,13 @@ are never averaged across seeds. L_R(p) = AUROC_R1(A) − mean_k AUROC_R(set_{p,
 convention; A's R2 AUROC equals its R1 AUROC by gate). D(p) = L_R2(p) − L_R1(p) = mean_k AUROC_R1(set_{p,k}) −
 mean_k AUROC_R2(set_{p,k}).
 
-### 3.1 Primary endpoint (new)
-**ID_F = Σ_p w_p D_F(p)** over the intermediate doses p ∈ {0.1, 0.25, 0.5, 0.75, 0.9}, family F, RF, stft, with the
-normalized trapezoid weights **w = (3/32, 1/4, 5/16, 1/4, 3/32) = (0.09375, 0.25, 0.3125, 0.25, 0.09375)**, i.e. the
-trapezoid-rule average of the deployed-minus-retrained loss difference over p ∈ [0.1, 0.9]. The p = 0.5 knot (weight
-0.3125) is already-observed Phase-6 data (SW_half_k); the other four knots (weight 0.6875) are new. Endpoints 0 and 1 are
-excluded (D(0) = 0 by construction; D(1) is observed).
+### 3.1 Primary endpoint (P7A-A1: new doses only)
+**MD_F = ¼ Σ_p D_F(p)** over the **new** doses p ∈ {0.1, 0.25, 0.75, 0.9} only, equally weighted, family F, RF, stft;
+each D_F(p) uses the arithmetic mean of the five seed-level AUROCs (scores never averaged); joint subject bootstrap as in
+section 4. **Dose 0.5 is excluded from the primary endpoint because it was already observed in Phase 6** (SW_half_k:
+retrained loss 0.083, deployed loss 0.143, RF stft); dose 1.0 is also already observed and D(0) = 0 by construction.
+(P7A-A1; the endpoint registered at tag `protocol-phase7a-prereg` was the trapezoid ID_F of 3.3 item 0, in which the
+observed dose 0.5 carried 5/16 of the weight.)
 
 95 % CI (estimation) and 90 % CI (equivalence), labels (`p7_estimands`): lower 95 % > +0.03 → "deployed loss exceeds
 retrained loss by more than the margin"; 0 < lower ≤ 0.03 → "deployed loss exceeds retrained loss; a difference ≥ 0.03
@@ -137,6 +142,9 @@ D_F(0.5) with 95 %/90 % CIs and the same labels, reported as **"replication of e
 same predictions; only the contrast and its interval are new).
 
 ### 3.3 Secondary (descriptive; 95 % CIs and simultaneous bands; no labels; no per-dose significance claims)
+0. (P7A-A1) **ID_F = Σ_p w_p D_F(p)** over p ∈ {0.1, 0.25, 0.5, 0.75, 0.9} with the normalized trapezoid weights
+   w = (3/32, 1/4, 5/16, 1/4, 3/32) = (0.09375, 0.25, 0.3125, 0.25, 0.09375) (the endpoint originally registered as
+   primary), with 95 %/90 % CIs and the labels of 3.1 reported for information; it includes the observed dose 0.5.
 1. Curves L_R1,F(p), L_R2,F(p), D_F(p) for p ∈ {0.1, 0.25, 0.5, 0.75, 0.9, 1.0}: pointwise 95 % CIs and 95 % max-|t|
    simultaneous bands over the six doses (`simultaneous_band`); per-seed values and the SD over seeds.
 2. Locked shape summaries (the hypothesis "retrained loss peaks at intermediate inconsistency, deployed loss grows" is
@@ -166,7 +174,7 @@ value is a hard failure. Folds, repeats and seeds are never treated as independe
 **Limits fixed now.** The intervals are conditional on the fitted models, folds, Arm-A eligibility and the five fixed
 seeds: the bootstrap does not cover model retraining or assignment randomness; the five seeds are averaged and their
 spread reported. Calibration and threshold metrics have no intervals. Training is deterministic (RF `-S 1`, SMO); the
-reproducibility gate G-REPRO checks it on one rerun set.
+reproducibility gate G-HALF checks it on the ten rerun dose-0.5 sets (P7A-A1).
 
 ## 5. Gates and invariants (explicit errors; never bare `assert`)
 * **G-LOCK** — the lock is verified by every Phase-7A script before any parameter is read.
@@ -177,8 +185,11 @@ reproducibility gate G-REPRO checks it on one rerun set.
   predictions used for p = 0, 0.5 (F) and 1.0.
 * **G-PF** — PF computed from every set's labels equals PF from A's labels (`np.array_equal`), every recording, fold and
   representation (phase-free invariance when annotations change without a change in eligibility or support).
-* **G-REPRO** — R1 and R2 predictions of `P7F050k101_stft` (RF, SMO) equal the committed `P6SWhalfk101_stft`
-  predictions exactly (keys, y, scores, thresholds).
+* **G-HALF (P7A-A1; replaces G-REPRO): dose 0.5 of family F reproduces Phase-6 SW_half exactly.** For every seed and
+  both representations: the `P7F050k<seed>` feature files are byte-identical to `P6SWhalfk<seed>` (G-F50), the swapped
+  flags equal the Phase-6 shift-log flags, and the rerun R1 and R2 predictions of `P7F050k<seed>_<rep>` (RF and SMO) equal
+  the committed `P6SWhalfk<seed>_<rep>` predictions exactly (same keys and y; max |score Δ| = 0; identical thresholds).
+  This also serves as the deterministic training-reproducibility check.
 * **G-R2** — R2 with test arm A equals `P6A_<rep>` R1 exactly.
 * **G-KEYS** — every set × classifier × regime: 874 patients × 5 repeats with identical keys, subject and y; no missing
   or duplicate key.
@@ -201,15 +212,15 @@ reproducibility gate G-REPRO checks it on one rerun set.
    recording, fold, seed: u, swapped flags), `support_audit.csv` (A vs F/D support, PF support), `results/logs/
    p7_build_folds.csv`, `results/tables/p7/p7_feature_hashes.sha256`; checks G1, invariants, G-PF, G-F0/F50/F100/D100.
 2. R1: `scripts/06_run_patient_level_weka.py p7_r1 <P7 sets>` (P7 entries added only) → `results/predictions/
-   p7_r1_predictions.csv`. R2: `scripts/p7_weka_cross.py` → `p7_r2_predictions.csv`. G-REPRO, G-R2, G-KEYS.
+   p7_r1_predictions.csv`. R2: `scripts/p7_weka_cross.py` → `p7_r2_predictions.csv`. G-HALF, G-R2, G-KEYS (P7A-A1).
 3. `scripts/p7_analyze.py` (gates first, then G-P6; nothing printed if a gate fails) → `results/tables/p7/*.csv`,
    `results/logs/p7_analysis.json`, `results/figures/p7_dose_response.png` (L_R1, L_R2 vs dose with pointwise CIs and
    simultaneous bands, F and D, RF stft; already-observed knots marked); `docs/P7A_RESULTS.md`; freeze checks and pytest
    rerun; output hashes recorded.
-* **Model fits:** R1 18,600 WEKA jobs (46 new sets × 2 representations × 2 classifiers × 25 outer folds × 4 fits incl.
-  3 inner, + 200 for G-REPRO); R2 4,650 (45 × 2 × 2 × 25, + 100 for G-R2, + 50 for G-REPRO).
+* **Model fits:** R1 20,400 WEKA jobs (46 new sets × 2 representations × 2 classifiers × 25 outer folds × 4 fits incl.
+  3 inner, + 2,000 for G-HALF: 10 sets); R2 5,100 (45 × 2 × 2 × 25, + 100 for G-R2, + 500 for G-HALF) (P7A-A1).
 * **Compute** (from Phase-6 logs only; no pilot on real outcomes): R1 13,200 jobs took 510 s and R2 3,300 jobs 207 s
-  with 8 JVMs → about 12 and 5 minutes; build 25 folds at 114–148 s each with NPROC = 10 (about 10 minutes).
+  with 8 JVMs → about 13 and 5.5 minutes (P7A-A1 job counts); build 25 folds at 114–148 s each with NPROC = 10 (about 10 minutes).
 * Failed and null results are saved and reported; no silent retry or substitution. Log tables > 50 MB are committed as
   `.csv.gz` (`gzip -n -9`).
 
@@ -233,3 +244,19 @@ reproducibility gate G-REPRO checks it on one rerun set.
 
 ## Amendments
 (none at lock time)
+
+### P7A-A1 — 2026-12-01, after review of the Part-1 report (before any Phase-7 feature, prediction or AUROC exists)
+Approved by the researcher together with the run authorization. Passages above edited in place and marked "P7A-A1".
+Governing lock from now on: `configs/protocol_phase7a_lock_a1.sha256` (tag `protocol-phase7a-prereg-a1`); the original
+lock `configs/protocol_phase7a_lock.sha256` is kept unchanged and verifies the files at tag `protocol-phase7a-prereg`.
+1. **Primary endpoint:** equally weighted mean of D_F(p) over the new doses 0.1, 0.25, 0.75, 0.9 only (family F, RF,
+   stft; seed-mean AUROCs; joint subject bootstrap; 95 % CI for estimation, 90 % for equivalence; labels unchanged).
+   Dose 0.5 is excluded because it was already observed in Phase 6. The registered trapezoid over 0.1–0.9 becomes
+   secondary (3.3 item 0); D_F(0.5) stays the replication contrast.
+2. Part-1 decisions 1–3 accepted as written: family D and PF kept; Bernoulli assignment with the `p6h` seed strings
+   kept; the literature ledger unchanged (no "first" claims). Gate G-HALF makes the exact reproduction of Phase-6
+   SW_half at dose 0.5 explicit (all seeds, both representations, features and R1/R2 predictions); job counts updated.
+3. `docs/P7_AUDIT.md` records that agreement failures are not concentrated in murmur-present recordings and are
+   associated (descriptively) with infants, shorter recordings and a low reference-annotated fraction; the results
+   document repeats it.
+4. New test file `tests/test_p7_protocol.py` (JSON consistency of the amended endpoint and gates), added to the lock.
