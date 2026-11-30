@@ -1,0 +1,31 @@
+gate,detail,passed,value
+G1,detector max abs diff vs E4,True,0.0
+G-F0,feature files byte-identical to Phase 6,True,50/50
+G-F50,feature files byte-identical to Phase 6,True,250/250
+G-F100,feature files byte-identical to Phase 6,True,50/50
+G-D100,feature files byte-identical to Phase 6,True,50/50
+invariants+G-PF,explicit checks in scripts/p7_run.py (any failure aborts the build),True,12553799
+G-HALF,R1 P7F050k101_stft vs P6SWhalfk101_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k101_stft vs P6SWhalfk101_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k202_stft vs P6SWhalfk202_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k202_stft vs P6SWhalfk202_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k303_stft vs P6SWhalfk303_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k303_stft vs P6SWhalfk303_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k404_stft vs P6SWhalfk404_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k404_stft vs P6SWhalfk404_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k505_stft vs P6SWhalfk505_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k505_stft vs P6SWhalfk505_stft,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-R2,R2 test arm P7A_stft vs P6A_stft R1,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k101_wpd vs P6SWhalfk101_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k101_wpd vs P6SWhalfk101_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k202_wpd vs P6SWhalfk202_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k202_wpd vs P6SWhalfk202_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k303_wpd vs P6SWhalfk303_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k303_wpd vs P6SWhalfk303_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k404_wpd vs P6SWhalfk404_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k404_wpd vs P6SWhalfk404_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R1 P7F050k505_wpd vs P6SWhalfk505_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-HALF,R2 P7F050k505_wpd vs P6SWhalfk505_wpd,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-R2,R2 test arm P7A_wpd vs P6A_wpd R1,True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-KEYS,408 set x classifier x regime blocks; expected set lists,True,408
+G-P6,"Phase-6 arms reproduce results/tables/p6/auroc.csv (AUROC, 95 % CI)",True,1.1102230246251565e-16

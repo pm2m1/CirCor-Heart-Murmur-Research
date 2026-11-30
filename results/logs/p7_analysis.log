@@ -1,0 +1,268 @@
+all pre-analysis gates pass (29 rows)
+           gate                                                              detail  passed                                              value
+             G1                                         detector max abs diff vs E4    True                                                0.0
+           G-F0                             feature files byte-identical to Phase 6    True                                              50/50
+          G-F50                             feature files byte-identical to Phase 6    True                                            250/250
+         G-F100                             feature files byte-identical to Phase 6    True                                              50/50
+         G-D100                             feature files byte-identical to Phase 6    True                                              50/50
+invariants+G-PF explicit checks in scripts/p7_run.py (any failure aborts the build)    True                                           12553799
+         G-HALF                             R1 P7F050k101_stft vs P6SWhalfk101_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R2 P7F050k101_stft vs P6SWhalfk101_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R1 P7F050k202_stft vs P6SWhalfk202_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R2 P7F050k202_stft vs P6SWhalfk202_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R1 P7F050k303_stft vs P6SWhalfk303_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R2 P7F050k303_stft vs P6SWhalfk303_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R1 P7F050k404_stft vs P6SWhalfk404_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R2 P7F050k404_stft vs P6SWhalfk404_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R1 P7F050k505_stft vs P6SWhalfk505_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                             R2 P7F050k505_stft vs P6SWhalfk505_stft    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+           G-R2                                 R2 test arm P7A_stft vs P6A_stft R1    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R1 P7F050k101_wpd vs P6SWhalfk101_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R2 P7F050k101_wpd vs P6SWhalfk101_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R1 P7F050k202_wpd vs P6SWhalfk202_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R2 P7F050k202_wpd vs P6SWhalfk202_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R1 P7F050k303_wpd vs P6SWhalfk303_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R2 P7F050k303_wpd vs P6SWhalfk303_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R1 P7F050k404_wpd vs P6SWhalfk404_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R2 P7F050k404_wpd vs P6SWhalfk404_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R1 P7F050k505_wpd vs P6SWhalfk505_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-HALF                               R2 P7F050k505_wpd vs P6SWhalfk505_wpd    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+           G-R2                                   R2 test arm P7A_wpd vs P6A_wpd R1    True {"score": 0.0, "thr_spec80": 0.0, "thr_wacc": 0.0}
+         G-KEYS            408 set x classifier x regime blocks; expected set lists    True                                                408
+           G-P6 Phase-6 arms reproduce results/tables/p6/auroc.csv (AUROC, 95 % CI)    True                                                0.0
+
+== contrasts ==
+clf  rep        kind                contrast     delta   ci95_lo   ci95_hi   ci90_lo   ci90_hi  share_boot_gt0  n_patients  n_boot                                                  superiority           equivalence                                                      overall                                            note
+ RF stft     primary                    MD_F  0.071228  0.049944  0.091230  0.054001  0.088352          1.0000         874    2000 deployed loss exceeds retrained loss by more than the margin equivalence not shown deployed loss exceeds retrained loss by more than the margin                                             NaN
+ RF stft   secondary        ID_F (trapezoid)  0.065096  0.046029  0.083624  0.049430  0.080662          1.0000         874    2000 deployed loss exceeds retrained loss by more than the margin equivalence not shown deployed loss exceeds retrained loss by more than the margin secondary (P7A-A1); labels for information only
+ RF stft replication                D_F(0.5)  0.060705  0.039479  0.082578  0.043357  0.079384          1.0000         874    2000 deployed loss exceeds retrained loss by more than the margin equivalence not shown deployed loss exceeds retrained loss by more than the margin                                             NaN
+ RF stft   secondary                 IL_R1,F  0.063119  0.039447  0.086852  0.043242  0.083449          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                  H_R1,F  0.059188  0.037618  0.081351  0.040847  0.077264          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                 IL_R2,F  0.128215  0.095239  0.159348  0.100342  0.154644          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                  H_R2,F  0.031430  0.019272  0.043379  0.021187  0.041757          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                  G_R2,F  0.175163  0.125008  0.220903  0.132262  0.213904          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                    MD_D  0.073483  0.052152  0.094203  0.055004  0.091293          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary        ID_D (trapezoid)  0.067597  0.048032  0.086766  0.051863  0.083999          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                D_D(0.5)  0.063338  0.041487  0.086400  0.045766  0.082651          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                 IL_R1,D  0.065521  0.042835  0.089651  0.046567  0.085655          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                  H_R1,D  0.060843  0.039253  0.082960  0.042394  0.078875          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                 IL_R2,D  0.133118  0.100427  0.165166  0.106122  0.159801          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                  H_R2,D  0.031503  0.019508  0.043825  0.021214  0.041884          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary                  G_R2,D  0.180919  0.131472  0.228405  0.138726  0.220520          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary       IL_R1,F - IL_R1,D -0.002402 -0.008886  0.003914 -0.007864  0.002992          0.2180         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary       IL_R2,F - IL_R2,D -0.004903 -0.011723  0.001650 -0.010585  0.000721          0.0705         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary             MD_F - MD_D -0.002255 -0.008491  0.004186 -0.007638  0.003232          0.2505         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF stft   secondary ID_F - ID_D (trapezoid) -0.002501 -0.008485  0.003405 -0.007678  0.002583          0.2065         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd     primary                    MD_F  0.080115  0.058531  0.100649  0.062336  0.097426          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary        ID_F (trapezoid)  0.070498  0.051232  0.090193  0.054141  0.087299          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd replication                D_F(0.5)  0.056989  0.034456  0.080971  0.037438  0.076713          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                 IL_R1,F  0.072692  0.048031  0.096332  0.052761  0.092540          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                  H_R1,F  0.074742  0.052024  0.096125  0.055172  0.093303          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                 IL_R2,F  0.143189  0.108566  0.174262  0.114364  0.170029          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                  H_R2,F  0.037715  0.025049  0.050466  0.026910  0.048679          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                  G_R2,F  0.195402  0.145362  0.242171  0.153334  0.233874          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                    MD_D  0.079521  0.057661  0.100225  0.061660  0.097152          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary        ID_D (trapezoid)  0.068918  0.048998  0.088189  0.052502  0.085668          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                D_D(0.5)  0.055946  0.033070  0.081578  0.036574  0.076368          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                 IL_R1,D  0.079829  0.056539  0.102811  0.061429  0.099177          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                  H_R1,D  0.076831  0.053265  0.099802  0.057393  0.095933          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                 IL_R2,D  0.148747  0.115451  0.179688  0.121268  0.174780          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                  H_R2,D  0.037334  0.025285  0.049789  0.027051  0.047880          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary                  G_R2,D  0.203305  0.153336  0.249183  0.161480  0.241616          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary       IL_R1,F - IL_R1,D -0.007137 -0.014525 -0.000426 -0.013044 -0.001479          0.0190         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary       IL_R2,F - IL_R2,D -0.005557 -0.012823  0.000911 -0.011694  0.000070          0.0545         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary             MD_F - MD_D  0.000593 -0.006218  0.007427 -0.005129  0.006640          0.5585         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+ RF  wpd   secondary ID_F - ID_D (trapezoid)  0.001580 -0.004935  0.008277 -0.003699  0.007359          0.6660         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft     primary                    MD_F  0.221963  0.185943  0.256952  0.192444  0.251160          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary        ID_F (trapezoid)  0.193420  0.162216  0.225247  0.166932  0.219860          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft replication                D_F(0.5)  0.155806  0.120689  0.192750  0.125739  0.186880          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                 IL_R1,F  0.072401  0.044043  0.100039  0.048591  0.095381          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                  H_R1,F  0.076742  0.050263  0.102430  0.055079  0.097857          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                 IL_R2,F  0.265821  0.218057  0.307440  0.228087  0.302424          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                  H_R2,F -0.014244 -0.031395  0.002235 -0.028379 -0.000531          0.0430         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                  G_R2,F  0.485099  0.402574  0.560929  0.418115  0.548830          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                    MD_D  0.222688  0.187200  0.256644  0.193220  0.251575          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary        ID_D (trapezoid)  0.194454  0.162885  0.225507  0.167767  0.220648          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                D_D(0.5)  0.158109  0.121085  0.197110  0.127279  0.190006          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                 IL_R1,D  0.072801  0.044403  0.100752  0.048749  0.096153          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                  H_R1,D  0.077322  0.050186  0.103673  0.055023  0.098990          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                 IL_R2,D  0.267255  0.220066  0.308990  0.229658  0.303924          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                  H_R2,D -0.014740 -0.031336  0.001557 -0.028773 -0.001020          0.0385         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary                  G_R2,D  0.488775  0.405457  0.563392  0.422676  0.552668          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary       IL_R1,F - IL_R1,D -0.000400 -0.005972  0.004921 -0.005051  0.003989          0.4375         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary       IL_R2,F - IL_R2,D -0.001433 -0.006305  0.003481 -0.005535  0.002496          0.2955         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary             MD_F - MD_D -0.000726 -0.005756  0.004527 -0.004963  0.003587          0.3845         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO stft   secondary ID_F - ID_D (trapezoid) -0.001034 -0.006213  0.004072 -0.005135  0.003300          0.3530         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd     primary                    MD_F  0.211104  0.175613  0.246010  0.181404  0.241188          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary        ID_F (trapezoid)  0.183957  0.151882  0.216981  0.156814  0.211547          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd replication                D_F(0.5)  0.150110  0.111896  0.188672  0.118944  0.181813          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                 IL_R1,F  0.073480  0.045751  0.099894  0.050085  0.096533          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                  H_R1,F  0.077041  0.050228  0.102371  0.054702  0.098495          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                 IL_R2,F  0.257437  0.210969  0.300051  0.218880  0.293424          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                  H_R2,F -0.011571 -0.027940  0.004453 -0.025403  0.001303          0.0760         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                  G_R2,F  0.470311  0.392766  0.545665  0.404125  0.534094          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                    MD_D  0.215648  0.180120  0.250071  0.185266  0.245313          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary        ID_D (trapezoid)  0.187477  0.154908  0.219910  0.160176  0.214533          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                D_D(0.5)  0.152782  0.115240  0.191198  0.121115  0.184529          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                 IL_R1,D  0.074756  0.046479  0.101884  0.051605  0.097777          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                  H_R1,D  0.080942  0.054824  0.104972  0.059321  0.100943          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                 IL_R2,D  0.262233  0.215966  0.304369  0.223753  0.298182          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                  H_R2,D -0.011783 -0.027648  0.004136 -0.025119  0.001514          0.0730         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary                  G_R2,D  0.479497  0.400177  0.554558  0.412230  0.542491          1.0000         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary       IL_R1,F - IL_R1,D -0.001276 -0.007421  0.004745 -0.006606  0.003856          0.3435         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary       IL_R2,F - IL_R2,D -0.004796 -0.010213  0.000286 -0.009298 -0.000484          0.0345         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary             MD_F - MD_D -0.004544 -0.010033  0.000845 -0.009132 -0.000041          0.0485         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+SMO  wpd   secondary ID_F - ID_D (trapezoid) -0.003520 -0.009036  0.002050 -0.008235  0.001231          0.1165         874    2000                                                          NaN                   NaN                                                          NaN                                             NaN
+
+== curves (RF stft) ==
+clf  rep family quantity  dose     value   ci95_lo  ci95_hi  sim95_lo  sim95_hi    sim_c                       knot
+ RF stft      F     L_R1  0.10  0.028079  0.016439 0.040278  0.012662  0.043496 2.484741                        new
+ RF stft      F     L_R1  0.25  0.059414  0.035385 0.083034  0.029192  0.089636 2.484741                        new
+ RF stft      F     L_R1  0.50  0.082678  0.051153 0.114719  0.041355  0.124001 2.484741 already observed (Phase 6)
+ RF stft      F     L_R1  0.75  0.067496  0.038970 0.094800  0.031919  0.103074 2.484741                        new
+ RF stft      F     L_R1  0.90  0.031164  0.008238 0.053998  0.002153  0.060176 2.484741                        new
+ RF stft      F     L_R1  1.00  0.007861 -0.015705 0.029699 -0.020727  0.036450 2.484741 already observed (Phase 6)
+ RF stft      F     L_R2  0.10  0.022369  0.013255 0.032297  0.010623  0.034115 2.369553                        new
+ RF stft      F     L_R2  0.25  0.061137  0.039003 0.083309  0.034548  0.087725 2.369553                        new
+ RF stft      F     L_R2  0.50  0.143383  0.106324 0.177170  0.100638  0.186128 2.369553 already observed (Phase 6)
+ RF stft      F     L_R2  0.75  0.190030  0.140271 0.235654  0.132217  0.247844 2.369553                        new
+ RF stft      F     L_R2  0.90  0.197532  0.142852 0.247413  0.134495  0.260570 2.369553                        new
+ RF stft      F     L_R2  1.00  0.193569  0.133622 0.246531  0.126558  0.260581 2.369553 already observed (Phase 6)
+ RF stft      F        D  0.10 -0.005710 -0.011837 0.000430 -0.013520  0.002099 2.496729                        new
+ RF stft      F        D  0.25  0.001723 -0.010094 0.013206 -0.013396  0.016841 2.496729                        new
+ RF stft      F        D  0.50  0.060705  0.039479 0.082578  0.033237  0.088173 2.496729 already observed (Phase 6)
+ RF stft      F        D  0.75  0.122534  0.085476 0.157786  0.076821  0.168247 2.496729                        new
+ RF stft      F        D  0.90  0.166368  0.118831 0.211193  0.108972  0.223764 2.496729                        new
+ RF stft      F        D  1.00  0.185708  0.130208 0.238618  0.117199  0.254217 2.496729 already observed (Phase 6)
+ RF stft      D     L_R1  0.10  0.029465  0.017820 0.042408  0.013864  0.045066 2.462778                        new
+ RF stft      D     L_R1  0.25  0.060700  0.037162 0.084793  0.031007  0.090393 2.462778                        new
+ RF stft      D     L_R1  0.50  0.086102  0.054639 0.119376  0.045519  0.126685 2.462778                        new
+ RF stft      D     L_R1  0.75  0.070058  0.044444 0.096939  0.036829  0.103288 2.462778                        new
+ RF stft      D     L_R1  0.90  0.033730  0.013468 0.055160  0.007610  0.059850 2.462778                        new
+ RF stft      D     L_R1  1.00  0.009357 -0.010752 0.029601 -0.015583  0.034296 2.462778 already observed (Phase 6)
+ RF stft      D     L_R2  0.10  0.023311  0.014322 0.033302  0.011672  0.034950 2.405088                        new
+ RF stft      D     L_R2  0.25  0.063780  0.042285 0.085850  0.036885  0.090676 2.405088                        new
+ RF stft      D     L_R2  0.50  0.149440  0.113443 0.184746  0.105941  0.192939 2.405088                        new
+ RF stft      D     L_R2  0.75  0.196564  0.148364 0.243093  0.138203  0.254926 2.405088                        new
+ RF stft      D     L_R2  0.90  0.204230  0.149792 0.256060  0.139857  0.268603 2.405088                        new
+ RF stft      D     L_R2  1.00  0.203231  0.144501 0.256675  0.134834  0.271629 2.405088 already observed (Phase 6)
+ RF stft      D        D  0.10 -0.006154 -0.012563 0.000105 -0.014431  0.002123 2.552754                        new
+ RF stft      D        D  0.25  0.003080 -0.008696 0.015203 -0.012308  0.018468 2.552754                        new
+ RF stft      D        D  0.50  0.063338  0.041487 0.086400  0.034474  0.092203 2.552754                        new
+ RF stft      D        D  0.75  0.126506  0.089900 0.162812  0.079084  0.173929 2.552754                        new
+ RF stft      D        D  0.90  0.170500  0.121529 0.216768  0.108962  0.232037 2.552754                        new
+ RF stft      D        D  1.00  0.193875  0.137415 0.246388  0.122869  0.264881 2.552754 already observed (Phase 6)
+
+== PF ==
+clf  rep                set regime  delta_vs_PF   ci95_lo   ci95_hi
+ RF stft                  A     R1     0.064788  0.014864  0.113273
+ RF stft               F010     R1     0.036709 -0.010610  0.083661
+ RF stft               F025     R1     0.005374 -0.039116  0.050803
+ RF stft               F050     R1    -0.017890 -0.062934  0.028357
+ RF stft               F075     R1    -0.002708 -0.045952  0.043624
+ RF stft               F090     R1     0.033624 -0.009118  0.076923
+ RF stft               F100     R1     0.056927  0.010467  0.103816
+ RF stft               D010     R1     0.035323 -0.011626  0.081347
+ RF stft               D025     R1     0.004088 -0.041175  0.050391
+ RF stft               D050     R1    -0.021313 -0.066260  0.026590
+ RF stft               D075     R1    -0.005270 -0.049637  0.039653
+ RF stft               D090     R1     0.031058 -0.013398  0.076149
+ RF stft               D100     R1     0.055432  0.007318  0.101530
+ RF stft               F010     R2     0.042420 -0.004715  0.089023
+ RF stft               F025     R2     0.003652 -0.039967  0.048013
+ RF stft               F050     R2    -0.078595 -0.122654 -0.033118
+ RF stft               F075     R2    -0.125242 -0.173473 -0.074506
+ RF stft               F090     R2    -0.132744 -0.181804 -0.080563
+ RF stft               F100     R2    -0.128781 -0.181167 -0.074884
+ RF stft               D010     R2     0.041477 -0.005384  0.088020
+ RF stft               D025     R2     0.001008 -0.043054  0.044950
+ RF stft               D050     R2    -0.084652 -0.129144 -0.038418
+ RF stft               D075     R2    -0.131776 -0.180795 -0.079905
+ RF stft               D090     R2    -0.139441 -0.190029 -0.085749
+ RF stft               D100     R2    -0.138443 -0.191682 -0.082371
+ RF stft    W (descriptive)      -     0.016064 -0.014253  0.048510
+ RF stft C_P5 (descriptive)      -    -0.085640 -0.134538 -0.036057
+ RF  wpd                  A     R1     0.099321  0.046309  0.149634
+ RF  wpd               F010     R1     0.070094  0.020257  0.116611
+ RF  wpd               F025     R1     0.026222 -0.017304  0.069757
+ RF  wpd               F050     R1    -0.004699 -0.047073  0.039309
+ RF  wpd               F075     R1     0.035181 -0.007767  0.077764
+ RF  wpd               F090     R1     0.065870  0.020119  0.110109
+ RF  wpd               F100     R1     0.103420  0.053772  0.150806
+ RF  wpd               D010     R1     0.070020  0.019655  0.117370
+ RF  wpd               D025     R1     0.021335 -0.024332  0.065153
+ RF  wpd               D050     R1    -0.012043 -0.056462  0.031653
+ RF  wpd               D075     R1     0.023301 -0.020302  0.066290
+ RF  wpd               D090     R1     0.059006  0.010790  0.104084
+ RF  wpd               D100     R1     0.093324  0.041443  0.141234
+ RF  wpd               F010     R2     0.077920  0.028149  0.125195
+ RF  wpd               F025     R2     0.027988 -0.017260  0.072333
+ RF  wpd               F050     R2    -0.061688 -0.104533 -0.016784
+ RF  wpd               F075     R2    -0.111516 -0.158142 -0.063500
+ RF  wpd               F090     R2    -0.117482 -0.165375 -0.066998
+ RF  wpd               F100     R2    -0.111627 -0.162128 -0.057707
+ RF  wpd               D010     R2     0.076288  0.025374  0.124210
+ RF  wpd               D025     R2     0.025429 -0.020651  0.070250
+ RF  wpd               D050     R2    -0.067989 -0.112081 -0.022212
+ RF  wpd               D075     R2    -0.119123 -0.165033 -0.069564
+ RF  wpd               D090     R2    -0.127017 -0.174902 -0.074961
+ RF  wpd               D100     R2    -0.123504 -0.173454 -0.069435
+ RF  wpd    W (descriptive)      -    -0.007777 -0.044095  0.027698
+ RF  wpd C_P5 (descriptive)      -    -0.046960 -0.094766 -0.000546
+SMO stft                  A     R1     0.042715 -0.010749  0.090791
+SMO stft               F010     R1     0.011955 -0.037678  0.055467
+SMO stft               F025     R1    -0.035110 -0.077296  0.005049
+SMO stft               F050     R1    -0.062933 -0.105131 -0.020431
+SMO stft               F075     R1    -0.018036 -0.059164  0.022059
+SMO stft               F090     R1     0.022898 -0.021758  0.066538
+SMO stft               F100     R1     0.051397  0.001022  0.098416
+SMO stft               D010     R1     0.010779 -0.039242  0.054742
+SMO stft               D025     R1    -0.035802 -0.079954  0.004374
+SMO stft               D050     R1    -0.062452 -0.105512 -0.020397
+SMO stft               D075     R1    -0.018691 -0.060118  0.021271
+SMO stft               D090     R1     0.021801 -0.023097  0.064698
+SMO stft               D100     R1     0.051758  0.001653  0.098271
+SMO stft               F010     R2     0.012835 -0.037472  0.055973
+SMO stft               F025     R2    -0.057896 -0.103160 -0.016421
+SMO stft               F050     R2    -0.218739 -0.264651 -0.173761
+SMO stft               F075     R2    -0.388819 -0.450492 -0.329687
+SMO stft               F090     R2    -0.472264 -0.540154 -0.404050
+SMO stft               F100     R2    -0.517415 -0.588994 -0.444039
+SMO stft               D010     R2     0.012218 -0.038527  0.055752
+SMO stft               D025     R2    -0.057692 -0.103229 -0.015748
+SMO stft               D050     R2    -0.220562 -0.266781 -0.175055
+SMO stft               D075     R2    -0.390635 -0.449365 -0.332555
+SMO stft               D090     R2    -0.476556 -0.542420 -0.409505
+SMO stft               D100     R2    -0.521273 -0.591244 -0.449750
+SMO stft    W (descriptive)      -    -0.011575 -0.043868  0.019543
+SMO stft C_P5 (descriptive)      -    -0.189028 -0.250460 -0.124170
+SMO  wpd                  A     R1     0.083180  0.031934  0.130573
+SMO  wpd               F010     R1     0.053459  0.006570  0.099286
+SMO  wpd               F025     R1     0.005341 -0.035515  0.045011
+SMO  wpd               F050     R1    -0.022893 -0.065782  0.020667
+SMO  wpd               F075     R1     0.018864 -0.022589  0.060920
+SMO  wpd               F090     R1     0.061769  0.015800  0.105936
+SMO  wpd               F100     R1     0.090302  0.039928  0.137061
+SMO  wpd               D010     R1     0.053088  0.005418  0.098396
+SMO  wpd               D025     R1     0.003284 -0.037580  0.042863
+SMO  wpd               D050     R1    -0.026176 -0.070603  0.017918
+SMO  wpd               D075     R1     0.018990 -0.022182  0.061412
+SMO  wpd               D090     R1     0.064618  0.018905  0.109481
+SMO  wpd               D100     R1     0.095551  0.045823  0.141677
+SMO  wpd               F010     R2     0.055790  0.007647  0.101545
+SMO  wpd               F025     R2    -0.012372 -0.055393  0.030196
+SMO  wpd               F050     R2    -0.173003 -0.221506 -0.126923
+SMO  wpd               F075     R2    -0.333880 -0.400782 -0.270412
+SMO  wpd               F090     R2    -0.414520 -0.485486 -0.342565
+SMO  wpd               F100     R2    -0.454837 -0.529647 -0.378791
+SMO  wpd               D010     R2     0.055673  0.007510  0.101329
+SMO  wpd               D025     R2    -0.013318 -0.056516  0.028896
+SMO  wpd               D050     R2    -0.178957 -0.226944 -0.133773
+SMO  wpd               D075     R2    -0.341142 -0.406831 -0.278791
+SMO  wpd               D090     R2    -0.423824 -0.494950 -0.352044
+SMO  wpd               D100     R2    -0.464853 -0.538609 -0.391239
+SMO  wpd    W (descriptive)      -    -0.015442 -0.052085  0.020815
+SMO  wpd C_P5 (descriptive)      -    -0.151393 -0.210708 -0.091996
+
+coverage: {'outer_test_rows': 15035, 'rows_with_features': 14938, 'recordings_ever_eligible': 2993, 'recordings': 3007, 'patients': 874, 'patients_without_eligible_outer_test_recording_any_repeat': 4}
+exit 0

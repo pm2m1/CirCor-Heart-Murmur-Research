@@ -1,0 +1,30 @@
+ repeat  fold  recordings  detector_max_abs_diff_vs_e4  gate_pass  n_no_features_stft  n_no_features_wpd  byte_gates  byte_gates_pass  n_invariant_checks    seconds
+      0     0        3007                          0.0       True                  19                 19          16             True              502163 136.519441
+      0     1        3007                          0.0       True                  24                 24          16             True              502133 136.696462
+      0     2        3007                          0.0       True                  16                 16          16             True              502181 137.084726
+      0     3        3007                          0.0       True                  21                 21          16             True              502151 136.583884
+      0     4        3007                          0.0       True                  21                 21          16             True              502151 136.477355
+      1     0        3007                          0.0       True                  25                 25          16             True              502127 136.427286
+      1     1        3007                          0.0       True                  17                 17          16             True              502175 136.558468
+      1     2        3007                          0.0       True                  21                 21          16             True              502151 136.556282
+      1     3        3007                          0.0       True                  18                 18          16             True              502169 136.371409
+      1     4        3007                          0.0       True                  23                 23          16             True              502139 137.148801
+      2     0        3007                          0.0       True                  23                 23          16             True              502139 160.481504
+      2     1        3007                          0.0       True                  19                 19          16             True              502163 160.709936
+      2     2        3007                          0.0       True                  20                 20          16             True              502157 160.582721
+      2     3        3007                          0.0       True                  20                 20          16             True              502157 160.614672
+      2     4        3007                          0.0       True                  19                 19          16             True              502163 161.346122
+      3     0        3007                          0.0       True                  22                 22          16             True              502145 160.644905
+      3     1        3007                          0.0       True                  22                 22          16             True              502145 160.444234
+      3     2        3007                          0.0       True                  24                 24          16             True              502133 160.354260
+      3     3        3007                          0.0       True                  23                 23          16             True              502139 160.993934
+      3     4        3007                          0.0       True                  20                 20          16             True              502157 160.471401
+      4     0        3007                          0.0       True                  20                 20          16             True              502157 125.903680
+      4     1        3007                          0.0       True                  21                 21          16             True              502151 127.231097
+      4     2        3007                          0.0       True                  23                 23          16             True              502139 125.843515
+      4     3        3007                          0.0       True                  21                 21          16             True              502151 126.663768
+      4     4        3007                          0.0       True                  19                 19          16             True              502163 125.796522
+G1 detectors identical to E4: True
+byte-identity gates G-F0/F50/F100/D100 pass: 400 files
+invariants and G-PF pass for every recording, fold, set and seed; checks: 12553799
+exit 0
