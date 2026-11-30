@@ -18,6 +18,7 @@ usage: NPROC=10 .venv/bin/python scripts/p7_run.py 0,1,2,3,4
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -67,7 +68,9 @@ check(AS["rng_tag"] == C.RNG_TAG == "p6h" and AS["seed_string"] == "p6h:{seed}:{
 check(DOSES == [0.0] + INTER + [1.0], "doses")
 REPS = [CFG["representations"]["primary"]] + CFG["representations"]["secondary"]
 CMIN = (MIN_S1_COLUMNS, MIN_SYS_COLUMNS, MIN_DIA_COLUMNS)
-G1_TOL = 1e-8
+_g1 = re.search(r"max \|diff\| < ([0-9.eE+-]+)", CFG["gates"]["G1"])
+check(_g1 is not None, "cannot parse the G1 tolerance from the JSON")
+G1_TOL = float(_g1.group(1))                        # 1e-8 (configs/protocol_phase7a.json gates.G1)
 MIXSETS = [(fam, p, s, C.set_name(fam, p, s)) for fam in ["F", "D"] for p in INTER for s in SEEDS]
 SETS = ["P7A"] + [n for *_, n in MIXSETS] + ["P7F100", "P7D100", "P7PF"]
 REF = {}                                            # Phase-6 reference hashes (Part 1)
@@ -225,7 +228,10 @@ def fold_job(rk):
                         raise RuntimeError((rec_id, rep, key, "zero-column phase in an eligible recording", str(e)))
                     ck(fx.keys() == fA.keys() and np.all(np.isfinite(list(fx.values()))), rec_id, rep, key, "features")
                     feats[key] = fx
-                pf = {key: C.phase_free_features(E, labS[key], ppf) for key in ["A", "F", "D"]}
+                try:
+                    pf = {key: C.phase_free_features(E, labS[key], ppf) for key in ["A", "F", "D"]}
+                except ValueError as e:
+                    raise RuntimeError((rec_id, rep, "empty phase-free support in an eligible recording", str(e)))
                 ref = np.array(list(pf["A"].values())).tobytes()
                 ck(all(np.array(list(pf[key].values())).tobytes() == ref for key in pf) and len(pf["A"]) == 34
                    and np.all(np.isfinite(list(pf["A"].values()))), rec_id, rep, "G-PF: PF features differ or non-finite")

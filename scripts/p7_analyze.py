@@ -35,6 +35,9 @@ from ec418.features import convention_mix_p7 as C
 AS, D_, O = CFG["assignment"], CFG["data"], CFG["outputs"]
 SEEDS, INTER = AS["seeds"], AS["intermediate_doses"]
 NEW = CFG["estimands"]["primary"]["new_doses"]
+WPRIM = CFG["estimands"]["primary"]["weights"]
+if len(WPRIM) != len(NEW) or not np.isclose(sum(WPRIM), 1.0):
+    raise SystemExit("primary weights do not match the primary doses")
 WTRAP = np.array(CFG["estimands"]["secondary_trapezoid"]["weights"])
 if not np.allclose(WTRAP, M.trapezoid_weights(INTER)) or NEW != [0.1, 0.25, 0.75, 0.9]:
     raise SystemExit("estimand weights or doses differ from the locked helpers")
@@ -57,10 +60,24 @@ p5, e1 = rd(D_["p5_predictions"]), rd(D_["e1_predictions"])
 code = C.dose_code
 
 # ================================================================== gates (no outcome number before they pass)
+# Build checks (post-results hardening, docs/P7A_AUDIT.md finding 3): the build must have exited 0 and every P7 feature
+# file on disk must match the committed hash manifest. Silent on success (the analysis log is unchanged); the result is
+# written to results/tables/p7/gate_build_checks.csv.
+_blog = [l.strip() for l in open("results/logs/p7_build.log") if l.strip()]
+_man = [l.split() for l in open(O["feature_hashes"]) if l.strip()]
+_bad = [p for h, p in _man if hashlib.sha256(open(p, "rb").read()).hexdigest() != h]
+_n_exp = 25 * len(CFG["representations"]["secondary"] + [CFG["representations"]["primary"]]) * (1 + 2 * 25 + 3)
+_bc = pd.DataFrame([dict(check="build log ends with 'exit 0'", passed=_blog[-1] == "exit 0", value=_blog[-1]),
+                    dict(check="feature-hash manifest: files and hashes", passed=len(_man) == _n_exp and not _bad,
+                         value=f"{len(_man) - len(_bad)}/{len(_man)} match; expected {_n_exp} files")])
+_bc.to_csv("results/tables/p7/gate_build_checks.csv", index=False)
+if not _bc.passed.all():
+    print(_bc.to_string(index=False))
+    raise SystemExit("BUILD CHECK FAILED: no outcome number is computed (results/tables/p7/gate_build_checks.csv)")
 gates = []
 
 
-def compare(a, b, exact=True):
+def compare(a, b):
     a, b = a.sort_values(GKEY).reset_index(drop=True), b.sort_values(GKEY).reset_index(drop=True)
     ok = (len(a) == len(b) == N_PAT * N_REP * a.clf.nunique() and a[GKEY].equals(b[GKEY]) and (a.y.values == b.y.values).all()
           and not a.duplicated(GKEY).any() and a[["score", "thr_spec80", "thr_wacc"]].notna().all().all())
@@ -195,7 +212,7 @@ def wsum(fns, w):
 def stats():
     S = {}
     for fam in ["F", "D"]:
-        S[f"MD_{fam}"] = ("primary" if fam == "F" else "secondary", wsum([dd(fam, p) for p in NEW], [0.25] * 4))
+        S[f"MD_{fam}"] = ("primary" if fam == "F" else "secondary", wsum([dd(fam, p) for p in NEW], WPRIM))
         S[f"ID_{fam} (trapezoid)"] = ("secondary", wsum([dd(fam, p) for p in INTER], WTRAP))
         S[f"D_{fam}(0.5)"] = ("replication" if fam == "F" else "secondary", dd(fam, 0.5))
         for reg in ["R1", "R2"]:
@@ -226,7 +243,7 @@ if __name__ == "__main__":
     with mp.get_context("fork").Pool(len(CLFS) * len(REPS)) as pool:
         RES = pool.map(boot, [(c_, r_) for c_ in CLFS for r_ in REPS])
     out = {}
-    arow, crow, cur, pseed, pfrow = [], [], [], [], []
+    arow, crow, cur, pseed, pfrow, pfseed = [], [], [], [], [], []
     for clf, rep, W, pt, vals in RES:
         out[(clf, rep)] = (W, pt, vals)
         lab_ok = clf == PCLF and rep == PREP
@@ -298,6 +315,13 @@ if __name__ == "__main__":
             v = fn(vals)
             lo, hi = ci(v, 0.95)
             pfrow.append(dict(clf=clf, rep=rep, set=nm, regime=reg, delta_vs_PF=float(fn(pt)), ci95_lo=lo, ci95_hi=hi))
+        # post-audit (docs/P7A_AUDIT.md finding 4): every seed-level set against PF, same joint resamples
+        for n in [n_ for n_ in NAMES if n_[:3] in ("R1:", "R2:") and n_ != "R1:PF"]:
+            fn = (lambda x, a_=col(n): a_(x) - pf(x))
+            v = fn(vals)
+            lo, hi = ci(v, 0.95)
+            pfseed.append(dict(status="post-audit, descriptive (P7A_AUDIT finding 4)", clf=clf, rep=rep, column=n,
+                               delta_vs_PF=float(fn(pt)), ci95_lo=lo, ci95_hi=hi))
 
     AUR, CON, CUR = pd.DataFrame(arow), pd.DataFrame(crow), pd.DataFrame(cur)
     # ---------------------------------------------- G-P6: Phase-6 arms reproduce their committed AUROCs and CIs
@@ -327,6 +351,7 @@ if __name__ == "__main__":
     CUR.to_csv(f"{OUTT}/curves.csv", index=False)
     pd.DataFrame(pseed).to_csv(f"{OUTT}/per_seed.csv", index=False)
     pd.DataFrame(pfrow).to_csv(f"{OUTT}/pf_contrasts.csv", index=False)
+    pd.DataFrame(pfseed).to_csv(f"{OUTT}/pf_contrasts_per_seed.csv", index=False)
 
     # ---------------------------------------------- threshold metrics and calibration (no CI)
     trow, crow2 = [], []

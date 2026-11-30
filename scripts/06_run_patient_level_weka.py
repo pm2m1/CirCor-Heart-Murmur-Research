@@ -9,6 +9,7 @@ Outputs results/predictions/<tag>_predictions.csv (one row per set/clf/repeat/pa
 usage: python scripts/06_run_patient_level_weka.py TAG SET[,SET..] CLF[,CLF..] [NJVM]
        env FEATDIR=<dir> reads recording features from <dir> instead of data/processed
 """
+import hashlib
 import json
 import os
 import re
@@ -65,6 +66,11 @@ for rep in [_P6["representations"]["primary"]] + _P6["representations"]["seconda
                                                for s in _P6A["G"]["seeds"]]
                 + [f"P6SWhalfk{s}" for s in _P6A["SW_half"]["seeds"]]):
         SETFILE[f"{arm}_{rep}"] = (_P6["outputs"]["features"].replace("{SET}", arm + "_" + rep))
+_P7_LOCK = "configs/protocol_phase7a_lock_a1.sha256"   # Phase-7A governing lock, verified before the JSON is read
+for _line in open(_P7_LOCK):                            # (post-results provenance fix, docs/P7A_AUDIT.md finding 2)
+    _h, _p = _line.split()
+    if hashlib.sha256(open(_p, "rb").read()).hexdigest() != _h:
+        raise SystemExit(f"protocol lock mismatch: {_p} differs from {_P7_LOCK}")
 _P7 = json.load(open("configs/protocol_phase7a.json"))  # Phase-7A (scripts/p7_run.py; PROTOCOL_PHASE7A + P7A-A1)
 for rep in [_P7["representations"]["primary"]] + _P7["representations"]["secondary"]:
     for arm in (["P7A", "P7F100", "P7D100", "P7PF"]
