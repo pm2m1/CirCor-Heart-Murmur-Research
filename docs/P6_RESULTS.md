@@ -70,14 +70,25 @@ lies inside ±0.03 ("practically equivalent within ±0.03"). From f = 0.05 on, e
   systole and diastole roughly onto each other, and Q2 shows such exchanges are partly learnable.
 * **Seed spread** (SD of the five per-seed Δ, R1): 0.004, 0.010, 0.020, 0.023, 0.021 for f = 0.02 … 0.4 (Phase 5: 0.030).
 * **Residual label agreement** (outer-test recordings): 0.923, 0.799, 0.608, 0.272, 0.036.
-* **Agreement with reference annotations on the curve** (1.5.1, P6-A1): the pooled per-recording median disagreement is
-  0.019 of a cycle (10.25 ms; IQR 0.016–0.046, 10.25–28.8 ms; 90th percentile 0.144, 69.75 ms). The median sits at the
-  f = 0.02 level, where the loss is below the margin; the upper quartile reaches f ≈ 0.05, where a loss larger than the
-  margin is established; the worst decile lies between f = 0.1 and 0.2. Caveats: this agreement is likely optimistic (the
-  reference labels come from automatic algorithms reviewed by physiologists on high-quality sections, and the HSMM was
-  trained on such labels), half of the 10.25 ms median is a half-frame grid offset, 6.8 % of reference onsets are
-  unmatched within 150 ms (gross failures; 32.1 % of recordings have at least one), and real disagreements vary from beat to
-  beat, whereas G_f moves every boundary of a recording by the same amount.
+* **Agreement with reference annotations on the curve** (1.5.1, P6-A1; corrected after the audit, `docs/P6_AUDIT.md`
+  finding 1). The pre-registered summary covers only the **2,961 of 3,007** recordings with at least one reference onset
+  matched within 150 ms: pooled per-recording median disagreement 0.019 of a cycle (10.25 ms; IQR 0.016–0.046,
+  10.25–28.8 ms; 90th percentile 0.144, 69.75 ms). **46 of 3,007 recordings (1.5 %) have no matched onset** (45 whose
+  reference onsets are all unmatched, 1 without reference onsets); they are excluded from that summary.
+  **Post-audit, full denominator** (descriptive; `scripts/p6_agreement_full.py` → `results/tables/p6/
+  agreement_full_denominator.csv`, the 46 counted as failures above every level): median 0.019 of a cycle (10.25 ms), IQR
+  0.016–0.048 (10.25–29.75 ms), 90th percentile 0.166 (70.25 ms); share of all 3,007 recordings below f = 0.02 / 0.05 /
+  0.1 / 0.2 / 0.4: 54.7 % / 75.8 % / 84.8 % / 92.3 % / 98.5 % (matched-only: 55.6 / 76.9 / 86.2 / 93.8 / 100 %, the last
+  by construction because matched disagreements cannot exceed 150 ms). Reading either way: the median sits at the f = 0.02
+  level, where the loss is below the margin; the upper quartile reaches f ≈ 0.05, where a loss larger than the margin is
+  established; the worst decile lies between f = 0.1 and 0.2 (full-denominator 90th percentile 0.166 of a cycle,
+  70.25 ms). Failures: 46/3,007 recordings (1.5 %) with no matched onset; 32.1 % of recordings with at least one unmatched
+  reference onset (of the 3,006 with reference onsets); 6.8 % of reference onsets unmatched within 150 ms. Caveats: this
+  agreement is likely optimistic (the reference labels come from automatic algorithms reviewed by physiologists on
+  high-quality sections, and the HSMM was trained on such labels), half of the 10.25 ms median is a half-frame grid
+  offset, and real disagreements vary from beat to beat, whereas G_f moves every boundary of a recording by the same
+  amount. The full-denominator version of the figure is `results/figures/p6_tolerance_fulldenom.png`
+  (the pre-registered figure below is unchanged).
 * R2 (deployed) follows R1 up to f = 0.05 (+0.010, +0.081) and is larger from f = 0.1 on (+0.145, +0.278, +0.156).
 
 ![Phase-6 tolerance curve](../results/figures/p6_tolerance.png)
@@ -173,8 +184,9 @@ values are cross-validated on the public training set. The ranking matches AUROC
    committed and tagged before any Phase-6 feature, prediction or AUROC existed; `scripts/p6_00_seg_error.py` was rerun
    under it (columns renamed, summary extended; earlier numbers unchanged).
 2. The Part-1 label-structure check (`p6_00_label_structure.py`) covers the original arms only; SW_half's support is
-   audited in the build (`support_audit.csv.gz`: Jaccard with A median 1.0 for unswapped recordings, mean 0.80; every
-   eligible recording keeps ≥ 38 valid columns per phase).
+   audited in the build (`support_audit.csv.gz`, rows with A features: Jaccard with A median 1.0 for seeds 101, 404 and
+   505 and 0.78 for seeds 202 and 303 — seed-dependent because about half of the recordings are swapped — means
+   0.795–0.802; every eligible recording keeps ≥ 38 valid columns per phase; corrected after the audit, finding 2).
 3. The first run of `scripts/p6_analyze.py` passed both gates (written to `gate.csv`) and then stopped with a pandas error
    in the consistency check (summary rows for single-column arms were listed twice in the AUROC table). No other table or
    number had been written. The duplicate listing was removed and the script rerun from the start; gates identical.
@@ -184,3 +196,7 @@ values are cross-validated on the public training set. The ranking matches AUROC
 5. `scripts/06_run_patient_level_weka.py`: only the `P6*` feature-file entries were added.
 6. The superiority labels are attached verbatim to `SW_half − SW_full` and `SW_half − B̄_P5` as pre-registered (P6-A1); for
    these contrasts they are read as "first − second", not as statements about correct timing.
+
+**Independent audit (2026-11-30):** clean; every analysis output reproduces byte-for-byte and none of the 14 findings changes
+a number, label or the tolerance threshold. Findings, resolutions, the post-audit full-denominator agreement summary and the
+verification of the post-results code hardening: [`P6_AUDIT.md`](P6_AUDIT.md).
