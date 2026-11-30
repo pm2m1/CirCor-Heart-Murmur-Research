@@ -1,0 +1,2 @@
+trifusion_rows,trifusion_sources,trifusion_subjects,all_in_training,equal_to_official_appendix_subject_id,equal_original_name,label_equal,official_appendix_subject_ids,official_sources_with_subject_ids,trifusion_S1_rows,trifusion_S1_sha_equal,trifusion_S1_subject_available,trainingb_subjects_with_mixed_labels,trainingb_recordings_per_subject_min_median_max
+490,training-b,106,True,True,True,True,490,training-b,3240,True,490,0,1/5/6

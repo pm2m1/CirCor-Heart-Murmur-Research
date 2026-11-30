@@ -1,0 +1,120 @@
+{
+  "protocol": "PROTOCOL_PHASE7B",
+  "prereg_doc": "docs/PROTOCOL_PHASE7B.md",
+  "status": "pre-registered replication of the Phase-6/7A mechanism on a different dataset and task (PhysioNet/CinC 2016, normal vs abnormal); not external validation of the CirCor murmur model; not a challenge-leaderboard comparison",
+  "base": {"branch": "phase7-reliability", "parent_commit": "7de9f90", "phase7a_results_tag": "phase7a-results"},
+  "data": {
+    "project": "https://physionet.org/content/challenge-2016/1.0.0/",
+    "version": "1.0.0",
+    "licence": "Open Data Commons Attribution License v1.0",
+    "archives": {
+      "training.zip": {"bytes": 190112103, "sha256": "e750fbfd0ca60288f44eb45e4065b356defb821f249baa28b8cb02b576ae6dcb"},
+      "validation.zip": {"bytes": 18379542, "sha256": "3808beb2eb36d645f3c4602eb5a21fa6e6222505f940d399221321bfbe82faa1"},
+      "annotations.zip": {"bytes": 10542695, "sha256": "142e265049e33136f9d9da6886a88f0a2401be674988aa6a6cfaef7ff55a1f0b"}
+    },
+    "documentation_mismatch": "project-page prose: five databases (A-E), 3,126 recordings, 169 MB zip; file set: six databases (a-f), 3,240 recordings, 190,112,103-byte zip; folder dates after release; per-folder SHA256SUMS verify; no top-level checksum list; TriFusion-PCGNet reports 3,240; accepted by the researcher (option a, 2026-12-01)",
+    "root": "data/external/cinc2016/extracted",
+    "file_inventory": "results/tables/p7b/file_inventory.csv",
+    "recordings": "results/tables/p7b/recordings.csv",
+    "eligibility": "results/tables/p7b/eligibility.csv",
+    "folds_loso": "configs/p7b_folds_loso.csv",
+    "folds_trainingb": "configs/p7b_folds_trainingb.csv",
+    "frozen_sha256": {
+      "results/tables/p7b/file_inventory.csv": "e246834e77ad3ee9adadb5031924fbf288d76aadbfefed987106468972ce553e",
+      "results/tables/p7b/recordings.csv": "5ed4e920ac5c444fb7f944b82caf955b2c3beb9643660da9d28c5e26d11dffae",
+      "results/tables/p7b/eligibility.csv": "b4eb109fef300c8e8d2efbb2e92346cf6fc89467a428bb9bcdb55e2a258d0e36",
+      "results/tables/p7b/duplicate_groups.csv": "f7ffed7506e66bb2d1ad242ffa86f5117704210fad31910a82d5feeba487d1e0",
+      "results/tables/p7b/validation_overlap.csv": "0f52f3bbf41e750a87bd32b34638fba06cd5a4e85332d3c0c89c4bacf2f8aa68",
+      "configs/p7b_folds_loso.csv": "196c4150240690ffd2b3040094e6785d218a647176ab22f4927e107ab03c3529",
+      "configs/p7b_folds_trainingb.csv": "4d39c3163a9744e4598d25b55254509893662e76dbd0a852eb0e1a38b57e75e7"
+    }
+  },
+  "units": {
+    "sources": ["training-a", "training-b", "training-c", "training-d", "training-e", "training-f"],
+    "validation_set": "excluded: 301/301 validation WAV files byte-identical to the training file of the same name",
+    "excluded_without_annotation": {"n": 87, "source": "training-e", "reason": "no H and no S annotation file (also absent from the Online Appendix and the updated labels); outcome-independent"},
+    "annotated": 3153,
+    "label": "annotations/updated/training-?/REFERENCE_withSQI.csv column 2 (1 abnormal -> y = 1; -1 normal -> y = 0); identical to REFERENCE.csv on the 3,153",
+    "duplicates": "none (raw-WAV and PCM hashes); groups = connected components of duplicates and official training-b subject IDs",
+    "groups": "training-b: official subject ID (106 groups, 490 recordings); every other recording its own group",
+    "estimand_unit": "recording"
+  },
+  "annotations": {
+    "H": "annotations/hand_corrected (Springer output manually reviewed and corrected beat by beat; Liu et al. 2016 section 5.2)",
+    "S": "annotations/springer_alg (Springer LR-HSMM output)",
+    "independence": "H is a corrected version of S: not independent; the real mismatch is a correction-level mismatch",
+    "parser": "ec418.data.cinc2016.read_state_ans + rows_to_segments",
+    "time_base": "sample index i (1-based, 2 kHz) -> (i - 1) / 2000 s",
+    "last_state": "ends at the recording end (n_samples / 2000 s), H and S alike",
+    "noise": "H '(N' ... 'N)' spans are unlabelled; states inside a span ignored; unclosed span runs to the recording end",
+    "codes": {"S1": 1, "systole": 2, "S2": 3, "diastole": 4}
+  },
+  "pipeline": {
+    "fs": 2000, "hop_samples": 16, "ms_per_column": 8.0, "bands": 16,
+    "preprocess": "ec418.preprocessing.signal.preprocess(load_wav(fs 2000), 2000, 2000, 25.0, 900.0): no resampling, Butterworth band-pass 25-900 Hz (order 4, zero phase), per-recording z-score",
+    "energy_maps": {"stft": "stft_energy_map(x, 2000, 4) (primary)", "wpd": "wpd_energy_map(x, 'db4', 4) (secondary)"},
+    "column_labels": "ec418.wavelets.bands.column_labels(seg, ceil(n/16), 16, 2000)",
+    "common_support": "columns labelled in H and in S and outside H noisy spans (cinc2016.common_support); H and S labels outside set to 0",
+    "features_phase": "ec418.features.extract.aligned_features / phase_shift.aligned_stats (34 statistics), prefix '{rep}A', on the common-support labels",
+    "features_pf": "ec418.features.convention_mix_p7.phase_free_features on the common support, prefix '{rep}PF' (34 statistics); identical under H and S",
+    "eligibility": "cinc2016.eligibility: Phase-5/7A coverage minimum (>= 10 S1, >= 40 systole, >= 40 diastole valid columns) under BOTH H and S on the common support; eligible recordings are identical in every arm; result frozen in results/tables/p7b/eligibility.csv (2,871 recordings, stft = wpd)",
+    "not_used": "no LR-HSMM, no CirCor-trained span detector, no E4 window selection (all trained on CirCor; CinC provides its own annotations)",
+    "recording_level": "no patient aggregation; WEKA rows = recordings (34 features)"
+  },
+  "designs": {
+    "primary": {"name": "LOSO", "folds": "configs/p7b_folds_loso.csv", "outer": "one held-out source per fold (6)", "inner": "leave-one-source-out among the 5 training sources (5 inner folds; thresholds from inner out-of-fold predictions)", "repeats": 1},
+    "secondary_trainingb": {"name": "training-b", "folds": "configs/p7b_folds_trainingb.csv", "outer": "5 repeats x 5 subject-grouped label-stratified folds", "inner": 3, "target": "normal vs abnormal", "scores": "averaged over the 5 repeats per recording", "bootstrap_groups": "official subject ID (106)"},
+    "dropped": {"trainingb_murmur": "74 'present' recordings from 15 subjects, all abnormal: nested in the normal/abnormal task, not a separate task; the >= 20 subjects per class rule was set after the counts were seen", "oliveira_adaptation": "not registered (full text not re-verified in this phase)", "sqi_sensitivity": "moot: 278 of 279 SQI = 0 recordings are entirely noise-marked in H and leave the common support; 1 SQI = 0 recording is eligible"}
+  },
+  "arms": {
+    "H": "aligned features from H labels on the common support",
+    "S": "aligned features from S labels on the common support",
+    "PF": "phase-free features on the common support",
+    "G": {"levels": [0.02, 0.05, 0.1, 0.2, 0.4], "seeds": [101, 202, 303, 404, 505], "seed_string": "p7bg:{f}:{k}:{rec_id}", "rule": "d = s * max(1, round(f * T_r)) (phase_shift_p6.graded_offset with tag 'p7bg'); T_r = median complete-cycle length of the H column labels (noise unlabelled); fallback median T_r of the training-source recordings of the outer fold (needed by 0 eligible recordings); shift_labels on the H labels, then restrict to the common support", "achieved_shift": "|d| x 8 ms reported per level"},
+    "SW_sd": "H labels 2<->4, then common support",
+    "SW_full": "H labels 1<->3 and 2<->4, then common support",
+    "SW_half": {"seeds": [101, 202, 303, 404, 505], "seed_string": "p7bh:{k}:{rec_id}", "rule": "SW_full iff u < 0.5"},
+    "eligibility_of_simulated_arms": "features exactly where H has (identical missingness); a zero valid S1, systole or diastole column in an eligible recording is a hard failure"
+  },
+  "regimes": {
+    "two_by_two": {"H->H": "trained on H, tested on H (retrained)", "H->S": "trained on H, tested on S features, H's inner thresholds (deployed; ec418.weka.cross)", "S->S": "trained on S, tested on S", "S->H": "trained on S, tested on H features, S's inner thresholds"},
+    "simulated": {"R1": "each arm trained and tested on its own labels", "R2": "trained on H, tested on the arm, H's inner thresholds"}
+  },
+  "classifiers": {"decides": "RF", "descriptive": ["SMO"], "settings": "ec418.weka.arff.CLASSIFIERS (RF -I 300 -K 0 -S 1; SMO as Phase 7A)"},
+  "representations": {"primary": "stft", "secondary": ["wpd"]},
+  "estimands": {
+    "auroc_primary": "stratified (within-source) AUROC over LOSO held-out predictions (p7b_estimands.stratified_auroc)",
+    "auroc_secondary": ["pooled AUROC", "equal-weight mean of per-source AUROCs", "per-source AUROCs (undefined for a single-class source)"],
+    "primary": {"name": "DL_HS", "definition": "AUROC(H->H) - AUROC(H->S), LOSO, RF, stft", "ci": [0.95, 0.90], "labels": "p7b_estimands superiority/equivalence/overall with margin 0.03"},
+    "prediction": "DL_HS lies within +/-0.03 (90 % CI); equivalent = the real automatic-vs-corrected mismatch on CinC sits inside the tolerance region; a loss above the margin = fragility to real annotation differences beyond what the simulated dose predicts",
+    "secondary": ["DL_SH = AUROC(S->S) - AUROC(S->H)", "AUROC(H->H) - AUROC(S->S)", "each 2x2 cell minus PF", "DL_HS within the label-difference stratum and within the identical-label stratum (the latter must be exactly 0: gate G-IDENT)", "simulated arms: AUROC(H->H) - AUROC(arm) in R1 and R2, per level/seed and seed means, with achieved shifts; signs and ordering compared with Phase 6 (descriptive)", "every primary/secondary quantity for SMO and wpd and with pooled / equal-weight AUROC", "training-b secondary design: the 2x2 and PF"],
+    "strata": {"definition": "label-difference: eligible recording whose H and S labels differ on at least one common-support column (cinc2016.label_difference); identical-label otherwise; frozen in results/tables/p7b/eligibility.csv", "label_difference": 288, "identical": 2583}
+  },
+  "margin": 0.03,
+  "bootstrap": {"primary": "p7b_estimands.stratified_cluster_bootstrap(strata = source, clusters = group), 2000 resamples, seed 2, one resample shared by every arm, regime, classifier-representation block analysed together", "trainingb": "ec418.evaluation.metrics.subject_bootstrap(groups = subject), 2000, seed 2, joint across arms", "ci95": [2.5, 97.5], "ci90": [5.0, 95.0], "single_class_resamples": "per-source AUROC: resamples in which a source is single-class are skipped for that source only and counted; the stratified primary is defined in every resample (training-e always has both classes)"},
+  "gates": {
+    "G-LOCK": "configs/protocol_phase7b_lock.sha256 verified by every Phase-7B script before any parameter is read",
+    "G-DATA": "archive SHA-256s, every file of results/tables/p7b/file_inventory.csv and the frozen Part-1 tables (data.frozen_sha256) verified before the build",
+    "G-VAL": "validation set excluded; 301/301 byte-identical to training files (results/tables/p7b/validation_overlap.csv)",
+    "G-GROUP": "fold tables equal the frozen hashes; groups applied before folds; no group across train/test in any outer or inner split",
+    "G-SUPPORT": "per recording and representation: identical common support for H, S and every simulated arm; PF features byte-identical under H and S; eligibility identical to results/tables/p7b/eligibility.csv",
+    "G-KEYS": "identical recording keys, folds and labels across arms within a design",
+    "G-REPRO": "deterministic retraining: H (LOSO, stft, RF and SMO) trained twice gives identical predictions",
+    "G-R2": "deployed H->H (ec418.weka.cross, test arm H) equals retrained H->H exactly (scores and thresholds)",
+    "G-IDENT": "identical-label stratum: H->S scores equal H->H scores for every recording (so DL_HS = 0 there exactly), every block",
+    "on_failure": "stop and report; no outcome number is computed or printed"
+  },
+  "reproducibility_scope": "result artefacts (feature files and hash manifest, prediction files, analysis tables, JSON, figures, analysis log) must reproduce byte-for-byte; run logs and timing tables are checked line by line with timing, timestamp and path fields excluded; prediction files written as .csv.gz (gzip -n -9)",
+  "outputs": {
+    "features": "data/interim/p7b/features/{design}/rec_features_{SET}.csv",
+    "feature_hashes": "results/tables/p7b/p7b_feature_hashes.sha256",
+    "predictions": "results/predictions/p7b_{design}_{regime}_predictions.csv.gz",
+    "tables": "results/tables/p7b/",
+    "analysis_json": "results/logs/p7b_analysis.json",
+    "figures": ["results/figures/p7b_two_by_two.png", "results/figures/p7b_simulated.png"],
+    "results_doc": "docs/P7B_RESULTS.md"
+  },
+  "compute_estimate": {"weka_jobs": {"loso_r1": 5112, "loso_r2": 840, "trainingb_r1": 1200, "trainingb_r2": 300}, "basis": "Phase 7A logs: 0.045 s (R1) and 0.089 s (R2) per job with 8 JVMs on ~560-700 training rows x 68 features; CinC LOSO trains on 1,099-3,122 rows x 34 features, assumed 3-5x slower per job", "estimate": "WEKA 20-40 min; feature build about 5-10 min; analysis about 5 min; no pilot on real outcomes"},
+  "lock_files": ["docs/PROTOCOL_PHASE7B.md", "configs/protocol_phase7b.json", "src/ec418/data/cinc2016.py", "src/ec418/evaluation/p7b_estimands.py", "tests/test_p7b.py"],
+  "governing": {"lock_file": "configs/protocol_phase7b_lock.sha256", "tag": "protocol-phase7b-prereg"}
+}

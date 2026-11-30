@@ -1,0 +1,43 @@
+== H vs S disagreement (outcome-blind) ==
+                                         0           1           2           3           4           5           6
+group                                  all  training-a  training-b  training-c  training-d  training-e  training-f
+recordings                            3153         409         490          31          55        2054         114
+recordings_common_empty                280          17         122           4           3         128           6
+recordings_common_nonempty            2873         392         368          27          52        1926         108
+identical_on_common                   2583         296         335          10          38        1812          92
+share_identical_nonempty           0.89906    0.755102    0.910326     0.37037    0.730769     0.94081    0.851852
+cols_differ_median                     0.0         0.0         0.0    0.006893         0.0         0.0         0.0
+cols_differ_p75                        0.0         0.0         0.0    0.116506     0.00565         0.0         0.0
+cols_differ_p90                   0.001011    0.066399         0.0     0.24701     0.14088         0.0    0.102291
+cols_differ_p99                   0.636105    0.370246    0.375312    0.524654    0.444727    0.641588    0.640996
+cols_differ_pooled                 0.02152     0.02481    0.011938    0.084585    0.039304    0.016816    0.049278
+recordings_with_S1S2_swap_cols         201          52           9           8           9         108          15
+recordings_with_sysdia_swap_cols       236          68          16          12          12         113          15
+swap_S1S2_cols_share              0.002305    0.002476    0.000901    0.004389    0.002644     0.00186    0.007866
+swap_sysdia_cols_share            0.008936    0.008916    0.004813    0.020012    0.014563    0.007671    0.023584
+onset_med_abs_ms_median                0.0         0.0         0.0         0.0         0.0         0.0         0.0
+onset_med_abs_ms_p25                   0.0         0.0         0.0         0.0         0.0         0.0         0.0
+onset_med_abs_ms_p75                   0.0         0.0         0.0         0.0         0.0         0.0         0.0
+onset_med_abs_ms_p90                   0.0         0.0         0.0        25.1         0.0         0.0         0.0
+S1_med_abs_ms_median                   0.0         0.0         0.0         0.0         0.0         0.0         0.0
+S2_med_abs_ms_median                   0.0         0.0         0.0         0.0         0.0         0.0         0.0
+onsets_H                            167910       29012        6598        3611        1673      118537        8479
+onsets_unmatched_share            0.026514    0.020233    0.012276    0.057048    0.038255    0.025671    0.055549
+recordings_any_unmatched               221          61          13           9          12         111          15
+recordings_without_matched_onset       283          17         122           4           3         130           7
+share_matched_onsets_exact        0.982968    0.968936    0.988952    0.869897    0.952144    0.990216    0.977647
+
+== common support by source and class (registered eligibility: scripts/p7b_00_eligibility.py) ==
+    source        y  recordings  cols_total  cols_noise  cols_common  recordings_noise  recordings_common_empty  cols_removed  share_cols_removed
+training-a   normal         117      475805        8370       467140                 5                        1          8665            0.018211
+training-a abnormal         292     1190398       67408      1122553                24                       16         67845            0.056994
+training-b   normal         386      385628       92559       292804                98                       91         92824            0.240709
+training-b abnormal         104      103157       30850        72250                32                       31         30907            0.299611
+training-c   normal           7       34514           0        34512                 0                        0             2            0.000058
+training-c abnormal          24      157063       17261       139787                 4                        4         17276            0.109994
+training-d   normal          27       39662        3811        35436                 8                        1          4226            0.106550
+training-d abnormal          28       64501        8417        55343                13                        2          9158            0.141982
+training-e   normal        1871     5484607      302600      5180677               111                       91        303930            0.055415
+training-e abnormal         183      471859      179104       288623                75                       37        183236            0.388328
+training-f   normal          80      333223       31834       300830                15                        3         32393            0.097211
+training-f abnormal          34      138706       28680       109536                14                        3         29170            0.210301

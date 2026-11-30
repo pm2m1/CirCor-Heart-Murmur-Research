@@ -1,0 +1,34 @@
+    design fold       test  n_test  test_abnormal  n_train  train_abnormal  test_subjects
+      LOSO    0 training-a     409            292     2744             373            NaN
+      LOSO    1 training-b     490            104     2663             561            NaN
+      LOSO    2 training-c      31             24     3122             641            NaN
+      LOSO    3 training-d      55             28     3098             637            NaN
+      LOSO    4 training-e    2054            183     1099             482            NaN
+      LOSO    5 training-f     114             34     3039             631            NaN
+training-b r0f0 training-b      98             20      392              84           21.0
+training-b r0f1 training-b      98             21      392              83           21.0
+training-b r0f2 training-b      97             20      393              84           21.0
+training-b r0f3 training-b     100             23      390              81           22.0
+training-b r0f4 training-b      97             20      393              84           21.0
+training-b r1f0 training-b      98             20      392              84           22.0
+training-b r1f1 training-b      97             20      393              84           21.0
+training-b r1f2 training-b      98             21      392              83           21.0
+training-b r1f3 training-b     100             23      390              81           22.0
+training-b r1f4 training-b      97             20      393              84           20.0
+training-b r2f0 training-b      98             21      392              83           21.0
+training-b r2f1 training-b      98             20      392              84           21.0
+training-b r2f2 training-b      97             20      393              84           21.0
+training-b r2f3 training-b     100             23      390              81           22.0
+training-b r2f4 training-b      97             20      393              84           21.0
+training-b r3f0 training-b      98             20      392              84           21.0
+training-b r3f1 training-b      97             20      393              84           21.0
+training-b r3f2 training-b      97             20      393              84           21.0
+training-b r3f3 training-b      98             21      392              83           21.0
+training-b r3f4 training-b     100             23      390              81           22.0
+training-b r4f0 training-b      98             20      392              84           22.0
+training-b r4f1 training-b      97             20      393              84           21.0
+training-b r4f2 training-b      97             20      393              84           20.0
+training-b r4f3 training-b     100             23      390              81           22.0
+training-b r4f4 training-b      98             21      392              83           21.0
+configs/p7b_folds_loso.csv 196c4150240690ffd2b3040094e6785d218a647176ab22f4927e107ab03c3529
+configs/p7b_folds_trainingb.csv 4d39c3163a9744e4598d25b55254509893662e76dbd0a852eb0e1a38b57e75e7

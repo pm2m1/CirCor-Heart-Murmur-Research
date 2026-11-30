@@ -1,0 +1,70 @@
+PHASE 7B DATA PROVENANCE (PhysioNet/CinC Challenge 2016 v1.0.0)
+
+Project page: https://physionet.org/content/challenge-2016/1.0.0/ (version 1.0.0, published 2016-03-04)
+Licence (as stated on the project page): Open Data Commons Attribution License v1.0 (ODC-By 1.0);
+  https://opendatacommons.org/licenses/by/1-0/ . Required citation: Liu C, Springer D, Li Q, et al. An open access
+  database for the evaluation of heart sound algorithms. Physiol Meas 2016;37(12):2181-2213,
+  doi:10.1088/0967-3334/37/12/2181; and the standard PhysioNet citation. Data are kept out of git (data/external/).
+Download 2026-12-01: https://physionet.org/files/challenge-2016/1.0.0/<archive> redirects (HTTP 302) to
+  https://physionet-open.s3.amazonaws.com/challenge-2016/1.0.0/<archive>; fetched with curl -L; no top-level
+  checksum list is published (https://physionet.org/files/challenge-2016/1.0.0/SHA256SUMS.txt returns HTTP 404).
+
+Archives (size bytes = size in the server directory listing; unzip -t passes):
+  training.zip      190112103 bytes  sha256 e750fbfd0ca60288f44eb45e4065b356defb821f249baa28b8cb02b576ae6dcb
+  validation.zip     18379542 bytes  sha256 3808beb2eb36d645f3c4602eb5a21fa6e6222505f940d399221321bfbe82faa1
+  annotations.zip    10542695 bytes  sha256 142e265049e33136f9d9da6886a88f0a2401be674988aa6a6cfaef7ff55a1f0b
+
+DOCUMENTATION MISMATCH (accepted by the researcher, option (a), 2026-12-01):
+  The project-page prose says the training set 'consists of five databases (A through E) containing a total of
+  3,126 heart sound recordings' and a 'zip archive (169 MB)'. The v1.0.0 file set has six databases
+  (training-a ... training-f) with 3,240 recordings and training.zip is 190,112,103 bytes. The server folder dates
+  are after the 2016-03-04 release (training-f 2016-09-02; training-a 2016-09-03; training-b, -d, -e 2017-04-25;
+  training-c 2018-11-09; annotations.zip 2022-07-28). Every per-folder SHA256SUMS list shipped in training-a ...
+  training-f verifies (below).
+  TriFusion-PCGNet (Life 2026;16(9):1417, Table S1) reports the same 3,240 training recordings (2,575 normal,
+  665 abnormal). The downloaded archive is used as the v1.0.0 file set.
+
+Extracted files (excluding __MACOSX and .DS_Store): 13550; per-file SHA-256: results/tables/p7b/file_inventory.csv
+  training-a: shipped SHA256SUMS 1227/1227 files verify
+  training-b: shipped SHA256SUMS 984/984 files verify
+  training-c: shipped SHA256SUMS 66/66 files verify
+  training-d: shipped SHA256SUMS 114/114 files verify
+  training-e: shipped SHA256SUMS 4286/4286 files verify
+  training-f: shipped SHA256SUMS 232/232 files verify
+
+Training recordings: 3240 (fs 2000 Hz, mono, 16-bit PCM for all).
+Recordings WITHOUT H and S annotations: 87 (sources: {'training-e': 87}).
+  They are also absent from the Online Appendix and from annotations/updated/REFERENCE_withSQI.csv; no reason is
+  given in the files or on the project page. Excluded from every Phase-7B arm (outcome-independent; decision 3).
+  REFERENCE.csv labels of the excluded recordings: {'normal': 87}
+Label sources on the 3153 annotated recordings: REFERENCE.csv vs updated REFERENCE_withSQI.csv mismatches 0; updated vs Online Appendix class mismatches 0. Labels used: updated file (column 2).
+Noisy spans in H ('(N' ... 'N)'): 428 spans in 399 recordings; none in S.
+
+Per source (annotated recordings; y from the updated labels; sqi 0 = 'unsure'):
+            all_recordings  without_annotation  recordings  normal  abnormal  unsure_sqi0  abnormal_by_sqi0  with_noise_spans  dur_median_s  dur_min_s  dur_max_s
+source                                                                                                                                                           
+training-a             409                   0         409   117.0     292.0           17              16.0                29       35.5965     9.2650    36.5020
+training-b             490                   0         490   386.0     104.0          122              31.0               130        8.0000     5.3055     8.0000
+training-c              31                   0          31     7.0      24.0            4               4.0                 4       44.4200     9.6490   121.9985
+training-d              55                   0          55    27.0      28.0            3               2.0                21       12.3290     6.6075    48.5400
+training-e            2141                  87        2054  1871.0     183.0          128              37.0               186       21.1655     8.0570   101.6730
+training-f             114                   0         114    80.0      34.0            5               3.0                29       31.7280    29.3760    59.6160
+
+Validation set: 301 WAV files; byte-identical (SHA-256 of the raw WAV) to the training file of the same name: 301/301; identical PCM samples: 301/301; validation REFERENCE label equal to training REFERENCE.csv: 301/301.
+  The validation set is a copy of training files and is excluded from Phase 7B.
+
+Duplicates within the 3,240 training recordings (identical raw WAV bytes or identical PCM samples): 0 groups, 0 recordings; cross-source groups 0; groups with conflicting labels 0 (results/tables/p7b/duplicates.csv). Near-duplicates (different PCM) are not searched.
+
+Subject mapping:
+  Official PhysioNet metadata (annotations/Online Appendix_training set.csv, column 'Subject ID'): 490 recordings, sources training-b; all other sources have no subject ID.
+  TriFusion-PCGNet Table S2: 490 rows, 106 subjects, sources training-b; subject IDs identical to the official appendix for every row: True; original record names equal: True; labels equal: True. Its Table S1 marks 490 of 3240 recordings with a subject ID (SHA-256 equal to ours: True).
+  The paper states that IDs for the remaining recordings 'were not inferred from filenames or recording identifiers'.
+  Conclusion: the mapping is credible but covers training-b only (490 of 3,240), so it is not complete; primary design =
+  leave-one-source-database-out with duplicate groups kept together (recording-level estimand); training-b subject-grouped
+  folds are a secondary design. The project page notes 'Files from the same patient are unlikely to be numerically
+  adjacent', i.e. a subject can contribute several recordings; outside training-b these cannot be identified.
+  training-b: subjects with recordings of both classes 0; recordings per subject (min/median/max) 1/5/6.
+
+Murmur fields (Online Appendix 'Murmurs': 2 None, 3 Weak, 4 Strong, 6 Unclear) for annotated training-b recordings:
+  2.0: 412; 3.0: 48; 4.0: 26; 6.0: 4
+  Other sources: no murmur field (non-null counts 0).
