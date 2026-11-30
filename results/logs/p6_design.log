@@ -1,0 +1,23 @@
+          section                                   name      value                                               source
+precision_history                      halfwidth95_count  87.000000 results/tables/p5/precision_from_history_summary.csv
+precision_history              halfwidth90_implied_count  87.000000 results/tables/p5/precision_from_history_summary.csv
+precision_history                        halfwidth95_min   0.004963 results/tables/p5/precision_from_history_summary.csv
+precision_history                halfwidth90_implied_min   0.004166 results/tables/p5/precision_from_history_summary.csv
+precision_history                        halfwidth95_50%   0.046236 results/tables/p5/precision_from_history_summary.csv
+precision_history                halfwidth90_implied_50%   0.038805 results/tables/p5/precision_from_history_summary.csv
+precision_history                        halfwidth95_max   0.056971 results/tables/p5/precision_from_history_summary.csv
+precision_history                halfwidth90_implied_max   0.047815 results/tables/p5/precision_from_history_summary.csv
+     precision_p5                        seed_sd_delta_k   0.030246                        results/logs/p5_analysis.json
+     precision_p5                          seed_range_lo   0.121961                        results/logs/p5_analysis.json
+     precision_p5                          seed_range_hi   0.201535                        results/logs/p5_analysis.json
+     precision_p5                    primary_halfwidth95   0.041200                        results/logs/p5_analysis.json
+     precision_p5                    primary_halfwidth90   0.034767                        results/logs/p5_analysis.json
+               q4                               patients 874.000000                                      patient headers
+               q4                                 absent 695.000000                                      patient headers
+               q4                                present 179.000000                                      patient headers
+               q4 present_with_diastolic_murmur_excluded   5.000000                                      patient headers
+               q4                 present_diastolic_only   1.000000                                      patient headers
+               q4          present_systolic_only_grade_I 102.000000                                      patient headers
+               q4         present_systolic_only_grade_II  27.000000                                      patient headers
+               q4        present_systolic_only_grade_III  45.000000                                      patient headers
+               q4    present_systolic_only_without_grade   0.000000                                      patient headers

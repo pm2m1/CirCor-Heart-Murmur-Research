@@ -1,0 +1,23 @@
+section,name,value,source
+precision_history,halfwidth95_count,87.0,results/tables/p5/precision_from_history_summary.csv
+precision_history,halfwidth90_implied_count,87.0,results/tables/p5/precision_from_history_summary.csv
+precision_history,halfwidth95_min,0.004963172774047726,results/tables/p5/precision_from_history_summary.csv
+precision_history,halfwidth90_implied_min,0.004165520006790056,results/tables/p5/precision_from_history_summary.csv
+precision_history,halfwidth95_50%,0.046235817714009766,results/tables/p5/precision_from_history_summary.csv
+precision_history,halfwidth90_implied_50%,0.03880506129568677,results/tables/p5/precision_from_history_summary.csv
+precision_history,halfwidth95_max,0.05697055334968097,results/tables/p5/precision_from_history_summary.csv
+precision_history,halfwidth90_implied_max,0.047814571561339385,results/tables/p5/precision_from_history_summary.csv
+precision_p5,seed_sd_delta_k,0.030245528462444497,results/logs/p5_analysis.json
+precision_p5,seed_range_lo,0.12196053213295299,results/logs/p5_analysis.json
+precision_p5,seed_range_hi,0.20153530806639608,results/logs/p5_analysis.json
+precision_p5,primary_halfwidth95,0.0411996191939995,results/logs/p5_analysis.json
+precision_p5,primary_halfwidth90,0.034767490411065416,results/logs/p5_analysis.json
+q4,patients,874.0,patient headers
+q4,absent,695.0,patient headers
+q4,present,179.0,patient headers
+q4,present_with_diastolic_murmur_excluded,5.0,patient headers
+q4,present_diastolic_only,1.0,patient headers
+q4,present_systolic_only_grade_I,102.0,patient headers
+q4,present_systolic_only_grade_II,27.0,patient headers
+q4,present_systolic_only_grade_III,45.0,patient headers
+q4,present_systolic_only_without_grade,0.0,patient headers

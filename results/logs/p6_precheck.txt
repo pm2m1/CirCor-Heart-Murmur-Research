@@ -1,0 +1,30 @@
+Phase 6 precheck 2026-11-30T15:19:24Z
+branch phase6-tolerance from phase5-timing @ 484ffa93fce96a3493906c8af4de4fef44963242
+tag phase5-results (e42eb6c12a22c30e3a1dcd78afd5808a6129bd6d) is in history
+tracked tree clean: yes; untracked: ?? results/logs/p6_precheck.txt ?? submission/ 
+--- freeze checks
+MANIFEST_v1: 52 OK, 0 not OK
+MANIFEST_final: 311 OK, 0 not OK
+--- pytest
+98 passed, 1 warning in 2.68s
+--- Phase-5 locks at their tags
+  (working-tree docs/PROTOCOL_V4_PREREG.md differs from configs/protocol_v4_lock.sha256 — expected only if a later lock supersedes)
+  (working-tree configs/protocol_v4.json differs from configs/protocol_v4_lock.sha256 — expected only if a later lock supersedes)
+  (working-tree src/ec418/features/phase_shift.py differs from configs/protocol_v4_lock.sha256 — expected only if a later lock supersedes)
+  (working-tree tests/test_p5_shift.py differs from configs/protocol_v4_lock.sha256 — expected only if a later lock supersedes)
+protocol-v4-prereg (20709c0) configs/protocol_v4_lock.sha256: 4 files, 0 mismatches at tag; lock file unchanged since tag: yes
+  (working-tree docs/PROTOCOL_V4_PREREG.md differs from configs/protocol_v4_lock_a1.sha256 — expected only if a later lock supersedes)
+  (working-tree configs/protocol_v4.json differs from configs/protocol_v4_lock_a1.sha256 — expected only if a later lock supersedes)
+  (working-tree src/ec418/features/phase_shift.py differs from configs/protocol_v4_lock_a1.sha256 — expected only if a later lock supersedes)
+  (working-tree tests/test_p5_shift.py differs from configs/protocol_v4_lock_a1.sha256 — expected only if a later lock supersedes)
+protocol-v4-prereg-a1 (7244ee2) configs/protocol_v4_lock_a1.sha256: 4 files, 0 mismatches at tag; lock file unchanged since tag: yes
+protocol-v4-prereg-a2 (1023ac6) configs/protocol_v4_lock_a2.sha256: 4 files, 0 mismatches at tag; lock file unchanged since tag: yes
+--- Phase-5 inputs
+data/raw/circor_training_data: 10433 files (symlinked files; counted with find -L), 3163 expert .tsv segmentations
+data/interim/e1b/springer: 3163 files
+data/interim/e4/windows: 3007 files
+results/logs/e4_models: 25 files
+data/interim/p5/features: 600 files
+results/predictions/e1_predictions.csv 52441 lines
+results/predictions/p3_g2_predictions.csv 131101 lines
+results/predictions/p5_predictions.csv 209761 lines
