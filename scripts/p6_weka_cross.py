@@ -52,7 +52,6 @@ def main():
     jobs, meta = [], []
     for rep in REPS:
         train_set = f"P6A_{rep}"
-        thr = r1[r1.set == train_set]
         for (r, k), g in ft.groupby(["repeat", "outer_fold"]):
             tr, te = g[g.role == "train"], g[g.role == "test"]
             PA = W06.patient_matrix(train_set, patients, r, k)

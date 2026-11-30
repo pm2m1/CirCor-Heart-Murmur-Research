@@ -58,11 +58,13 @@ for name in ["Wstft_SCq", "Wwpd_SCq", "SCq_only"]:
 for rep in ["stft", "wpd"]:                    # Phase-5 timing (scripts/p5_run.py; docs/PROTOCOL_V4_PREREG.md + P5-A1, P5-A2)
     for arm in ["P5A", "P5C"] + [f"P5{x}{s}" for x in "BS" for s in [101, 202, 303, 404, 505]]:
         SETFILE[f"{arm}_{rep}"] = "data/interim/p5/features/r{r}_f{k}/rec_features_" + arm + "_" + rep + ".csv"
-for rep in ["stft", "wpd"]:                    # Phase-6 tolerance (scripts/p6_run.py; docs/PROTOCOL_V5_PREREG.md + P6-A1)
-    for arm in (["P6A", "P6SWsd", "P6SWfull"] + [f"P6G{c}k{s}" for c in ["02", "05", "10", "20", "40"]
-                                               for s in [101, 202, 303, 404, 505]]
-                + [f"P6SWhalfk{s}" for s in [101, 202, 303, 404, 505]]):
-        SETFILE[f"{arm}_{rep}"] = "data/interim/p6/features/r{r}_f{k}/rec_features_" + arm + "_" + rep + ".csv"
+_P6 = json.load(open("configs/protocol_v5.json"))       # Phase-6 tolerance (scripts/p6_run.py; PROTOCOL_V5_PREREG + P6-A1)
+_P6A = _P6["arms"]
+for rep in [_P6["representations"]["primary"]] + _P6["representations"]["secondary"]:
+    for arm in (["P6A", "P6SWsd", "P6SWfull"] + [f"P6G{int(round(f * 100)):02d}k{s}" for f in _P6A["G"]["levels"]
+                                               for s in _P6A["G"]["seeds"]]
+                + [f"P6SWhalfk{s}" for s in _P6A["SW_half"]["seeds"]]):
+        SETFILE[f"{arm}_{rep}"] = (_P6["outputs"]["features"].replace("{SET}", arm + "_" + rep))
 B1_USED = ["b1_entropy_cv", "b1_slope", "b1_Hurst_spectral_mode", "b1_LeftSlope", "b1_RightSlope",
            "b1_LeftTangent", "b1_LeftTangentPoint", "b1_RightTangentPoint"]
 

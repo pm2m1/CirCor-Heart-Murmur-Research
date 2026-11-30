@@ -37,7 +37,7 @@ T = CFG["outputs"]["tables"].rstrip("/")
 os.makedirs(T, exist_ok=True)
 AR = CFG["arms"]
 LEVELS, GSEEDS, HSEEDS = AR["G"]["levels"], AR["G"]["seeds"], AR["SW_half"]["seeds"]
-P5SEEDS = [101, 202, 303, 404, 505]
+P5SEEDS = json.load(open("configs/protocol_v4.json"))["shift"]["seeds"]      # Phase-5 B_k seeds (Phase-5 protocol JSON)
 NB, BSEED = CFG["bootstrap"]["n_boot"], CFG["bootstrap"]["seed"]
 C95, C90 = CFG["bootstrap"]["ci95"], CFG["bootstrap"]["ci90"]
 M = CFG["margin"]
@@ -56,6 +56,10 @@ GOV_COMMIT = _gc.stdout.strip()
 if _gc.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", GOV_COMMIT):
     raise SystemExit("cannot resolve the governing tag")
 
+_FT = pd.read_csv(CFG["data"]["folds"])
+N_PAT, N_REP = int(_FT.patient_id.nunique()), int(_FT.repeat.nunique())
+ROWS_PER_SET = N_PAT * N_REP * len(CLFS)              # one prediction per patient, repeat and classifier
+N_SETS = CFG["weka"]["sets_total"]
 r1 = pd.read_csv(CFG["outputs"]["r1_predictions"])
 r2 = pd.read_csv(CFG["outputs"]["r2_predictions"])
 p5 = pd.read_csv(CFG["data"]["p5_predictions"])
@@ -95,8 +99,9 @@ print(G.to_string(index=False))
 if not G["pass"].all():
     raise SystemExit("a gate failed: no Phase-6 number is reported")
 n_rows_r1 = r1.groupby("set").size()
-if not (n_rows_r1 == 8740).all() or len(n_rows_r1) != 66 or r2.groupby("set").size().ne(8740).any() or r2.set.nunique() != 66:
-    raise SystemExit("prediction files do not contain 66 sets x 8740 rows")
+if (not (n_rows_r1 == ROWS_PER_SET).all() or len(n_rows_r1) != N_SETS or r2.groupby("set").size().ne(ROWS_PER_SET).any()
+        or r2.set.nunique() != N_SETS):
+    raise SystemExit(f"prediction files do not contain {N_SETS} sets x {ROWS_PER_SET} rows")
 
 
 # ---------------------------------------------------------------- wide table and joint bootstrap
@@ -109,7 +114,7 @@ def wide(clf, rep, patients=None):
     W = None
     for name, df, s in cols(rep):
         d = df[(df.set == s) & (df.clf == clf)]
-        if d.groupby("repeat").patient_id.nunique().tolist() != [874] * 5 or d.duplicated(["patient_id", "repeat"]).any():
+        if d.groupby("repeat").patient_id.nunique().tolist() != [N_PAT] * N_REP or d.duplicated(["patient_id", "repeat"]).any():
             raise SystemExit(f"{s} {clf}: not one prediction per patient and repeat")
         d = d.groupby(KEY, as_index=False).score.mean().rename(columns={"score": name})
         W = d if W is None else W.merge(d, on=KEY, validate="one_to_one")
@@ -309,6 +314,8 @@ AG.to_csv(f"{T}/agreement_by_level.csv", index=False)
 SA = None
 for path in [CFG["outputs"]["support_audit"], CFG["outputs"]["support_audit"] + ".gz"]:
     if os.path.exists(path):
+        if SA is not None:
+            raise SystemExit("both plain and .gz support audit exist")
         SA = pd.read_csv(path)
 sas = []
 for rep in REPS:
@@ -386,7 +393,7 @@ def crow_of(name, reg, clf=PCLF, rep=PREP):
 
 
 json.dump(dict(governing=dict(tag=CFG["governing"]["tag"], commit=GOV_COMMIT, lock=CFG["governing"]["lock_file"]),
-               gates=gates, n_patients=874, n_boot=NB, boot_seed=BSEED,
+               gates=gates, n_patients=N_PAT, n_boot=NB, boot_seed=BSEED,
                q1_r1=[crow_of(f"Delta_f={f} (A - mean_k G_f,k)", "R1") for f in LEVELS],
                q3_r2=[crow_of(f"Delta_f={f} (A - mean_k G_f,k)", "R2") for f in LEVELS],
                tolerance=TOL.iloc[0].to_dict(),
@@ -411,6 +418,8 @@ for ax, xkey, xlab in [(axes[0], "f", "added misalignment f (fraction of a cardi
                        (axes[1], "ms", f"added misalignment (ms, f × median T_r = {TR_MS:g} ms; log scale)")]:
     scale = 1.0 if xkey == "f" else TR_MS
     if xkey == "f":
+        # pre-registered JSON copy (6 decimals) of seg_error_summary.csv; kept so the tagged figure reproduces byte-for-byte
+        # (docs/P6_AUDIT.md finding 13: documented, not fixed)
         med, lo, hi, p90 = (P1["seg_error_pooled_frac_T_median"], P1["seg_error_pooled_frac_T_p25"],
                             P1["seg_error_pooled_frac_T_p75"], P1["seg_error_pooled_frac_T_p90"])
     else:

@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 from multiprocessing import Pool
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -53,7 +54,7 @@ check(_fs.startswith(D["folds_sha256_prefix"]), "folds file hash differs from th
 from ec418.data.circor import load_patients, load_segmentation, recording_table
 from ec418.features import phase_shift as P
 from ec418.features import phase_shift_p6 as P6
-from ec418.features.extract import aligned_features
+from ec418.features.extract import MIN_DIA_COLUMNS, MIN_S1_COLUMNS, MIN_SYS_COLUMNS, aligned_features
 from ec418.preprocessing.signal import load_wav, preprocess
 from ec418.segmentation import lr_hsmm as H
 from ec418.segmentation import spans as SP
@@ -69,7 +70,7 @@ SWFULL = {int(a): b for a, b in AR["SW_full"]["mapping"].items()}
 MINC = CFG["T_r"]["min_complete_cycles"]
 G1_TOL = CFG["gates"]["G1"]["max_abs_diff_lt"]
 REPS = [CFG["representations"]["primary"]] + CFG["representations"]["secondary"]
-CMIN = (10, 40, 40)                                   # S1, systole, diastole minimum of aligned_features (eligibility)
+CMIN = (MIN_S1_COLUMNS, MIN_SYS_COLUMNS, MIN_DIA_COLUMNS)   # aligned_features' coverage minimum (eligibility)
 check(SWSD == P6.SWAP_SD and SWFULL == P6.SWAP_FULL, "swap mappings differ from the JSON")
 check(GTAG == "p6g" and HTAG == "p6h" and AR["SW_half"]["seed_string"] == "p6h:{seed}:{rec_id}", "seed-string tags differ")
 check(all(AR[a]["prefix"] == "{rep}A" for a in ["A", "G", "SW_sd", "SW_full", "SW_half"]), "prefixes differ from the JSON")
@@ -178,7 +179,8 @@ def fold_job(rk):
         d = det[assign[v["patient"]]]
         p = d.proba(v["X"])
         mask = SP.column_mask(topk(p, n_keep(d.train_annotated_frac, p.size)), v["n_cols"])
-        mask_ref = mask.copy()
+        p2 = d.proba(v["X"])                         # independent recomputation of the selection mask (check below)
+        mask_ref = SP.column_mask(topk(p2, n_keep(d.train_annotated_frac, p2.size)), v["n_cols"])
         lab0 = v["lab0"]
         labA = P.apply_mask(lab0, mask)
         T, fb = (v["T"], False) if v["T"] is not None else (t_fb, True)
@@ -189,7 +191,8 @@ def fold_job(rk):
         for f, s, a in GARMS:
             mag = P6.graded_magnitude(f, T)
             dr = P6.graded_offset(f, s, rec_id, T, GTAG)
-            ck(abs(dr) == mag and mag >= 1 and np.sign(dr) in (-1, 1), rec_id, a, "graded offset")
+            u = float(np.random.default_rng(zlib.crc32(f"{GTAG}:{f}:{s}:{rec_id}".encode())).random())
+            ck(mag >= 1 and dr == (-1 if u < 0.5 else 1) * mag, rec_id, a, "graded offset differs from the recomputed draw")
             sh = P.shift_labels(lab0, dr)
             ck(np.array_equal(sh == 0, lab0 == 0), rec_id, a, "zero positions moved")
             ck(sorted(sh[sh != 0]) == sorted(lab0[lab0 != 0]), rec_id, a, "label multiset changed")
@@ -212,8 +215,8 @@ def fold_job(rk):
             lab[a] = P.apply_mask(hl, used[a])
             sl[f"swapped_{a[2:]}"] = sel
             sl[f"res_{a[2:]}"] = P.agreement(labA, lab[a])[0]
-        ck(set(used) == set(ARMS) and all(m_ is mask for m_ in used.values()) and np.array_equal(mask, mask_ref)
-           and np.array_equal(labA, P.apply_mask(lab0, mask_ref)), rec_id, "selection mask differs between arms")
+        ck(set(used) == set(ARMS) and all(np.array_equal(m_, mask_ref) for m_ in used.values())
+           and np.array_equal(labA, P.apply_mask(lab0, mask_ref)), rec_id, "selection mask differs from the recomputed mask")
         slog.append(sl)
         x2 = preprocess(load_wav(v["wav"]), 4000, FS2, 25.0, 900.0)
         maps = {"stft": stft_energy_map(x2, FS2, 4), "wpd": wpd_energy_map(x2, "db4", 4)}
