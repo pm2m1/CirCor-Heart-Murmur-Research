@@ -65,6 +65,12 @@ for rep in [_P6["representations"]["primary"]] + _P6["representations"]["seconda
                                                for s in _P6A["G"]["seeds"]]
                 + [f"P6SWhalfk{s}" for s in _P6A["SW_half"]["seeds"]]):
         SETFILE[f"{arm}_{rep}"] = (_P6["outputs"]["features"].replace("{SET}", arm + "_" + rep))
+_P7 = json.load(open("configs/protocol_phase7a.json"))  # Phase-7A (scripts/p7_run.py; PROTOCOL_PHASE7A + P7A-A1)
+for rep in [_P7["representations"]["primary"]] + _P7["representations"]["secondary"]:
+    for arm in (["P7A", "P7F100", "P7D100", "P7PF"]
+                + [f"P7{fam}{int(round(p * 100)):03d}k{s}" for fam in ["F", "D"]
+                   for p in _P7["assignment"]["intermediate_doses"] for s in _P7["assignment"]["seeds"]]):
+        SETFILE[f"{arm}_{rep}"] = _P7["outputs"]["features"].replace("{SET}", arm + "_" + rep)
 B1_USED = ["b1_entropy_cv", "b1_slope", "b1_Hurst_spectral_mode", "b1_LeftSlope", "b1_RightSlope",
            "b1_LeftTangent", "b1_LeftTangentPoint", "b1_RightTangentPoint"]
 
