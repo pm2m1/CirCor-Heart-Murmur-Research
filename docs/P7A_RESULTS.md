@@ -160,7 +160,8 @@ not evidence of label leakage; `docs/P7_AUDIT.md` A0.3).
    408 blocks failed although the keys were identical (the stricter G-HALF and G-R2 comparisons had passed). The script
    exited before any AUROC was computed (log `results/logs/p7_analysis_failed_gkeys_run1.log`, table
    `results/tables/p7/gate_failed_gkeys_run1.csv`). The reference was restricted to the block's classifier (one line,
-   marked "deviation 1" in `scripts/p7_analyze.py`), a direct check confirmed 0 of 408 blocks differ, and the analysis was
+   marked "deviation 1" in `scripts/p7_analyze.py`), a direct check confirmed 0 of 408 blocks differ (regenerated post-audit by `scripts/p7_check_keys.py` →
+   `results/tables/p7/check_keys.csv`; with the original two-classifier reference all 408 differ), and the analysis was
    rerun from the start; every gate passes.
 2. G-PF is implemented by computing PF from the three distinct labelings of each recording (A, F-swapped, D-swapped)
    and checking that every set's labels equal one of them; this is equivalent to computing PF for every set.
@@ -172,5 +173,12 @@ not evidence of label leakage; `docs/P7_AUDIT.md` A0.3).
    gzipped; none reached that size.
 6. Pair-type status uses each patient's recordings that are eligible in at least one outer-test row; every one of the
    874 patients has at least one such recording (4 patient-repeat combinations have no eligible outer-test recording in
-   that repeat; their features are all missing in every set, as in Phases 5–6).
+   that repeat — patient 68269 in repeats 0–3; their features are all missing in every set, as in Phases 5–6). Regenerated
+   post-audit by `scripts/p7_check_patients.py` → `results/tables/p7/check_patients.csv` (stft and wpd).
 7. The analysis was run twice; the second run reproduced every table, the JSON and the figure byte-for-byte.
+
+**Independent audit (2026-12-01):** clean; byte-for-byte reproduction and independent recomputation of the dose
+assignments, the mixture feature files and the primary, replication and trapezoid endpoints; no finding changes a number
+or label. Results tagged `phase7a-results` (`1b3345d`). Findings, erratum, post-results provenance fixes and their
+verification, and the post-audit per-seed PF table (`results/tables/p7/pf_contrasts_per_seed.csv`):
+[`P7A_AUDIT.md`](P7A_AUDIT.md).
