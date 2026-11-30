@@ -1,14 +1,19 @@
-"""Phase-6 Part 1, outcome-blind: real automatic segmentation error vs the expert segmentation
-(docs/PROTOCOL_V5_PREREG.md section 1.5.1; parameters from configs/protocol_v5.json "seg_error").
+"""Phase-6 Part 1, outcome-blind: agreement of the automatic segmentation with the CirCor reference annotations
+(docs/PROTOCOL_V5_PREREG.md section 1.5.1 as amended by P6-A1; parameters from configs/protocol_v5.json "seg_error").
+
+The reference .tsv labels come from voting between three automatic algorithms, reviewed beat by beat by cardiac
+physiologists, and were retained only for sections judged high quality and representative
+(https://physionet.org/content/circor-heart-sound/1.0.3/). The LR-HSMM was trained on such labels, so agreement is
+likely optimistic, especially for noisy recordings. This is not an error against an independent ground truth.
 
 Every binary-task recording is decoded ONCE with the repeat-0 outer-fold HSMM of the fold in which its patient is a test
 patient (trained exactly as scripts/p5_00_label_structure.py / p3_g2_run.py: training patients of (repeat 0, fold k),
-seed 10k). S1 and S2 onsets (phase_shift_p6.onsets) of the expert .tsv and of the automatic segmentation are matched
+seed 10k). S1 and S2 onsets (phase_shift_p6.onsets) of the reference .tsv and of the automatic segmentation are matched
 (phase_shift_p6.match_onsets, nearest automatic onset of the same state, matched if |error| <= max_match_ms).
 T_r = median complete-cycle length of the automatic lab0 (columns of 16 samples at 2 kHz = 8 ms), as Phase 5.
 No murmur label, energy map, feature, detector output, prediction or metric is used.
 Note: automatic boundaries lie on a 20 ms grid offset by half a 50 Hz frame ((a - 0.5)/50 s, states_to_segments); about
-half of the expert boundaries lie on a 20 ms grid offset by 0.25 ms, so a same-frame match shows |error| of ~10 ms.
+half of the reference boundaries lie on a 20 ms grid offset by 0.25 ms, so a same-frame match shows |error| of ~10 ms.
 Onset-level shares within 10.5 / 30.5 / 50.5 / 100 ms are reported to make this quantization visible.
 usage: NPROC=5 .venv/bin/python scripts/p6_00_seg_error.py -> results/tables/p6/seg_error.csv, seg_error_summary.csv
 """
@@ -71,15 +76,15 @@ def fold_job(k):
             seg, failed = np.zeros((0, 3)), True
         lab0 = column_labels(seg, int(np.ceil(n_samples / HOP)), HOP, FS2)
         t_r = P.median_cycle_cols(lab0, CFG["T_r"]["min_complete_cycles"])
-        expert = load_segmentation(x.tsv)
+        ref = load_segmentation(x.tsv)
         row = dict(rec_id=x.rec_id, patient_id=x.patient_id, fold=k, decode_failed=failed,
                    T_r_cols=t_r if t_r is not None else np.nan)
         pooled_err, n_exp_all, n_un_all = [], 0, 0
         band = {w: 0 for w in ONSET_BANDS_MS}
         for st, name in [(1, "S1"), (3, "S2")]:
-            e_on, a_on = P6.onsets(expert, st), P6.onsets(seg, st)
+            e_on, a_on = P6.onsets(ref, st), P6.onsets(seg, st)
             err, ok = P6.match_onsets(e_on, a_on, MAXMS)
-            row.update({f"n_expert_{name}": int(e_on.size), f"n_auto_{name}": int(a_on.size),
+            row.update({f"n_ref_{name}": int(e_on.size), f"n_auto_{name}": int(a_on.size),
                         f"n_matched_{name}": int(ok.sum()),
                         f"share_unmatched_{name}": float(1 - ok.mean()) if e_on.size else np.nan,
                         f"med_abs_err_{name}_ms": med(np.abs(err[ok])), f"med_signed_err_{name}_ms": med(err[ok])})
@@ -88,7 +93,7 @@ def fold_job(k):
                 band[w] += int((np.abs(err) <= w).sum())          # NaN (no automatic onset) counts as outside
             n_exp_all += int(e_on.size)
             n_un_all += int((~ok).sum())
-        row.update(n_expert_onsets=n_exp_all, share_unmatched=n_un_all / n_exp_all if n_exp_all else np.nan,
+        row.update(n_ref_onsets=n_exp_all, share_unmatched=n_un_all / n_exp_all if n_exp_all else np.nan,
                    med_abs_err_ms=med(pooled_err), **{f"n_onsets_abs_err_le_{w}ms": band[w] for w in ONSET_BANDS_MS})
         tms = row["T_r_cols"] * MS_COL
         for name in ["S1", "S2"]:
@@ -111,20 +116,22 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(CFG["outputs"]["seg_error"]), exist_ok=True)
     L.to_csv(CFG["outputs"]["seg_error"], index=False)
     S = {"recordings": len(L), "decode_failed": int(L.decode_failed.sum()),
-         "recordings_with_expert_onsets": int((L.n_expert_onsets > 0).sum()),
+         "recordings_with_ref_onsets": int((L.n_ref_onsets > 0).sum()),
          "recordings_with_matched_onsets": int(L.med_abs_err_ms.notna().sum()),
-         "expert_onsets_total": int(L.n_expert_onsets.sum()),
-         "share_unmatched_overall": float((L.share_unmatched * L.n_expert_onsets).sum() / L.n_expert_onsets.sum()),
-         "share_unmatched_S1_overall": float((L.share_unmatched_S1 * L.n_expert_S1).sum() / L.n_expert_S1.sum()),
-         "share_unmatched_S2_overall": float((L.share_unmatched_S2 * L.n_expert_S2).sum() / L.n_expert_S2.sum()),
+         "share_recordings_with_any_unmatched_onset": float(((L.n_matched_S1 + L.n_matched_S2) < L.n_ref_onsets)[L.n_ref_onsets > 0].mean()),
+         "ref_onsets_total": int(L.n_ref_onsets.sum()),
+         "share_unmatched_overall": float((L.share_unmatched * L.n_ref_onsets).sum() / L.n_ref_onsets.sum()),
+         "share_unmatched_S1_overall": float((L.share_unmatched_S1 * L.n_ref_S1).sum() / L.n_ref_S1.sum()),
+         "share_unmatched_S2_overall": float((L.share_unmatched_S2 * L.n_ref_S2).sum() / L.n_ref_S2.sum()),
          "T_r_cols_median": q(L.T_r_cols, 0.5), "T_r_cols_p25": q(L.T_r_cols, 0.25), "T_r_cols_p75": q(L.T_r_cols, 0.75),
          "T_r_ms_median": q(L.T_r_cols, 0.5) * MS_COL, "T_r_fallback_needed": int(L.T_r_cols.isna().sum())}
     for c, lab in [("med_abs_err_S1_ms", "S1_ms"), ("med_abs_err_S2_ms", "S2_ms"), ("med_abs_err_ms", "pooled_ms"),
                    ("med_signed_err_S1_ms", "S1_signed_ms"), ("med_signed_err_S2_ms", "S2_signed_ms"),
                    ("err_frac_S1", "S1_frac_T"), ("err_frac_S2", "S2_frac_T"), ("err_frac", "pooled_frac_T")]:
         S[f"{lab}_median"], S[f"{lab}_p25"], S[f"{lab}_p75"] = q(L[c], 0.5), q(L[c], 0.25), q(L[c], 0.75)
+        S[f"{lab}_p90"] = q(L[c], 0.9)
     for w in ONSET_BANDS_MS:
-        S[f"onset_share_abs_err_le_{w}ms"] = float(L[f"n_onsets_abs_err_le_{w}ms"].sum() / L.n_expert_onsets.sum())
+        S[f"onset_share_abs_err_le_{w}ms"] = float(L[f"n_onsets_abs_err_le_{w}ms"].sum() / L.n_ref_onsets.sum())
     ok = L.err_frac.notna()
     for f in LEVELS:
         S[f"share_recordings_pooled_frac_T_below_{f}"] = float((L.err_frac[ok] < f).mean())

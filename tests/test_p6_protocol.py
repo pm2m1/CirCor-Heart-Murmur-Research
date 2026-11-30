@@ -33,13 +33,21 @@ def test_json_matches_prereg_text():
     assert CFG["classifiers"] == {"decides": "RF", "descriptive": ["SMO"]}
     for lab in list(CFG["decision"]["superiority_labels"].values()) + list(CFG["decision"]["equivalence"].values()):
         assert f'"{lab}"' in FLAT, lab
-    assert CFG["weka"]["sets_per_rep"] == 1 + 25 + 2 and CFG["weka"]["sets_total"] == 56
+    assert CFG["weka"]["sets_per_rep"] == 1 + 25 + 2 + 5 and CFG["weka"]["sets_total"] == 66      # P6-A1: SW_half_k
+    for st in CFG["arms"]["G"]["seed_strings"]:                                                       # P6-A1 item 2
+        assert f"`{st.replace('{seed}', '{k}')}`" in DOC, st
+    H = CFG["arms"]["SW_half"]
+    assert H["seeds"] == [101, 202, 303, 404, 505] and H["seed_string"] == "p6h:{seed}:{rec_id}"
+    assert 'f"p6h:{k}:{rec_id}"' in DOC and "u < 0.5" in DOC
+    assert "agreement with reference annotations" in DOC and "P6-A1" in DOC
     assert sorted(CFG["lock_files"]) == sorted(["docs/PROTOCOL_V5_PREREG.md", "configs/protocol_v5.json",
                                                 "src/ec418/features/phase_shift_p6.py", "src/ec418/weka/cross.py",
                                                 "tests/test_p6.py"])
 
 
 def test_governing_lock_verifies():
+    assert CFG["governing"]["lock_file"] == "configs/protocol_v5_lock_a1.sha256"
+    assert (ROOT / CFG["governing"]["original_lock_file"]).exists()
     lock = ROOT / CFG["governing"]["lock_file"]
     lines = lock.read_text().splitlines()
     assert sorted(line.split()[1] for line in lines) == sorted(CFG["lock_files"])

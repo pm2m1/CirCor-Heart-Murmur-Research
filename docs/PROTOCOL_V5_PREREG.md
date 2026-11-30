@@ -8,23 +8,36 @@ this file, the JSON, `src/ec418/features/phase_shift_p6.py`, `src/ec418/weka/cro
 at their tags, Phase-5 inputs present): `results/logs/p6_precheck.txt`. The locked Phase-5 helper
 `src/ec418/features/phase_shift.py` is reused unchanged.
 
+**Amended by P6-A1** (2026-11-30, before any Phase-6 feature, prediction or AUROC exists; see "Amendments"). Governing
+lock: `configs/protocol_v5_lock_a1.sha256`, tag `protocol-v5-prereg-a1`. The text below is the amended version (changed
+passages are marked "P6-A1"); the original is unchanged at tag `protocol-v5-prereg` and verified by
+`configs/protocol_v5_lock.sha256`.
+
 ## 1.1 Questions and status
 
 **Status.** Follow-up analysis on CirCor data already analysed in Phases 1–5. Pre-registration controls analytic
 flexibility; it is not independent confirmation. No external data.
 
 * **Q1 — Tolerance.** How fast does murmur AUROC fall as the automatic phase labels are misaligned by increasing
-  amounts, and where does real automatic segmentation error sit on that curve?
+  amounts, and where does the automatic segmentation's disagreement with the CirCor reference annotations sit on that
+  curve? (P6-A1: framed as agreement with reference annotations, not as "real segmentation error"; 1.5.1.)
 * **Q2 — Consistent vs random misalignment.** Is a *consistent* relabelling (the same swap for every recording) as
-  harmful as *random per-recording* misalignment? Prior work (Oliveira et al., EMBC 2022, as summarised by the author)
-  reports small drops for systole/diastole swaps; Phase 5 found a large drop for random shifts. Q2 tests whether
-  consistency explains the gap. Whether the 2022 paper corrupted the labels at test time only or also in training is
-  to be confirmed by the author before approval; it decides whether R1 or R2 (1.3) is the comparable regime.
+  harmful as *random per-recording* misalignment? Phase 5 found a large drop for random shifts; prior work found a
+  small drop for swapped phases. Q2 tests whether consistency explains the gap.
+  **Oliveira et al. 2022** (EMBC, doi 10.1109/EMBC48229.2022.9871111; facts from the full text as checked by the author,
+  P6-A1): PhysioNet/CinC 2016 (normal vs abnormal), random 70/30 patient split repeated 10 times, metric "overall
+  performance"; the segmentation is used only to start 3-s windows at S1; features are a flattened MFCC image (no
+  phase-specific features); RF and SVM. Their "reversed sequence" swaps S1↔S2 and systole↔diastole in a randomly
+  selected half of the recordings, present in training ("the algorithm is forced to learn and overcome the embedded
+  segmentation faults"), so their setting corresponds to our **R1**. RF overall performance: 0.810 with segmentation,
+  0.764 reversed, 0.76 without segmentation. **The comparison is qualitative** (different dataset, task, metric and
+  feature design); no numeric comparison of effect sizes is made.
 * **Q3 — Retrained vs deployed.** Does the answer change when the model is trained on correct labels and only the
   test-time labels are wrong (a deployed model meeting a faulty segmentation)?
 * **Q4 — Murmur grade (descriptive).** Does the Phase-5 timing effect differ by systolic murmur grade (I, II, III/VI)?
-  Diastolic murmurs are excluded: in the 874 binary-task patients, 5 present patients have a diastolic murmur (1
-  diastolic only, 4 with a systolic murmur as well); all 5 are excluded from every grade group (`design_numbers.csv`).
+  Diastolic murmurs are excluded (P6-A1): Q4 excludes the 5 murmur-present patients with a diastolic murmur (5 in the
+  full 942-patient training set as well; 1 diastolic only, 4 with a systolic murmur too) from every grade group
+  (`design_numbers.csv`).
 * **Q5 — Comparability (descriptive).** The PhysioNet 2022 weighted accuracy (binary-adapted, official function, as
   implemented in `ec418.evaluation.metrics`) next to AUROC.
 
@@ -45,7 +58,8 @@ statistics of `aligned_features` without its coverage minimum) — as for Phase 
   * `d_r = s_r · max(1, round(f · T_r))` labelled positions (Python `round` of the float64 product: round-half-to-even
     on exact halves; |d_r| ≥ 1 so every level differs from A);
   * `s_r = −1` if `u < 0.5` else `+1`, `u` = one draw `np.random.default_rng(zlib.crc32(f"p6g:{f}:{k}:{rec_id}".encode())).random()`,
-    with f written by Python's `str(float)`: `0.02, 0.05, 0.1, 0.2, 0.4` (so the string for 0.10 is `p6g:0.1:…`);
+    with f written by Python's `str(float)`. **Seed strings exactly as generated (P6-A1):** `p6g:0.02:{k}:{rec_id}`,
+    `p6g:0.05:{k}:{rec_id}`, `p6g:0.1:{k}:{rec_id}`, `p6g:0.2:{k}:{rec_id}`, `p6g:0.4:{k}:{rec_id}`;
   * `T_r` and its fallback exactly as Phase 5 (median complete-cycle length of lab0 in columns; < 2 complete cycles →
     median T_r of the training-patient recordings of the same (r, k));
   * zero-preserving shift `phase_shift.shift_labels(lab0, d_r)` (positive d_r moves the labels later along the
@@ -61,10 +75,17 @@ statistics of `aligned_features` without its coverage minimum) — as for Phase 
   aggregation it is **not** an exact relabelling (the max of a negated feature is minus the min, which A does not
   contain), so for tree models it is close to, but not exactly, a pure relabelling. **Under "consistent errors are
   learnable", the expected result is A − SW_sd ≈ 0.**
-* **SW_full — consistent full swap.** Every recording: 1↔3 and 2↔4 (S1↔S2 and systole↔diastole; the error type studied
-  by Oliveira et al. 2022). Sets `P6SWfull_<rep>`. The support changes: true S2 audio enters (as "S1"), true S1 audio
+* **SW_full — consistent full swap.** Every recording: 1↔3 and 2↔4 (S1↔S2 and systole↔diastole; the error type of
+  Oliveira et al. 2022, applied here to every recording). Sets `P6SWfull_<rep>`. The support changes: true S2 audio enters (as "S1"), true S1 audio
   leaves; logged per recording in the support audit (as Phase 5). At recording level `sdratio` is negated and the two
   entropies exchange, as in SW_sd, but `sysrel` becomes (true diastole)/(true S2 energy), a new statistic.
+* **SW_half_k — random half swap (P6-A1).** k ∈ {101, 202, 303, 404, 505}. Each recording independently receives the
+  SW_full swap (1↔3, 2↔4) if `u < 0.5`, `u` = one draw
+  `np.random.default_rng(zlib.crc32(f"p6h:{k}:{rec_id}".encode())).random()` (seed string `p6h:{k}:{rec_id}`);
+  otherwise its labels are unchanged. Then the E4q mask and `aligned_stats`; eligibility from Arm A; support audit as
+  for SW_full (`phase_shift_p6.half_swap_labels`). Sets `P6SWhalfk<seed>_<rep>`. Recordings of the same patient are
+  drawn independently; for a given seed and recording the draw is the same in every fold. **Interpretation:** SW_half
+  reproduces the Oliveira et al. 2022 "reversed sequence" manipulation within our phase-aware pipeline.
 
 **Eligibility (all arms).** The coverage minimum of `aligned_features` (≥ 40 valid systole, ≥ 40 valid diastole, ≥ 10
 valid S1 selected columns) is applied once, to Arm A's labels, per recording and representation. Every other arm has
@@ -73,8 +94,8 @@ recording with A features and zero valid S1, systole or diastole columns in any 
 For SW_full this means a recording with A features and no valid selected S2 column; section 1.5.2 counts these from
 labels.
 
-Representations: `stft` (primary), `wpd` (secondary). Classifiers: RF (decides), SMO (descriptive). 28 sets per
-representation (A, 25 G, SW_sd, SW_full), 56 in total.
+Representations: `stft` (primary), `wpd` (secondary). Classifiers: RF (decides), SMO (descriptive). 33 sets per
+representation (A, 25 G, SW_sd, SW_full, 5 SW_half; P6-A1), 66 in total.
 
 ## 1.3 Regimes
 
@@ -86,7 +107,7 @@ representation (A, 25 G, SW_sd, SW_full), 56 in total.
   deterministic) scores the outer test patients' features of the **corrupted arm**, and Arm A's inner-fold thresholds
   (`thr_spec80`, `thr_wacc`) of that (repeat, fold, classifier) are attached. Implemented as a new library module
   `ec418.weka.cross` (locked, tested) and a new script `scripts/p6_weka_cross.py` (Part 2); `06_…` is not changed.
-  Test arms: A (gate), every G_f,k, SW_sd, SW_full. Predictions `results/predictions/p6_r2_predictions.csv`.
+  Test arms: A (gate), every G_f,k, SW_sd, SW_full, every SW_half_k (P6-A1). Predictions `results/predictions/p6_r2_predictions.csv`.
 * **Gate G-R2:** R2 with test arm = A must equal Arm A's R1 predictions exactly (same keys and y; max |score Δ| = 0;
   thresholds identical; no missing value, no duplicate key), RF and SMO, stft and wpd.
 
@@ -98,7 +119,7 @@ on correct labels when the labels it meets are wrong?).
 All AUROCs exactly as Phase 5: patient scores averaged over the 5 repeats (repeat-averaged, patient-level),
 `roc_auc_score`; subject bootstrap `ec418.evaluation.metrics.subject_bootstrap` (groups = subject_id), 2000 resamples,
 seed 2; **one joint resample per iteration shared by every arm and regime within a classifier × representation** (A,
-all G_f,k, SW_sd, SW_full in R1 and R2, and the five Phase-5 B_k read from the committed
+all G_f,k, SW_sd, SW_full, SW_half_k in R1 and R2, and the five Phase-5 B_k read from the committed
 `results/predictions/p5_predictions.csv`, not rebuilt). Seed-level AUROCs are averaged; scores are never averaged across
 seeds. Percentile CIs: 95 % (2.5, 97.5), 90 % (5, 95). Any missing or non-finite bootstrap value is a hard failure.
 
@@ -131,8 +152,14 @@ multiplicity correction; the five levels are reported as one curve. Also reporte
 overall labels. Secondary (95 % CIs, no labels): `SW_sd − B̄_P5` and `SW_full − B̄_P5`, B̄_P5 = mean of the five Phase-5
 `P5B<seed>_stft` AUROCs (committed predictions; same joint resamples).
 
-**Q3 (R2, descriptive with CIs).** The same contrasts in R2 — `A − SW_sd`, `A − SW_full`, and Δ_f for every f (the
-deployed curve) — with 95 % and 90 % CIs, reported next to R1. No labels and no tolerance threshold are attached to R2.
+**SW_half (secondary, R1, RF, stft, P6-A1).** `A − mean_k SW_half_k`, `SW_half − SW_full` and `SW_half − B̄_P5`
+(SW_half = mean_k of the SW_half_k AUROCs; scores never averaged), each with 95 %/90 % CIs and the Phase-5 superiority,
+equivalence and overall labels (labels as written; for contrasts that are not "A − arm" the wording of the labels is
+kept verbatim and read as "first − second").
+
+**Q3 (R2, descriptive with CIs).** The same contrasts in R2 — `A − SW_sd`, `A − SW_full`, `A − mean_k SW_half_k`, and Δ_f
+for every f (the deployed curve) — with 95 % and 90 % CIs, reported next to R1. No labels and no tolerance threshold are
+attached to R2.
 
 **Secondary (descriptive).** Every Q1–Q3 quantity for SMO and for wpd; per-seed AUROCs; folds with A > arm out of 25
 (descriptive only).
@@ -158,45 +185,58 @@ public training set.
   are learnable but break a deployed model; it does not mean the labels carry no information.
 * A small A − SW_sd shows that a consistent relabelling is learnable; it does not show that segmentation errors are
   harmless. Real errors are neither consistent nor constant.
-* Arm A already contains the real automatic error. Δ_f measures the cost of *additional* misalignment of the automatic
-  labels, not the cost of automatic relative to expert labels. Placing the real error (1.5.1) on the f axis is an
-  approximate comparison: a graded shift moves every boundary of a recording by the same amount, whereas real errors
-  vary from beat to beat and include gross errors (unmatched onsets).
-* G_0.4 is not a replication of Phase-5 B; SW_full is the error type of Oliveira et al. 2022, but the pipelines, data
-  split and features differ, so Phase 6 does not reproduce that study.
+* Arm A already contains whatever misalignment the automatic segmentation has. Δ_f measures the cost of *additional*
+  misalignment of the automatic labels, not the cost of automatic relative to reference labels. Placing the agreement
+  with the reference annotations (1.5.1) on the f axis is an approximate comparison: a graded shift moves every boundary
+  of a recording by the same amount, whereas disagreements vary from beat to beat and include gross failures
+  (unmatched onsets); and the agreement is likely optimistic (1.5.1).
+* G_0.4 is not a replication of Phase-5 B. SW_half reproduces the Oliveira et al. 2022 manipulation within our
+  phase-aware pipeline, but the dataset, task, metric and features differ; the comparison with that study is
+  qualitative only (P6-A1).
 * Q4 and Q5 are descriptive; Q4 groups are small.
 
 ## 1.5 Outcome-blind measurements (Part 1; no Phase-6 feature, prediction or AUROC)
 
-### 1.5.1 Real segmentation error — `scripts/p6_00_seg_error.py` → `results/tables/p6/seg_error.csv` (+ `_summary.csv`)
+### 1.5.1 Agreement of the automatic segmentation with the CirCor reference annotations (P6-A1) — `scripts/p6_00_seg_error.py` → `results/tables/p6/seg_error.csv` (+ `_summary.csv`)
+
+**What the reference is.** The CirCor `.tsv` segmentation labels come from voting between three automatic segmentation
+algorithms, reviewed beat by beat by cardiac physiologists (manual annotation where the algorithms disagreed or were
+not acceptable), and were retained only for sections judged high quality and representative; the rest of a recording
+is unannotated (label 0) and may contain both low- and high-quality signal (CirCor DigiScope dataset v1.0.3,
+https://physionet.org/content/circor-heart-sound/1.0.3/, "Abstract" and "Methods"). Our LR-HSMM was trained on such
+labels. **This is therefore agreement with reference annotations, not error against an independent ground truth, and
+it is likely optimistic, especially for noisy recordings.**
 
 Every one of the 3,007 binary-task recordings decoded once with the repeat-0 outer-fold HSMM of its fold (as Phase-5
 Part 1). S1 onset = start of an S1 run directly after a diastole run; S2 onset = start of an S2 run directly after a
-systole run (expert `.tsv` and automatic `states_to_segments`). Each expert onset is matched to the nearest automatic
-onset of the same state; |error| ≤ 150 ms counts as matched. Per recording: median |error| over matched onsets (S1, S2
-and pooled S1+S2), share unmatched, and the median |error| as a fraction of T_r (T_r × 8 ms). No murmur label, feature
-or prediction used.
+systole run (reference `.tsv` and automatic `states_to_segments`). Each reference onset is matched to the nearest
+automatic onset of the same state; a disagreement ≤ 150 ms counts as matched. Per recording: median |disagreement| over
+matched onsets (S1, S2 and pooled S1+S2), share unmatched, and the median |disagreement| as a fraction of T_r
+(T_r × 8 ms). No murmur label, feature or prediction used.
 
-| quantity (per-recording medians; 2,961 recordings with matched onsets) | median | IQR |
-|---|---|---|
-| S1 onset |error| (ms) | 10.25 | 10.25–20.0 |
-| S2 onset |error| (ms) | 10.25 | 10.25–30.25 |
-| pooled S1+S2 |error| (ms) | 10.25 | 10.25–28.8 |
-| pooled |error| / T_r (cycle fraction) | **0.019** | **0.016–0.046** |
-| signed error S1 / S2 (automatic − expert, ms) | −10.25 / −10.25 | — |
-| T_r (columns; × 8 ms) | 70 (560 ms) | 62–82 |
+| quantity (per-recording medians; 2,961 recordings with matched onsets) | median | IQR | 90th pct |
+|---|---|---|---|
+| S1 onset \|disagreement\| (ms) | 10.25 | 10.25–20.0 | |
+| S2 onset \|disagreement\| (ms) | 10.25 | 10.25–30.25 | |
+| pooled S1+S2 \|disagreement\| (ms) | 10.25 | 10.25–28.8 | 69.75 |
+| pooled \|disagreement\| / T_r (cycle fraction) | **0.019** | **0.016–0.046** | **0.144** |
+| signed S1 / S2 (automatic − reference, ms) | −10.25 / −10.25 | — | |
+| T_r (columns; × 8 ms) | 70 (560 ms) | 62–82 | |
 
-* Decode failures 0; T_r fallback needed 0; 122,659 expert onsets; **6.8 % unmatched** within 150 ms (S1 6.6 %, S2
-  7.0 %). Onset level: 63.4 % within 10.5 ms, 83.0 % within 30.5 ms, 86.8 % within 50.5 ms, 90.0 % within 100 ms.
-* **Quantization.** Automatic boundaries lie on a 20 ms grid offset by half a 50 Hz frame (`(a − 0.5)/50` s); about half
-  of the expert boundaries (133,828 of 262,142 start times) lie on a 20 ms grid offset by 0.25 ms. A same-frame match
-  therefore shows |error| ≈ 10 ms, and the median 10.25 ms (signed −10.25 ms) is mostly this half-frame offset, which
-  is nevertheless present in the labels the pipeline uses.
-* **Share of recordings whose pooled error fraction is below each tested level:** f = 0.02: 55.6 %; 0.05: 76.9 %;
-  0.1: 86.2 %; 0.2: 93.8 %; 0.4: 100 %. The matched-only median cannot exceed 150 ms (0.27 of a 560 ms cycle), so
-  100 % below 0.4 holds by construction; gross errors appear only in the unmatched share.
-* **The pooled per-recording error fraction (median 0.019, IQR 0.016–0.046) is the real error placed on the Q1 curve**
-  (shaded on the x-axis in Part 2). It lies at about the smallest tested level (f = 0.02).
+* Decode failures 0; T_r fallback needed 0; 122,659 reference onsets.
+* **About half of the 10.25 ms median is a half-frame grid offset:** automatic boundaries lie on a 20 ms grid offset by
+  half a 50 Hz frame (`(a − 0.5)/50` s); about half of the reference boundaries (133,828 of 262,142 start times) lie on
+  a 20 ms grid offset by 0.25 ms, so a same-frame match already shows ≈ 10 ms (signed −10.25 ms). The offset is
+  nevertheless present in the labels the pipeline uses. Onset level: 63.4 % within 10.5 ms, 83.0 % within 30.5 ms,
+  86.8 % within 50.5 ms, 90.0 % within 100 ms.
+* **Gross-failure tail:** 6.8 % of reference onsets are unmatched within 150 ms (S1 6.6 %, S2 7.0 %); **32.1 % of
+  recordings have at least one unmatched onset** (P6-A1).
+* **Share of recordings whose pooled fraction is below each tested level:** f = 0.02: 55.6 %; 0.05: 76.9 %; 0.1:
+  86.2 %; 0.2: 93.8 %; 0.4: 100 %. The matched-only median cannot exceed 150 ms (0.27 of a 560 ms cycle), so 100 %
+  below 0.4 holds by construction; gross failures appear only in the unmatched shares.
+* **The pooled per-recording fraction (median 0.019, IQR 0.016–0.046, 90th percentile 0.144) is placed on the Q1 curve**
+  as "agreement with reference annotations": median and IQR shaded, 90th percentile marked. The median lies at about
+  the smallest tested level (f = 0.02).
 
 ### 1.5.2 Label structure of the arms — `scripts/p6_00_label_structure.py` → `results/tables/p6/label_structure.csv` (+ `_summary.csv`)
 
@@ -229,7 +269,7 @@ Medians below are over the 74,654 eligible rows (outer-test rows give the same v
 So SW_full replaces about a quarter of A's support (324 true-S1 columns leave, 280 true-S2 columns enter, per
 recording), and no recording is expected to fail the non-empty-phase rule in Part 2 (validity can still remove STFT
 edge columns; this is checked in the build). G_0.02 moves most recordings by a single column (8 ms), the size of the
-real median error (1.5.1); G_0.4 leaves almost no label in place (Phase-5 B: 0.093).
+median disagreement with the reference annotations (1.5.1); G_0.4 leaves almost no label in place (Phase-5 B: 0.093).
 Across all 75,175 fold-specific decodes the median T_r is 72 columns; the ms conversion in 1.4 uses the 70 columns of
 the one-decode-per-recording measurement (1.5.1), as the prompt specifies ("from Part 1"); the difference is 3 %.
 
@@ -253,7 +293,8 @@ the one-decode-per-recording measurement (1.5.1), as the prompt specifies ("from
 * **G-R2:** 1.3.
 * **Invariants** (every recording, fold, representation, level, seed): one selection mask shared by all arms; every
   shift preserves the zero positions and the multiset of non-zero labels; |d_r| = max(1, round(f T_r)) and s_r ∈ {−1,
-  +1}; every swap preserves the zero positions, is its own inverse and permutes the label counts by its mapping; SW_sd's
+  +1}; every swap preserves the zero positions, is its own inverse and permutes the label counts by its mapping; every
+  SW_half_k recording equals SW_full's labels if selected and lab0 otherwise (P6-A1); SW_sd's
   effective support equals A's; every eligible recording has non-empty valid S1, systole and diastole columns and finite
   features in every arm; identical missingness across arms.
 * If any gate or invariant fails: stop and report; no number is reported.
@@ -267,21 +308,44 @@ SW_full and A vs G_f,k support; SW_sd identity), `results/logs/p6_build_folds.cs
 `06_…` (`P6*` entries added only) → `results/predictions/p6_r1_predictions.csv`; R2 via `scripts/p6_weka_cross.py` →
 `results/predictions/p6_r2_predictions.csv`; G-A and G-R2 before any analysis. `scripts/p6_analyze.py` (gates first; no
 number printed if a gate fails) → `results/tables/p6/`, `results/logs/p6_analysis.json`. Figures
-`results/figures/p6_tolerance.png` (Δ_f, R1 and R2, RF stft, 95 % CIs, against f and against ms; ±0.03 band; real error
-median/IQR shaded) and `results/figures/p6_swaps.png` (AUROC of A, SW_sd, SW_full, B̄_P5 with 95 % CIs; R1 and R2 side by
-side; B̄_P5 exists only in R1, see below). `docs/P6_RESULTS.md`. Log tables > 50 MB are committed as `.csv.gz` (`gzip -n -9`).
+`results/figures/p6_tolerance.png` (Δ_f, R1 and R2, RF stft, 95 % CIs, against f and against ms; ±0.03 band; median/IQR
+of the pooled per-recording disagreement shaded and its 90th percentile marked, labelled "agreement with reference
+annotations"; P6-A1) and `results/figures/p6_swaps.png` (AUROC of A, SW_sd, SW_full, SW_half, B̄_P5 with 95 % CIs; R1 and
+R2 side by side; B̄_P5 exists only in R1, see below). `docs/P6_RESULTS.md`. Log tables > 50 MB are committed as `.csv.gz` (`gzip -n -9`).
 
 **Clarifications and deviations from the Phase-6 prompt (decided now):**
 1. The seed string uses Python's `str(float)` for f, so 0.10, 0.20, 0.40 appear as `0.1`, `0.2`, `0.4`.
-2. Q4: 5 binary-task patients have a diastolic murmur (the prompt said about 10, a dataset-wide figure); all 5 are
-   excluded, including the 4 who also have a graded systolic murmur.
+2. Q4 excludes the 5 murmur-present patients with a diastolic murmur (5 in the full 942-patient training set as well),
+   including the 4 who also have a graded systolic murmur (corrected by P6-A1).
 3. The R2 core lives in `src/ec418/weka/cross.py` and is locked with the other four files (five locked files), because
    `tests/test_p6.py` exercises it; the orchestration script `scripts/p6_weka_cross.py` is written in Part 2.
 4. B̄_P5 has no R2 version (the Phase-5 B models were not trained on A, and the prompt reads only committed Phase-5
    predictions); the swaps figure shows B̄_P5 in the R1 panel only.
 5. Q5 uses W_stft from `e1_predictions.csv` (the baseline used in `docs/P5_POSTHOC.md`).
-6. Segmentation-error matching counts S1/S2 onsets only after a diastole/systole run (the first run of a recording and
+6. Reference-onset matching counts S1/S2 onsets only after a diastole/systole run (the first run of a recording and
    runs after unannotated stretches are not onsets); matched-only medians are capped at 150 ms by definition.
 
 ## Amendments
 (none at lock time)
+
+### P6-A1 — 2026-11-30, after review of the Part-1 report (before any Phase-6 feature, prediction or AUROC exists)
+Approved by the author with the following changes; the passages above are edited in place and marked "P6-A1".
+Governing lock from now on: `configs/protocol_v5_lock_a1.sha256` (tag `protocol-v5-prereg-a1`); the original lock
+`configs/protocol_v5_lock.sha256` is kept unchanged and verifies the files at tag `protocol-v5-prereg`.
+
+1. **Q4 diastolic sentence corrected:** Q4 excludes the 5 murmur-present patients with a diastolic murmur (5 in the full
+   942-patient training set); the "about 10" claim and the statement that it was a dataset-wide figure are removed.
+2. **Seed strings recorded exactly as generated:** `p6g:0.02:{k}:{rec_id}`, `p6g:0.05:…`, `p6g:0.1:…`, `p6g:0.2:…`,
+   `p6g:0.4:{k}:{rec_id}` (1.2 and the JSON).
+3. **Segmentation measurement reframed** everywhere as agreement of the automatic segmentation with the CirCor reference
+   annotations (provenance and optimism stated, half-frame offset, gross-failure tail, share of recordings with any
+   unmatched onset = 32.1 %, 90th percentile 0.144 of T_r); `scripts/p6_00_seg_error.py` rerun (columns renamed
+   expert → ref, summary extended; all earlier numbers unchanged). The tolerance figure shades median/IQR, marks the
+   90th percentile and is labelled "agreement with reference annotations".
+4. **Oliveira et al. 2022 facts** (from the full text, checked by the author) added to Q2 and the interpretation limits;
+   their setting corresponds to R1; the comparison is qualitative, no numeric comparison of effect sizes.
+5. **New arm SW_half_k** (1.2; seed string `p6h:{k}:{rec_id}`, swap if u < 0.5), R1 and R2, stft and wpd, RF and SMO;
+   secondary contrasts `A − mean_k SW_half_k`, `SW_half − SW_full`, `SW_half − B̄_P5` (R1, RF stft, 95 %/90 % CIs,
+   Phase-5 labels); interpretation: SW_half reproduces the Oliveira et al. 2022 manipulation within our phase-aware
+   pipeline. `phase_shift_p6.half_swap_selected` / `half_swap_labels` and their test added.
+6. Part-1 report discrepancy items 1, 2, 3, 4, 6 and 7 are accepted as written.

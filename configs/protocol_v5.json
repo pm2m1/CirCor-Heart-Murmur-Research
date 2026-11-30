@@ -68,7 +68,14 @@
       "labels": "lab0 -> phase_shift.shift_labels(lab0, d_r) (zero-preserving) -> E4q mask -> aligned_stats (eligibility from A)",
       "prefix": "{rep}A",
       "features_per_recording": 34,
-      "not_a_replication": "G_0.4 uses |d_r| = round(0.4 T_r) with a random sign; Phase-5 B_k used u ~ U(0.2, 0.8); G_0.4 is not a replication of B"
+      "not_a_replication": "G_0.4 uses |d_r| = round(0.4 T_r) with a random sign; Phase-5 B_k used u ~ U(0.2, 0.8); G_0.4 is not a replication of B",
+      "seed_strings": [
+        "p6g:0.02:{seed}:{rec_id}",
+        "p6g:0.05:{seed}:{rec_id}",
+        "p6g:0.1:{seed}:{rec_id}",
+        "p6g:0.2:{seed}:{rec_id}",
+        "p6g:0.4:{seed}:{rec_id}"
+      ]
     },
     "SW_sd": {
       "set": "P6SWsd_{rep}",
@@ -89,10 +96,28 @@
         "2": 4,
         "4": 2
       },
-      "labels": "lab0 -> swap 1<->3 and 2<->4 -> E4q mask -> aligned_stats (eligibility from A)",
+      "labels": "lab0 -> swap 1<->3 and 2<->4 in every recording -> E4q mask -> aligned_stats (eligibility from A)",
       "prefix": "{rep}A",
       "features_per_recording": 34,
       "support": "changes (true S2 audio enters, true S1 audio leaves); logged in the support audit"
+    },
+    "SW_half": {
+      "set": "P6SWhalfk{seed}_{rep}",
+      "seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "rule": "each recording independently: apply the SW_full mapping if u < 0.5, else labels unchanged; u = numpy.random.default_rng(zlib.crc32(f'p6h:{seed}:{rec_id}'.encode())).random(), one draw",
+      "seed_string": "p6h:{seed}:{rec_id}",
+      "rng_tag": "p6h",
+      "labels": "lab0 -> half swap -> E4q mask -> aligned_stats (eligibility from A); support audit as for SW_full",
+      "prefix": "{rep}A",
+      "features_per_recording": 34,
+      "interpretation": "reproduces the Oliveira et al. 2022 'reversed sequence' manipulation within our phase-aware pipeline",
+      "added_by": "P6-A1"
     }
   },
   "eligibility": "coverage minimum of aligned_features (>= 40 valid systole, >= 40 valid diastole, >= 10 valid S1 selected columns) applied once, to Arm A; every other arm has features exactly where A has; a recording with A features and zero valid S1, systole or diastole columns in any arm is a hard failure",
@@ -111,7 +136,7 @@
   "regimes": {
     "R1": "retrained: every arm trained and tested on its own labelling (scripts/06_run_patient_level_weka.py, as Phase 5)",
     "R2": "deployed: per (repeat, outer fold, classifier, representation) the model trained on Arm A's outer training rows scores the corrupted arm's outer test rows; Arm A's inner-fold thresholds; ec418.weka.cross + scripts/p6_weka_cross.py",
-    "R2_test_arms": "A (gate), every G_f,k, SW_sd, SW_full",
+    "R2_test_arms": "A (gate), every G_f,k, SW_sd, SW_full, every SW_half_k",
     "R2_train_arm": "P6A_{rep}"
   },
   "weka": {
@@ -119,15 +144,15 @@
     "r1_tag": "p6_r1",
     "r2_tag": "p6_r2",
     "njvm": 8,
-    "sets_per_rep": 28,
-    "sets_total": 56
+    "sets_per_rep": 33,
+    "sets_total": 66
   },
   "bootstrap": {
     "function": "ec418.evaluation.metrics.subject_bootstrap",
     "groups": "subject_id",
     "n_boot": 2000,
     "seed": 2,
-    "joint": "one subject resample per iteration shared by every arm and regime within a classifier x representation (A, all G_f,k, SW_sd, SW_full in R1 and R2, and the Phase-5 B_k read from the committed predictions)",
+    "joint": "one subject resample per iteration shared by every arm and regime within a classifier x representation (A, all G_f,k, SW_sd, SW_full, SW_half_k in R1 and R2, and the Phase-5 B_k read from the committed predictions)",
     "ci95": [
       2.5,
       97.5
@@ -163,12 +188,13 @@
     }
   },
   "questions": {
-    "Q1": "R1, RF, stft: Delta_f = AUROC(A) - mean_k AUROC(G_f,k), f in levels; 95 % and 90 % CIs; superiority and equivalence labels per level; tolerance threshold; no multiplicity correction (one curve)",
+    "Q1": "R1, RF, stft: Delta_f = AUROC(A) - mean_k AUROC(G_f,k), f in levels; 95 % and 90 % CIs; superiority and equivalence labels per level; tolerance threshold; no multiplicity correction (one curve); agreement with reference annotations (seg_error) placed on the curve",
     "Q2": "R1, RF, stft: A - SW_sd and A - SW_full with 95 %/90 % CIs and labels; secondary SW_sd - Bbar_P5 and SW_full - Bbar_P5 (Bbar_P5 = mean_k AUROC of the committed Phase-5 P5B<seed>_stft predictions)",
-    "Q3": "R2 (descriptive with CIs): A - SW_sd, A - SW_full, Delta_f for every f, next to R1",
+    "Q3": "R2 (descriptive with CIs): A - SW_sd, A - SW_full, A - mean_k SW_half_k, Delta_f for every f, next to R1",
     "Q4": "descriptive, committed Phase-5 predictions only, RF stft: per systolic grade g in {I, II, III}: AUROC of the murmur-present patients of grade g (systolic murmur only) vs all murmur-absent patients, for A (P5A_stft) and Bbar_P5, and A - Bbar_P5; subject bootstrap (2000, seed 2) within the restricted set; n per group",
-    "Q4_exclusion": "present patients with any diastolic murmur (Diastolic murmur timing given) are excluded from every grade group",
-    "Q5": "descriptive: official binary weighted accuracy at the saved inner-fold thr_wacc, per repeat (each patient at its own outer fold's threshold), mean and SD over the 5 repeats, as scripts/p4_operating_points.py; A (P5A_stft), Bbar_P5 (mean over seeds of the per-seed mean), W_stft (e1_predictions); RF and SMO; not comparable with the hidden-test Challenge leaderboard"
+    "Q4_exclusion": "the 5 murmur-present patients with a diastolic murmur (Diastolic murmur timing given; 5 in the full 942-patient training set) are excluded from every grade group",
+    "Q5": "descriptive: official binary weighted accuracy at the saved inner-fold thr_wacc, per repeat (each patient at its own outer fold's threshold), mean and SD over the 5 repeats, as scripts/p4_operating_points.py; A (P5A_stft), Bbar_P5 (mean over seeds of the per-seed mean), W_stft (e1_predictions); RF and SMO; not comparable with the hidden-test Challenge leaderboard",
+    "SW_half": "secondary, R1, RF, stft: A - mean_k SW_half_k, SW_half - SW_full, SW_half - Bbar_P5 (SW_half = mean_k AUROC(SW_half_k)); 95 %/90 % CIs and the Phase-5 superiority/equivalence/overall labels"
   },
   "secondary": "every Q1-Q3 quantity also for SMO and wpd, descriptive",
   "gates": {
@@ -202,12 +228,14 @@
   },
   "seg_error": {
     "decode": "every binary-task recording once, with the repeat-0 outer-fold HSMM of the fold in which its patient is a test patient (seed 10k), as scripts/p5_00_label_structure.py",
-    "onsets": "S1 onset = start of an S1 run directly after a diastole run; S2 onset = start of an S2 run directly after a systole run (contiguous within 1e-6 s); expert from the .tsv, automatic from states_to_segments",
-    "match": "each expert onset to the nearest automatic onset of the same state (ties to the earlier); signed error = automatic - expert",
+    "onsets": "S1 onset = start of an S1 run directly after a diastole run; S2 onset = start of an S2 run directly after a systole run (contiguous within 1e-6 s); reference from the .tsv, automatic from states_to_segments",
+    "match": "each reference onset to the nearest automatic onset of the same state (ties to the earlier); signed disagreement = automatic - reference",
     "max_match_ms": 150,
-    "per_recording": "median |error| (ms) over matched onsets, S1, S2 and pooled S1+S2; share unmatched; median |error| / (8 ms * T_r)",
-    "pooled_for_curve": "the pooled S1+S2 per-recording median |error| as a fraction of T_r is the error placed on the Q1 curve (median and IQR across recordings)",
-    "uses": "expert segmentations and automatic segmentations only; no murmur label, feature, prediction or metric"
+    "per_recording": "median |disagreement| (ms) over matched onsets, S1, S2 and pooled S1+S2; share unmatched; median |disagreement| / (8 ms * T_r)",
+    "pooled_for_curve": "the pooled S1+S2 per-recording median |disagreement| as a fraction of T_r is placed on the Q1 curve: median and IQR shaded, 90th percentile marked, labelled 'agreement with reference annotations'",
+    "uses": "reference and automatic segmentations only; no murmur label, feature, prediction or metric",
+    "what": "agreement of the automatic segmentation with the CirCor reference annotations (not error against an independent ground truth)",
+    "reference_provenance": "reference .tsv labels from voting between three automatic algorithms, reviewed beat by beat by cardiac physiologists, retained only for sections judged high quality and representative (https://physionet.org/content/circor-heart-sound/1.0.3/); the LR-HSMM was trained on such labels, so agreement is likely optimistic, especially for noisy recordings"
   },
   "outputs": {
     "precheck": "results/logs/p6_precheck.txt",
@@ -228,7 +256,8 @@
       "results/figures/p6_tolerance.png",
       "results/figures/p6_swaps.png"
     ],
-    "results_doc": "docs/P6_RESULTS.md"
+    "results_doc": "docs/P6_RESULTS.md",
+    "figures_note": "p6_tolerance: Delta_f R1 and R2 vs f and ms, +/-0.03 band, agreement with reference annotations (median/IQR shaded, 90th percentile marked); p6_swaps: A, SW_sd, SW_full, SW_half, Bbar_P5 (R1 only), R1 and R2"
   },
   "large_log_rule": "a log table larger than 50 MB is committed gzip-compressed (gzip -n -9) with the same name plus .gz (identical content)",
   "lock_files": [
@@ -239,8 +268,10 @@
     "tests/test_p6.py"
   ],
   "governing": {
-    "lock_file": "configs/protocol_v5_lock.sha256",
-    "tag": "protocol-v5-prereg"
+    "lock_file": "configs/protocol_v5_lock_a1.sha256",
+    "tag": "protocol-v5-prereg-a1",
+    "original_lock_file": "configs/protocol_v5_lock.sha256",
+    "original_tag": "protocol-v5-prereg"
   },
   "part1_measurements": {
     "seg_error_pooled_frac_T_median": 0.019139,
@@ -256,13 +287,30 @@
       "II": 27,
       "III": 45,
       "absent": 695,
-      "present_excluded_diastolic": 5
+      "present_excluded_diastolic": 5,
+      "diastolic_in_full_942_training_set": 5
     },
     "label_structure_eligible_rows": 74654,
     "sources": [
       "results/tables/p6/seg_error_summary.csv",
       "results/tables/p6/label_structure_summary.csv",
       "results/tables/p6/design_numbers.csv"
-    ]
-  }
+    ],
+    "seg_error_pooled_frac_T_p90": 0.144231,
+    "seg_error_pooled_ms_p90": 69.75,
+    "seg_error_share_recordings_with_any_unmatched_onset": 0.320692
+  },
+  "oliveira_2022": {
+    "doi": "10.1109/EMBC48229.2022.9871111",
+    "facts": [
+      "PhysioNet/CinC 2016 (normal vs abnormal), random 70/30 patient split repeated 10 times, metric 'overall performance'",
+      "segmentation used only to start 3-s windows at S1; flattened MFCC image features (no phase-specific features); RF and SVM",
+      "'reversed sequence' = S1<->S2 and systole<->diastole swapped in a randomly selected half of the recordings, present in training -> corresponds to R1",
+      "RF overall performance: 0.810 with segmentation, 0.764 reversed, 0.76 without segmentation"
+    ],
+    "comparison": "qualitative only (different dataset, task, metric and feature design); no numeric comparison of effect sizes"
+  },
+  "amendments": [
+    "P6-A1 (2026-11-30): Q4 diastolic sentence; exact seed strings; agreement-with-reference framing; Oliveira 2022 facts; arm SW_half_k"
+  ]
 }

@@ -7,9 +7,13 @@ Graded random shift G_f,k   d_r = s_r * max(1, round(f * T_r)) labelled position
                             s_r = -1 if u < 0.5 else +1, u = default_rng(crc32(f"p6g:{f}:{k}:{rec_id}")).random()
                             (f formatted by Python's str(float): 0.02, 0.05, 0.1, 0.2, 0.4); then the Phase-5
                             zero-preserving shift ``phase_shift.shift_labels``, the E4q mask and ``aligned_stats``.
+                            Seed strings as generated: p6g:0.02:<k>:<rec_id>, p6g:0.05:..., p6g:0.1:..., p6g:0.2:...,
+                            p6g:0.4:<k>:<rec_id>.
 Consistent swaps            SW_sd: 2 <-> 4 (systole <-> diastole); SW_full: 1 <-> 3 and 2 <-> 4. Zeros never change.
-Segmentation error          onsets of S1 (S1 run directly after a diastole run) and S2 (S2 run directly after a systole
-                            run), expert vs automatic, nearest automatic onset of the same state.
+Half swap SW_half_k (P6-A1) each recording independently gets the SW_full swap if u < 0.5, u = one draw
+                            default_rng(crc32(f"p6h:{k}:{rec_id}")).random(); otherwise its labels are unchanged.
+Agreement with the reference onsets of S1 (S1 run directly after a diastole run) and S2 (S2 run directly after a systole
+annotations                 run), CirCor reference .tsv vs automatic, nearest automatic onset of the same state.
 """
 from __future__ import annotations
 
@@ -52,6 +56,17 @@ def swap_labels(lab: np.ndarray, mapping: dict) -> np.ndarray:
     for a, b in mapping.items():
         out[lab == a] = b
     return out
+
+
+def half_swap_selected(seed: int, rec_id: str, tag: str = "p6h") -> bool:
+    """SW_half_k (P6-A1): True (apply SWAP_FULL) if u < 0.5, u = default_rng(crc32(f"{tag}:{seed}:{rec_id}")).random()."""
+    return bool(np.random.default_rng(zlib.crc32(f"{tag}:{seed}:{rec_id}".encode())).random() < 0.5)
+
+
+def half_swap_labels(lab: np.ndarray, seed: int, rec_id: str, tag: str = "p6h") -> tuple[np.ndarray, bool]:
+    """(labels, swapped): SWAP_FULL applied if half_swap_selected, else an unchanged copy."""
+    sel = half_swap_selected(seed, rec_id, tag)
+    return (swap_labels(lab, SWAP_FULL) if sel else np.asarray(lab).copy()), sel
 
 
 # ---------------------------------------------------------------- support changes (labels only)

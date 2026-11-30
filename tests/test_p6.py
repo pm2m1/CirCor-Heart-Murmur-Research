@@ -1,5 +1,5 @@
 """Phase-6 unit tests (docs/PROTOCOL_V5_PREREG.md 1.7): graded shift (bounds, sign, determinism, f-to-offset mapping),
-swap mappings, SW_sd support identity, segmentation-error onset matching, and the R2 cross runner (test arm = training
+swap mappings, SW_half (P6-A1), SW_sd support identity, reference-onset matching, and the R2 cross runner (test arm = training
 arm reproduces the R1 prediction on a tiny synthetic ARFF)."""
 import subprocess
 import zlib
@@ -75,6 +75,21 @@ def test_swap_mappings():
         sw = P6.swap_labels(lab0, mp)
         assert np.array_equal(P6.swap_labels(sw, mp), lab0)          # involution
         assert np.array_equal(sw == 0, lab0 == 0)
+
+
+def test_half_swap_seed_string_balance_and_mapping():   # P6-A1
+    lab0 = np.array([0, 1, 2, 3, 4, 1, 2, 3, 4, 0])
+    ids = [f"{i}_AV" for i in range(4000)]
+    for s in SEEDS:
+        sel = [P6.half_swap_selected(s, r) for r in ids]
+        assert 0.47 < np.mean(sel) < 0.53
+        for r in ids[:50]:
+            u = np.random.default_rng(zlib.crc32(f"p6h:{s}:{r}".encode())).random()
+            assert P6.half_swap_selected(s, r) == (u < 0.5) == P6.half_swap_selected(s, r)
+            lab, sw = P6.half_swap_labels(lab0, s, r)
+            assert sw == (u < 0.5)
+            assert np.array_equal(lab, P6.swap_labels(lab0, P6.SWAP_FULL) if sw else lab0)
+    assert [P6.half_swap_selected(101, r) for r in ids[:400]] != [P6.half_swap_selected(202, r) for r in ids[:400]]
 
 
 def test_sw_sd_support_identity_and_feature_relation():
