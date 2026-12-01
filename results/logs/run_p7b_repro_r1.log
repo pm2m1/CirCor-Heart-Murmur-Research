@@ -1,0 +1,5 @@
+p7b_loso_repro: 72 jobs
+WEKA: 72 jobs in 9s
+saved results/predictions/p7b_loso_repro_predictions.csv.gz (5742, 12)
+exit 0
+rc 0

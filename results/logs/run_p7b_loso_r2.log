@@ -1,0 +1,5 @@
+p7b_loso_r2: 864 jobs
+WEKA: 864 jobs in 156s
+saved results/predictions/p7b_loso_r2_predictions.csv.gz (413424, 13)
+exit 0
+rc 0

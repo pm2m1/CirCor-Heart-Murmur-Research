@@ -1,0 +1,10 @@
+G-LOCK pass (8 locked files, configs/protocol_phase7b_lock_a1.sha256); G-DATA pass (3 archives, 13550 inventory files, 13 frozen tables); G-VAL pass (301/301); G-GROUP pass (frozen fold hashes; no group or recording across train/test in any outer or inner split) [1s]
+features computed for 2871 eligible of 3153 annotated recordings [49s]
+G-SUPPORT pass: eligibility = eligibility.csv for all 3,153 recordings (stft, wpd); every arm's support = common support; PF byte-identical under H, S and all 32 simulated arms; all sets 34 finite features
+G-A1-SFULL pass: S_full covers the common support and equals S there, coverage minimum met; S_full adds columns in 117 recordings; S_full features byte-identical to S in the other 2754
+T_r (columns): median 104, fallback needed by 0 recordings
+achieved median |d| per level (columns / ms): f=0.02: 2 / 16 ms, f=0.05: 5 / 40 ms, f=0.1: 10 / 80 ms, f=0.2: 21 / 168 ms, f=0.4: 42 / 336 ms
+SW_half share swapped per seed: 101: 0.5030, 202: 0.4970, 303: 0.4894, 404: 0.4855, 505: 0.5023
+feature files: 78 -> results/tables/p7b/p7b_feature_hashes.sha256 [53s]
+exit 0
+rc 0

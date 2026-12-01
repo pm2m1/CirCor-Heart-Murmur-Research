@@ -1,0 +1,5 @@
+p7b_trainingb_r1: 1200 jobs
+WEKA: 1200 jobs in 13s
+saved results/predictions/p7b_trainingb_r1_predictions.csv.gz (22080, 12)
+exit 0
+rc 0

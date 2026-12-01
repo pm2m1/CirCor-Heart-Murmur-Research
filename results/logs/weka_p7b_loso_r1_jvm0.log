@@ -1,0 +1,427 @@
+$ java -Xmx2g -cp /Users/kiyo/Desktop/ec418-circor-research/tools/weka.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/mtj.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/arpack_combined.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/core.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/build WekaBatchRunner experiments/p7b_loso_r1/jobs_0.tsv
+WEKA version 3.9.7
+Dec 01, 2026 2:15:18 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeSystemARPACK
+Dec 01, 2026 2:15:18 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeRefARPACK
+job H_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=2.450 predict_s=0.0113 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job H_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.399 predict_s=0.0037 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job H_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.882 predict_s=0.0130 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job H_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.131 predict_s=0.0021 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job H_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.554 predict_s=0.1144 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job H_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.026 predict_s=0.0037 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job H_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.519 predict_s=0.0127 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job H_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.117 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job H_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.817 predict_s=0.0082 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job H_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.126 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job H_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.515 predict_s=0.1880 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job H_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.023 predict_s=0.0042 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job S_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.555 predict_s=0.0054 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job S_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.094 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job S_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.751 predict_s=0.0154 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job S_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.116 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job S_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.520 predict_s=0.2727 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job S_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.041 predict_s=0.0034 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job S_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.583 predict_s=0.0072 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job S_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.106 predict_s=0.0006 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job S_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.837 predict_s=0.0077 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job S_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.130 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job S_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.546 predict_s=0.1158 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job S_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.024 predict_s=0.0033 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job PF_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.165 predict_s=0.0048 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job PF_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.090 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job PF_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.433 predict_s=0.0049 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job PF_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.157 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job PF_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.523 predict_s=0.1643 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job PF_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.040 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job PF_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.269 predict_s=0.0031 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job PF_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.106 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job PF_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.631 predict_s=0.0053 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job PF_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.165 predict_s=0.0006 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job PF_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.567 predict_s=0.1382 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job PF_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.033 predict_s=0.0030 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k101_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.701 predict_s=0.0060 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k101_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.108 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k101_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.987 predict_s=0.0088 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k101_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.128 predict_s=0.0009 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k101_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.572 predict_s=0.1559 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k101_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.034 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k101_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.739 predict_s=0.0080 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k101_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.103 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k101_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.998 predict_s=0.0105 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k101_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.122 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k101_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.548 predict_s=0.3553 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k101_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0032 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k202_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.700 predict_s=0.0059 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k202_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.106 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k202_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.982 predict_s=0.0096 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k202_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.107 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k202_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.558 predict_s=0.1377 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k202_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.025 predict_s=0.0030 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k202_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.746 predict_s=0.0104 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k202_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.129 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k202_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.025 predict_s=0.0113 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k202_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.156 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k202_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.548 predict_s=0.3402 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k202_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0037 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k303_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.789 predict_s=0.0099 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k303_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.104 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k303_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.054 predict_s=0.0081 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k303_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.125 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k303_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.580 predict_s=0.1396 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k303_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.026 predict_s=0.0031 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k303_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.827 predict_s=0.0096 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k303_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.110 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k303_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.128 predict_s=0.0105 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k303_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.143 predict_s=0.0010 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k303_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.552 predict_s=0.3398 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k303_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.025 predict_s=0.0029 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k404_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.820 predict_s=0.0069 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k404_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.107 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k404_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.028 predict_s=0.0080 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k404_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.117 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k404_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.561 predict_s=0.1454 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k404_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.028 predict_s=0.0032 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k404_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.800 predict_s=0.0130 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k404_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.107 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k404_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.049 predict_s=0.0101 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k404_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.145 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k404_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.571 predict_s=0.3312 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k404_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.028 predict_s=0.0032 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k505_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.804 predict_s=0.0068 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k505_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.106 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k505_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.014 predict_s=0.0082 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k505_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.131 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k505_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.570 predict_s=0.1643 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k505_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.024 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k505_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.766 predict_s=0.0161 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k505_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.102 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k505_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.147 predict_s=0.0126 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k505_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.154 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G02k505_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.581 predict_s=0.3467 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G02k505_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0026 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k101_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.831 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k101_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.137 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k101_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.106 predict_s=0.0130 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k101_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.207 predict_s=0.0006 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k101_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.573 predict_s=0.1697 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k101_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0026 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k101_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.852 predict_s=0.0079 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k101_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.172 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k101_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.116 predict_s=0.0095 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k101_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.491 predict_s=0.0014 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k101_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.590 predict_s=0.1590 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k101_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k202_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.792 predict_s=0.0127 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k202_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.139 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k202_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.061 predict_s=0.0142 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k202_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.234 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k202_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.591 predict_s=0.3159 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k202_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k202_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.889 predict_s=0.0073 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k202_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.164 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k202_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.158 predict_s=0.0114 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k202_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.693 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k202_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.577 predict_s=0.2383 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k202_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0026 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k303_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.846 predict_s=0.0066 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k303_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.168 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k303_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.096 predict_s=0.0090 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k303_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.211 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k303_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.573 predict_s=0.1106 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k303_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.028 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k303_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.816 predict_s=0.0112 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k303_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.155 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k303_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.106 predict_s=0.0106 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k303_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.542 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k303_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.594 predict_s=0.3432 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k303_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k404_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.807 predict_s=0.0100 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k404_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.130 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k404_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.075 predict_s=0.0090 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k404_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.190 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k404_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.581 predict_s=0.1752 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k404_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.028 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k404_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.884 predict_s=0.0065 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k404_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.161 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k404_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.155 predict_s=0.0058 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k404_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.455 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k404_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.579 predict_s=0.2467 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k404_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.025 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k505_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.838 predict_s=0.0120 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k505_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.134 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k505_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.046 predict_s=0.0108 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k505_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.204 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k505_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.589 predict_s=0.2821 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k505_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k505_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.881 predict_s=0.0067 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k505_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.149 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k505_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.141 predict_s=0.0076 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k505_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.482 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G05k505_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.586 predict_s=0.2239 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G05k505_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.026 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k101_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.968 predict_s=0.0083 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k101_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.180 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k101_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.202 predict_s=0.0102 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k101_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.338 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k101_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.599 predict_s=0.1477 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k101_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0047 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k101_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.916 predict_s=0.0141 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k101_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.274 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k101_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.164 predict_s=0.0135 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k101_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=1.275 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k101_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.589 predict_s=0.4659 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k101_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.034 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k202_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.917 predict_s=0.0082 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k202_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.161 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k202_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.180 predict_s=0.0090 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k202_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.270 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k202_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.610 predict_s=0.3596 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k202_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.035 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k202_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.898 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k202_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.273 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k202_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.159 predict_s=0.0098 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k202_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=1.049 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k202_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.619 predict_s=0.2357 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k202_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.032 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k303_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.950 predict_s=0.0074 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k303_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.142 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k303_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.216 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k303_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.304 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k303_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.590 predict_s=0.1426 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k303_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.036 predict_s=0.0040 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k303_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.952 predict_s=0.0071 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k303_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.292 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k303_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.276 predict_s=0.0079 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k303_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=1.085 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k303_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.593 predict_s=0.1177 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k303_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0048 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k404_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.952 predict_s=0.0146 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k404_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.161 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k404_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.172 predict_s=0.0124 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k404_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.287 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k404_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.620 predict_s=0.3196 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k404_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.028 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k404_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.932 predict_s=0.0089 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k404_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.274 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k404_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.143 predict_s=0.0103 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k404_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.797 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k404_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.617 predict_s=0.2676 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k404_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0023 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k505_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.914 predict_s=0.0095 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k505_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.168 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k505_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.188 predict_s=0.0103 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k505_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.275 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k505_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.607 predict_s=0.1729 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k505_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k505_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.938 predict_s=0.0073 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k505_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.222 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k505_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.239 predict_s=0.0079 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k505_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.977 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G10k505_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.638 predict_s=0.1632 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G10k505_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k101_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.853 predict_s=0.0124 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k101_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.131 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k101_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.088 predict_s=0.0099 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k101_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.192 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k101_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.616 predict_s=0.2875 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k101_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.032 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k101_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.902 predict_s=0.0101 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k101_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.136 predict_s=0.0008 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k101_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.140 predict_s=0.0079 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k101_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.350 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k101_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.635 predict_s=0.1856 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k101_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k202_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.938 predict_s=0.0054 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k202_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.143 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k202_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.215 predict_s=0.0069 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k202_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.166 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k202_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.635 predict_s=0.3503 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k202_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0023 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k202_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.954 predict_s=0.0115 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k202_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.143 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k202_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.218 predict_s=0.0099 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k202_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.290 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k202_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.657 predict_s=0.3100 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k202_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k303_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.888 predict_s=0.0071 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k303_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.126 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k303_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.163 predict_s=0.0069 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k303_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.179 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k303_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.625 predict_s=0.1552 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k303_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k303_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.898 predict_s=0.0131 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k303_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.141 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k303_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.218 predict_s=0.0090 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k303_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.288 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k303_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.647 predict_s=0.3564 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k303_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k404_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.887 predict_s=0.0069 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k404_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.129 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k404_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.161 predict_s=0.0083 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k404_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.183 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k404_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.625 predict_s=0.1948 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k404_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k404_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.915 predict_s=0.0052 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k404_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.121 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k404_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.228 predict_s=0.0062 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k404_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.325 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k404_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.640 predict_s=0.1769 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k404_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0023 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k505_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.941 predict_s=0.0102 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k505_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.134 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k505_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.174 predict_s=0.0124 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k505_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.200 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k505_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.652 predict_s=0.3196 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k505_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0023 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k505_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.969 predict_s=0.0071 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k505_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.135 predict_s=0.0043 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k505_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.214 predict_s=0.0076 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k505_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.312 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G20k505_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.666 predict_s=0.1766 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G20k505_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k101_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.739 predict_s=0.0116 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k101_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.110 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k101_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.056 predict_s=0.0113 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k101_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.147 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k101_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.662 predict_s=0.3116 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k101_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.028 predict_s=0.0036 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k101_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.782 predict_s=0.0073 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k101_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.124 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k101_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.111 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k101_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.174 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k101_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.651 predict_s=0.1239 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k101_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.029 predict_s=0.0031 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k202_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.892 predict_s=0.0197 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k202_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.150 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k202_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.182 predict_s=0.0118 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k202_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.162 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k202_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.625 predict_s=0.2815 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k202_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.034 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k202_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.893 predict_s=0.0119 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k202_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.154 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k202_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.155 predict_s=0.0073 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k202_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.207 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k202_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.636 predict_s=0.1449 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k202_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.036 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k303_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.810 predict_s=0.0146 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k303_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.127 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k303_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.129 predict_s=0.0134 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k303_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.180 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k303_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.683 predict_s=0.2572 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k303_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k303_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.853 predict_s=0.0083 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k303_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.137 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k303_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.160 predict_s=0.0076 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k303_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.197 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k303_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.666 predict_s=0.1229 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k303_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.033 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k404_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.852 predict_s=0.0098 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k404_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.130 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k404_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.128 predict_s=0.0101 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k404_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.156 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k404_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.637 predict_s=0.2187 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k404_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.033 predict_s=0.0024 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k404_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.836 predict_s=0.0099 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k404_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.137 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k404_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.133 predict_s=0.0094 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k404_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.175 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k404_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.673 predict_s=0.1194 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k404_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k505_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.847 predict_s=0.0129 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k505_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.122 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k505_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.119 predict_s=0.0116 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k505_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.167 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k505_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.612 predict_s=0.2176 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k505_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k505_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.859 predict_s=0.0074 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k505_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.131 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k505_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.126 predict_s=0.0072 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k505_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.190 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job G40k505_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.633 predict_s=0.2011 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job G40k505_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.031 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWsd_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.763 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWsd_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.097 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWsd_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=1.984 predict_s=0.0108 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWsd_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.122 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWsd_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.587 predict_s=0.1801 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWsd_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWsd_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.814 predict_s=0.0093 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWsd_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.112 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWsd_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.053 predict_s=0.0143 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWsd_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.151 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWsd_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.583 predict_s=0.2476 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWsd_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0026 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWfull_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.927 predict_s=0.0080 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWfull_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.097 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWfull_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.160 predict_s=0.0063 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWfull_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.111 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWfull_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.618 predict_s=0.1069 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWfull_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.024 predict_s=0.0027 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWfull_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.879 predict_s=0.0088 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWfull_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.105 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWfull_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.157 predict_s=0.0080 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWfull_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.135 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWfull_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.608 predict_s=0.2456 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWfull_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.030 predict_s=0.0026 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk101_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.822 predict_s=0.0062 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk101_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.102 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk101_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.148 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk101_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.110 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk101_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.631 predict_s=0.1141 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk101_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.024 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk101_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.923 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk101_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.102 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk101_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.143 predict_s=0.0111 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk101_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.130 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk101_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.635 predict_s=0.2371 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk101_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.026 predict_s=0.0023 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk202_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.870 predict_s=0.0060 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk202_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.092 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk202_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.139 predict_s=0.0060 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk202_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.115 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk202_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.637 predict_s=0.1117 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk202_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.025 predict_s=0.0024 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk202_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.801 predict_s=0.0099 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk202_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.099 predict_s=0.0007 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk202_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.073 predict_s=0.0075 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk202_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.127 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk202_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.636 predict_s=0.2475 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk202_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.026 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk303_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.851 predict_s=0.0068 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk303_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.085 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk303_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.101 predict_s=0.0067 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk303_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.106 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk303_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.633 predict_s=0.2264 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk303_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.024 predict_s=0.0024 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk303_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.873 predict_s=0.0101 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk303_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.096 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk303_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.097 predict_s=0.0080 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk303_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.127 predict_s=0.0019 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk303_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.616 predict_s=0.2079 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk303_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.025 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk404_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.813 predict_s=0.0062 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk404_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.085 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk404_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.043 predict_s=0.0058 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk404_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.098 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk404_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.581 predict_s=0.1265 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk404_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.023 predict_s=0.0028 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk404_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.851 predict_s=0.0077 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk404_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.091 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk404_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.055 predict_s=0.0089 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk404_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.121 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk404_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.583 predict_s=0.1842 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk404_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.025 predict_s=0.0025 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk505_stft|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.780 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk505_stft|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.084 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk505_stft|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.042 predict_s=0.0081 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk505_stft|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.096 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk505_stft|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.598 predict_s=0.1466 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk505_stft|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.024 predict_s=0.0026 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk505_wpd|RF|0|1|inner4 ok train=2395 test=108 fit_s=1.808 predict_s=0.0074 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk505_wpd|SMO|0|1|inner4 ok train=2395 test=108 fit_s=0.086 predict_s=0.0004 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk505_wpd|RF|0|3|inner4 ok train=2711 test=108 fit_s=2.068 predict_s=0.0112 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk505_wpd|SMO|0|3|inner4 ok train=2711 test=108 fit_s=0.119 predict_s=0.0005 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job SWhalfk505_wpd|RF|0|5|inner4 ok train=839 test=1924 fit_s=0.588 predict_s=0.2038 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job SWhalfk505_wpd|SMO|0|5|inner4 ok train=839 test=1924 fit_s=0.027 predict_s=0.0026 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+completed 420/420 jobs
