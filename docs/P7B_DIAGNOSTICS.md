@@ -252,3 +252,34 @@ stratified estimand:**
 
 **Scope.** These are post-hoc diagnostics. Whether, and how, the confound bears on the registered contrasts is for the
 researcher to decide. Nothing in Phase 7B has been changed or rerun.
+
+## Closing (researcher decision, after these diagnostics)
+
+The researcher accepts the diagnosis: no bug was found. No new Phase-7B design will be registered or run.
+
+**The registered results stand as computed** (`docs/P7B_RESULTS.md`, tag `phase7b-results`). However, they **do not test
+annotation-method fragility**. Every H-vs-S contrast compares models that rely on source-specific shortcuts, not on the
+annotation-dependent phase structure. The reasons:
+
+- **D5: within-source separability is a shortcut.** training-e's classes are almost perfectly separable within the
+  source (CV AUROC 0.995 for H, 0.999 for PF, which uses no phase labels). The separating directions are reversed or
+  absent in the other sources (D6(b)).
+- **D6: the features identify the source.** PF features predict source with a macro one-vs-rest AUROC of 0.984, so
+  cross-source models can learn source-linked structure.
+- **Pair weighting concentrates the estimand on training-e.** training-e carries 81.9 % of the within-source
+  positive–negative pairs, so the stratified primary is essentially training-e's held-out AUROC (H 0.410, PF 0.136).
+  The deployment-loss contrasts are differences between models that rank training-e below chance.
+
+**The usable finding is the outcome-blind P7B-A1 reconciliation** (`results/tables/p7b/a1_diff_partition.csv`). Of all
+columns on which H and S differ, **81.8 % (about 82 %) lie outside the eligible common support**:
+- 80.9 % lie in H noisy spans that S labels (65.3 % in excluded recordings and 15.6 % in eligible recordings);
+- 0.8 % are S-only-labelled columns;
+- 0.06 % are in the common support of excluded recordings.
+
+Only 18.2 % lie in the common support of eligible recordings, which is the region the registered contrasts can see.
+The recording-level share of 10.0 % (definition (a)) versus the published 22.8 % remains unexplained, as documented in
+P7B-A1.
+
+**Not determined:**
+- The cause of training-e's within-source separability is untested.
+- training-b's near-chance result in its own subject-grouped design (H→H 0.458 [0.356, 0.568]) is unexplained.
