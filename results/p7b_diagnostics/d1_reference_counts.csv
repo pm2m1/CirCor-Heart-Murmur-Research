@@ -1,0 +1,7 @@
+source,ref_minus1_all,ref_plus1_all,ref_minus1_eligible,ref_plus1_eligible,prevalence_eligible
+training-a,117,292,116,276,0.7041
+training-b,386,104,295,73,0.1984
+training-c,7,24,7,20,0.7407
+training-d,27,28,26,26,0.5
+training-e,1958,183,1780,144,0.0748
+training-f,80,34,77,31,0.287

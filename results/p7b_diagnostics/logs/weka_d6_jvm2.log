@@ -1,0 +1,10 @@
+WEKA version 3.9.7
+Dec 01, 2026 6:54:17 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeSystemARPACK
+Dec 01, 2026 6:54:17 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeRefARPACK
+job training-a|2 ok train=2297 test=574 fit_s=1.191 predict_s=0.0366 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job training-b|4 ok train=2297 test=574 fit_s=0.746 predict_s=0.0365 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job training-d|1 ok train=2297 test=574 fit_s=0.548 predict_s=0.0142 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job training-e|3 ok train=2297 test=574 fit_s=0.928 predict_s=0.0270 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+completed 4/4 jobs

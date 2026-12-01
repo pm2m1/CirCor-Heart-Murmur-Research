@@ -1,0 +1,7 @@
+WEKA version 3.9.7
+Dec 01, 2026 6:52:32 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeSystemARPACK
+Dec 01, 2026 6:52:32 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeRefARPACK
+job loso_PF_insample ok train=2479 test=2479 fit_s=1.129 predict_s=0.0753 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+completed 1/1 jobs

@@ -1,0 +1,5 @@
+design,set,n_train,prevalence,runpred_p_present_vs_pred_agreement,train_arff,insample_auroc_RF,insample_auroc_RF_with_1_minus_p
+loso,H,2479,0.11859620814844696,1.0,experiments/p7b_loso_r1/arff/H_stft_r0_f0_outer_train.arff,1.0,0.0
+loso,PF,2479,0.11859620814844696,1.0,experiments/p7b_loso_r1/arff/PF_stft_r0_f0_outer_train.arff,0.9999999999999999,0.0
+trainingb,H,280,0.20357142857142857,1.0,experiments/p7b_trainingb_r1/arff/H_stft_r0_f0_outer_train.arff,1.0,0.0
+trainingb,PF,280,0.20357142857142857,1.0,experiments/p7b_trainingb_r1/arff/PF_stft_r0_f0_outer_train.arff,1.0,0.0

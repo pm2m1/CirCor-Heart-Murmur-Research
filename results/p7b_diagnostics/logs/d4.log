@@ -1,0 +1,29 @@
+D4 annotation timing
+documentation (PhysioNet challenge-2016 1.0.0 annotations/hand_corrected/readme.txt and springer_alg/readme.txt): two columns, 'column 1: start point of each state', 'column 2: state name (S1, systole, S2 and diastole in turn)', 'Sample rate: 2,000 Hz'; hand-corrected only: noisy segment '(N' start, 'N)' end. The unit of column 1 (sample index) and 1- vs 0-based indexing are not stated. Main page: 'All recordings have been resampled to 2,000 Hz'.
+code: src/ec418/data/cinc2016.py rows_to_segments: t = (i - 1) / fs with fs = 2000 (1-based sample index at 2 kHz); column centre (k*16 + 8)/2000 s (bands.column_labels); stft frame m centred at sample m*16+32 placed at column m+2 (bands.stft_energy_map). recordings.csv fs: [2000]
+
+annotation index range vs recording length (samples at 2 kHz) and median state durations (ms), all annotated recordings:
+    source ann  recordings  min_idx  share_max_idx_le_n  median_max_idx_over_n  med_S1_ms  med_sys_ms  med_S2_ms  med_dia_ms
+training-a   H         409        1                 1.0                  0.996      120.0       200.0      100.0       440.0
+training-a   S         409        1                 1.0                  0.995      120.0       200.0      100.0       440.0
+training-b   H         490        1                 1.0                  0.987      140.0       200.0      100.0       450.0
+training-b   S         490        1                 1.0                  0.982      140.0       200.0      100.0       460.0
+training-c   H          31        1                 1.0                  0.996      140.0       180.0      100.0       340.0
+training-c   S          31        1                 1.0                  0.996      140.0       180.0      100.0       400.0
+training-d   H          55        1                 1.0                  0.988      140.0       180.0      100.0       480.0
+training-d   S          55        1                 1.0                  0.986      140.0       180.0      100.0       520.0
+training-e   H        2054        1                 1.0                  0.995      120.0       180.0      100.0       369.5
+training-e   S        2054        1                 1.0                  0.994      120.0       180.0      100.0       370.0
+training-f   H         114        1                 1.0                  0.996      120.0       200.0      100.0       340.0
+training-f   S         114        1                 1.0                  0.996      130.0       200.0      100.0       360.0
+
+mean total stft energy per column (sum over 16 bands; z-scored signal) by H state, 10 random eligible recordings per source (default_rng(4)); counts = recordings (of 10) where the inequality holds:
+    source  n  E_S1  E_sys  E_S2  E_dia  S1_gt_sys  S1_gt_dia  S2_gt_sys  S2_gt_dia  all4
+training-a 10 3.235  0.193 1.901  0.189         10         10         10         10    10
+training-b 10 3.327  0.244 1.271  0.238         10         10         10         10    10
+training-c 10 2.914  0.233 1.268  0.204         10         10          9          9     9
+training-d 10 2.427  0.175 2.727  0.178         10         10         10         10    10
+training-e 10 2.986  0.136 1.164  0.117         10         10         10         10    10
+training-f 10 2.124  0.333 1.603  0.198         10         10         10         10    10
+overall: all four inequalities hold in 59/60 recordings
+figures: results/p7b_diagnostics/figures/d4_overlay_a0289.png, results/p7b_diagnostics/figures/d4_overlay_a0034.png, results/p7b_diagnostics/figures/d4_overlay_e00252.png
