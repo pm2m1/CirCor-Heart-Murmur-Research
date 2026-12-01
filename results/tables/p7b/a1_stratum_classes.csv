@@ -1,0 +1,15 @@
+source,stratum,normal,abnormal,within_source_pairs,share_of_stratum_pairs
+training-a,identical,90,206,18540,0.07182093576403685
+training-a,label_difference,26,70,1820,0.533724340175953
+training-b,identical,270,65,17550,0.06798583725236498
+training-b,label_difference,25,8,200,0.05865102639296188
+training-c,identical,5,5,25,9.684592201191592e-05
+training-c,label_difference,2,15,30,0.008797653958944282
+training-d,identical,25,13,325,0.001258996986154907
+training-d,label_difference,1,13,13,0.003812316715542522
+training-e,identical,1681,131,220211,0.8530614932866407
+training-e,label_difference,99,13,1287,0.3774193548387097
+training-f,identical,71,21,1491,0.005775890788790665
+training-f,label_difference,6,10,60,0.017595307917888565
+all,identical,2142,441,258142,1.0
+all,label_difference,159,129,3410,1.0

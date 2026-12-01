@@ -1,0 +1,24 @@
+definition,numerator,denominator,share
+"a: common support, eligible recordings (registered stratum)",288,2871,0.100313
+"a: common support, recordings with non-empty common support",290,2873,0.10094
+"a: common support, all annotated (empty support = no difference)",290,3153,0.0919759
+"b1: full H timeline incl. noisy spans, all annotated",657,3153,0.208373
+"b2: union H/S timeline incl. noisy spans, all annotated",657,3153,0.208373
+"c: common support, empty support counted as different, all annotated",570,3153,0.18078
+"d1: annotation rows differ (noise markers included), all annotated",657,3153,0.208373
+"d2: state rows outside noisy spans differ, all annotated",372,3153,0.117983
+b1 restricted to eligible recordings,375,2871,0.130617
+d1 restricted to eligible recordings,375,2871,0.130617
+"recordings with >= 1 H noisy span, all annotated",399,3153,0.126546
+d1 among SQI = 1 recordings,379,2874,0.131872
+d1 among SQI = 0 recordings,278,279,0.996416
+"d1 but not d2 (rows differ only by noise marking), all annotated",285,3153,0.0903901
+"recordings needed for 22.8 % of 3,153 (reference, not data)",719,3153,0.228037
+"beats (H S1 rows outside noisy spans), all annotated",84426,,
+"beat differs (rows), all annotated",4244,84426,0.0502689
+"beat differs (columns, b2), all annotated",4242,84426,0.0502452
+"S S1 rows inside H noisy spans (beats replaced by a noise mark), all annotated",7331,,
+"beat differs (rows) + S beats inside noisy spans, over H beats",11575,84426,0.137102
+"beat differs (rows) + S beats inside noisy spans, over H beats + S beats inside noisy spans",11575,91757,0.126148
+"beat differs (rows), eligible recordings",4232,84414,0.0501339
+"beat differs (columns, b2), eligible recordings",4230,84414,0.0501102

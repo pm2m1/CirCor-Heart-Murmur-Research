@@ -93,7 +93,7 @@
   "margin": 0.03,
   "bootstrap": {"primary": "p7b_estimands.stratified_cluster_bootstrap(strata = source, clusters = group), 2000 resamples, seed 2, one resample shared by every arm, regime, classifier-representation block analysed together", "trainingb": "ec418.evaluation.metrics.subject_bootstrap(groups = subject), 2000, seed 2, joint across arms", "ci95": [2.5, 97.5], "ci90": [5.0, 95.0], "single_class_resamples": "per-source AUROC: resamples in which a source is single-class are skipped for that source only and counted; the stratified primary is defined in every resample (training-e always has both classes)"},
   "gates": {
-    "G-LOCK": "configs/protocol_phase7b_lock.sha256 verified by every Phase-7B script before any parameter is read",
+    "G-LOCK": "configs/protocol_phase7b_lock_a1.sha256 (P7B-A1; original configs/protocol_phase7b_lock.sha256 kept) verified by every Phase-7B script before any parameter is read",
     "G-DATA": "archive SHA-256s, every file of results/tables/p7b/file_inventory.csv and the frozen Part-1 tables (data.frozen_sha256) verified before the build",
     "G-VAL": "validation set excluded; 301/301 byte-identical to training files (results/tables/p7b/validation_overlap.csv)",
     "G-GROUP": "fold tables equal the frozen hashes; groups applied before folds; no group across train/test in any outer or inner split",
@@ -102,6 +102,9 @@
     "G-REPRO": "deterministic retraining: H (LOSO, stft, RF and SMO) trained twice gives identical predictions",
     "G-R2": "deployed H->H (ec418.weka.cross, test arm H) equals retrained H->H exactly (scores and thresholds)",
     "G-IDENT": "identical-label stratum: H->S scores equal H->H scores for every recording (so DL_HS = 0 there exactly), every block",
+    "G-A1-SFULL": "P7B-A1: per eligible recording and representation, cinc2016_a1.check_sfull (S_full covers the common support, equals the S labels there, meets the coverage minimum); recordings where S_full adds columns = 117 (a1_sfull_support.csv); S_full features byte-identical to S features in the other 2,754",
+    "G-A1-KEYS": "P7B-A1: H->S_full rows have the H->H recording keys, folds and labels; scored by the same H-trained models and inner thresholds as H->S (ec418.weka.cross)",
+    "G-A1-IDENT": "P7B-A1: identical-label recordings where S_full adds no column: H->S_full scores equal H->H scores exactly, every block",
     "on_failure": "stop and report; no outcome number is computed or printed"
   },
   "reproducibility_scope": "result artefacts (feature files and hash manifest, prediction files, analysis tables, JSON, figures, analysis log) must reproduce byte-for-byte; run logs and timing tables are checked line by line with timing, timestamp and path fields excluded; prediction files written as .csv.gz (gzip -n -9)",
@@ -114,7 +117,49 @@
     "figures": ["results/figures/p7b_two_by_two.png", "results/figures/p7b_simulated.png"],
     "results_doc": "docs/P7B_RESULTS.md"
   },
-  "compute_estimate": {"weka_jobs": {"loso_r1": 5112, "loso_r2": 840, "trainingb_r1": 1200, "trainingb_r2": 300}, "basis": "Phase 7A logs: 0.045 s (R1) and 0.089 s (R2) per job with 8 JVMs on ~560-700 training rows x 68 features; CinC LOSO trains on 1,099-3,122 rows x 34 features, assumed 3-5x slower per job", "estimate": "WEKA 20-40 min; feature build about 5-10 min; analysis about 5 min; no pilot on real outcomes"},
-  "lock_files": ["docs/PROTOCOL_PHASE7B.md", "configs/protocol_phase7b.json", "src/ec418/data/cinc2016.py", "src/ec418/evaluation/p7b_estimands.py", "tests/test_p7b.py"],
-  "governing": {"lock_file": "configs/protocol_phase7b_lock.sha256", "tag": "protocol-phase7b-prereg"}
+  "compute_estimate": {"weka_jobs": {"loso_r1": 5112, "loso_r2": 840, "loso_r2_sfull": 24, "trainingb_r1": 1200, "trainingb_r2": 300}, "basis": "Phase 7A logs: 0.045 s (R1) and 0.089 s (R2) per job with 8 JVMs on ~560-700 training rows x 68 features; CinC LOSO trains on 1,099-3,122 rows x 34 features, assumed 3-5x slower per job", "estimate": "P7B-A1: WEKA 20-40 min (24 extra R2 jobs for H->S_full, < 1 min); feature build about 5-10 min (S_full set < 1 min, energy maps shared); analysis about 5-10 min; total about 30-60 min; no pilot on real outcomes"},
+  "amendment_a1": {
+    "id": "P7B-A1", "date": "2026-12-01", "status": "outcome-blind; registered before any Phase-7B feature, prediction or AUROC; text in docs/PROTOCOL_PHASE7B.md section P7B-A1",
+    "script": "scripts/p7b_a1_00_reconcile.py",
+    "frozen_sha256": {
+      "results/tables/p7b/a1_reconcile_recordings.csv": "5b8130b9bc422ca04aa5c40af62678a8f30cd191e05d296865e0559082a2821b",
+      "results/tables/p7b/a1_reconcile_summary.csv": "e0314e100a1721ac11cb30e983d085cb743a8fbb49e858d0836beb629aab450b",
+      "results/tables/p7b/a1_diff_partition.csv": "89c7ac02648436b79cc36d6e85ceb23939d4572166e661e9c9f18f159f8ddb4d",
+      "results/tables/p7b/a1_stratum_classes.csv": "8b955dcb0cda5cb5497f7d368940226d7bc2bcdf8a6ea56ee6ad2c92bda4485a",
+      "results/tables/p7b/a1_sfull_support.csv": "ac61e76fcebc5f06cd34a3f9065543fac7ff4fe4307972d7f3e817a8b13eafd9",
+      "results/logs/p7b_a1_reconcile.log": "87785eb17c5db335cbc8b2c029da900be27478590e7b9a0fac185de39a310af4"
+    },
+    "confirmations": {"primary_auroc": "stratified within-source AUROC stays primary", "simulated_shifts": "every simulated result reported with dose f and achieved median shift in ms", "oliveira": "no Oliveira adaptation in Phase 7B", "checksums": "missing top-level checksum list noted"},
+    "reconciliation": {
+      "paper": {"recordings_corrected_share": 0.228, "beats_corrected_share": 0.138, "beats_after_correction": 84467},
+      "recordings": {"a_common_support_eligible": [288, 2871], "a_common_support_nonempty": [290, 2873], "a_common_support_all": [290, 3153], "b1_H_timeline": [657, 3153], "b2_union_timeline": [657, 3153], "c_empty_support_as_different": [570, 3153], "d1_rows": [657, 3153], "d2_state_rows_outside_noise": [372, 3153], "paper_equivalent": [719, 3153]},
+      "beats": {"H_beats": 84426, "differing_rows": 4244, "S_beats_inside_H_noise": 7331, "corrected_incl_noise_replacement": 11575, "share": 0.137},
+      "conclusion": "beat level reproduced (13.7 % vs 13.8 %) when beats replaced by a noise mark count as corrected; recording level not reproduced exactly: widest definition 657/3,153 = 20.8 % vs 719 (22.8 %), unexplained",
+      "share_differing_cols_outside_primary": 0.818,
+      "differing_cols_partition": {"common_support_eligible": 0.182, "noise_excluded": 0.653, "noise_eligible": 0.156, "S_only_eligible": 0.008, "S_only_excluded": 0.0001, "common_support_excluded": 0.0006},
+      "consequence": "DL_HS expected near zero by construction (only 18.2 % of differing columns visible); H->S_full is the more informative test; 65.4 % of differing columns lie in excluded recordings, outside every arm"
+    },
+    "stratum_classes": {"training-a": [26, 70], "training-b": [25, 8], "training-c": [2, 15], "training-d": [1, 13], "training-e": [99, 13], "training-f": [6, 10], "all": [159, 129]},
+    "stratum_classes_order": ["normal", "abnormal"],
+    "stratum_analysis": "inferential",
+    "stratum_rule": "p7b_a1_estimands.stratum_inferential: >= 50 abnormal overall keeps CIs and labels (TOST); per-source stratum results descriptive",
+    "secondaries": {
+      "scope": "LOSO design; every classifier x representation; labels for RF stft only (section 5 rules, margin 0.03); CIs from the shared stratified_cluster_bootstrap (2000, seed 2), paired across arms",
+      "per_source": {"definition": "DL_HS,s = AUROC_s(H->H) - AUROC_s(H->S) per held-out source; 95 % and 90 % CIs; single-class resamples skipped and counted", "min_per_class": 10, "descriptive_only": ["training-c"], "rule": "p7b_a1_estimands.descriptive_only_sources"},
+      "equal_weight": {"definition": "unweighted mean of the six per-source deployment losses (p7b_a1_estimands.equal_weight_loss); CIs and labels"},
+      "excluding_training_e": {"definition": "DL_HS with the stratified AUROC over the held-out predictions of training-a, b, c, d, f (p7b_a1_estimands.stratified_auroc_excluding); models unchanged (training-e stays in their training sources); CIs and labels", "share_of_pairs": 0.181},
+      "H_to_S_full": {
+        "definition": "DL_HSfull = AUROC(H->H) - AUROC(H->S_full); H-trained models (common support, as primary) with H inner thresholds deployed (ec418.weka.cross) on S_full features: aligned statistics on cinc2016_a1.sfull_labels (all S-labelled columns, no common-support restriction, no H-noisy-span exclusion)",
+        "recordings": "the 2,871 eligible recordings (eligibility unchanged): paired with H->H",
+        "audio": "differs from the H arm by design in 117 eligible recordings (a 12, b 8, c 0, d 18, e 56, f 23): 155,709 added columns (148,350 in H noisy spans, 7,359 H-unlabelled), 1.9 % of S_full columns",
+        "recordings_differing_from_S": 117,
+        "interpretation": "realistic deployment loss of an automatic-segmenter pipeline relative to the hand-corrected one; not a pure annotation contrast; the more informative test (A1.1)",
+        "also": ["per-source, equal-weight and excluding training-e versions", "DL_HSfull - DL_HS (descriptive, CI)"],
+        "not_defined": ["PF contrast for S_full", "training-b design"],
+        "prediction": "none (no directional prediction)"
+      }
+    }
+  },
+  "lock_files": ["docs/PROTOCOL_PHASE7B.md", "configs/protocol_phase7b.json", "src/ec418/data/cinc2016.py", "src/ec418/evaluation/p7b_estimands.py", "tests/test_p7b.py", "src/ec418/data/cinc2016_a1.py", "src/ec418/evaluation/p7b_a1_estimands.py", "tests/test_p7b_a1.py"],
+  "governing": {"lock_file": "configs/protocol_phase7b_lock_a1.sha256", "tag": "protocol-phase7b-prereg-a1", "original_lock_file": "configs/protocol_phase7b_lock.sha256", "original_tag": "protocol-phase7b-prereg"}
 }

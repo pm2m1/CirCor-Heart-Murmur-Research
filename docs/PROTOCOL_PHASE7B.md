@@ -12,6 +12,10 @@ JSON `data.frozen_sha256`).
 **Run authorization.** Nothing below is run until the researcher replies `APPROVE PHASE 7B RUN`. Any later change is a
 timestamped amendment with a new lock and a new immutable tag before the affected run.
 
+**Amended by P7B-A1 (see "Amendments" at the end; it governs where it differs from the text above).** Governing lock
+`configs/protocol_phase7b_lock_a1.sha256`, tag `protocol-phase7b-prereg-a1`; the original lock is unchanged and verifies the
+files at tag `protocol-phase7b-prereg`.
+
 ## 1. Status and question
 
 **Status.** Replication of the Phase-6/7A *mechanism* (sensitivity of phase-aligned features to a change of cardiac-phase
@@ -237,3 +241,151 @@ pilot on real outcomes.
 
 ## Amendments
 (none at lock time)
+
+### P7B-A1 — 2026-12-01, after review of the Part-1 report (before any Phase-7B feature, prediction or AUROC exists)
+
+Requested by the researcher on review of the Part-1 report. The text above is unchanged except the "Amended by P7B-A1" line
+at the top; where this section differs from it, this section governs. Governing lock from now on:
+`configs/protocol_phase7b_lock_a1.sha256` (tag `protocol-phase7b-prereg-a1`); `configs/protocol_phase7b_lock.sha256` is kept
+unchanged and verifies the files at tag `protocol-phase7b-prereg`. New outcome-blind script `scripts/p7b_a1_00_reconcile.py`
+→ `results/tables/p7b/a1_{reconcile_recordings,reconcile_summary,diff_partition,stratum_classes,sfull_support}.csv`,
+`results/logs/p7b_a1_reconcile.log` (reproduced byte-for-byte by a second run; hashes in the JSON
+`amendment_a1.frozen_sha256`). Class labels are used only to count recordings (A1.2).
+
+**Confirmations (researcher, 2026-12-01).** (i) The stratified within-source AUROC stays primary. (ii) Every simulated result
+(tables and figures) is reported with both the dose f and the achieved median shift in ms. (iii) No Oliveira adaptation in
+Phase 7B. (iv) The missing top-level checksum list is noted.
+
+#### A1.1 Reconciliation of the 10.0 % stratum with the paper's 22.8 % (replaces "not reconciled further" in §3 and §10.6)
+
+Liu et al. 2016: "22.8% of the recordings in the training set … required hand correction, with corresponding percentages of
+hand corrected heart beats at 13.8%"; 84,467 training beats after correction. All 3,153 annotated recordings, outcome-blind:
+
+| definition of "H differs from S" | recordings | share |
+|---|---|---|
+| (a) any label difference on the common support — eligible recordings (registered stratum) | 288 / 2,871 | 10.0 % |
+| (a) same, recordings with a non-empty common support | 290 / 2,873 | 10.1 % |
+| (a) same, all annotated (empty support = no difference) | 290 / 3,153 | 9.2 % |
+| (b1) full H timeline incl. noisy spans (noisy span labelled by S = different) | 657 / 3,153 | 20.8 % |
+| (b2) union of the H and S timelines | 657 / 3,153 | 20.8 % |
+| (c) (a) with the 280 recordings without common support counted as different | 570 / 3,153 | 18.1 % |
+| (d1) annotation rows differ (noise marks included) | 657 / 3,153 | 20.8 % |
+| (d2) state rows outside noisy spans differ (noise marks ignored) | 372 / 3,153 | 11.8 % |
+| paper's figure: 22.8 % of 3,153 | 719 | 22.8 % |
+
+| beat level (H beat = H S1 row to the next S1 row, noisy-span start or recording end) | beats | share of 84,426 H beats |
+|---|---|---|
+| H beats outside noisy spans (paper: 84,467) | 84,426 | — |
+| beat whose state rows differ between H and S | 4,244 | 5.0 % |
+| S beats (S1 rows) inside H noisy spans, i.e. replaced by a noise mark | 7,331 | — |
+| differing beats + S beats replaced by a noise mark | 11,575 | **13.7 %** (paper 13.8 %) |
+
+* **Beat level is reproduced:** 13.7 % vs the paper's 13.8 % when beats the reviewer replaced with a noisy-span mark count as
+  corrected; 63 % of the "hand-corrected" beats are such noise replacements, 37 % are changed state boundaries.
+* **Recording level is not reproduced exactly.** The widest definition (any change to the annotation, noise marks included:
+  b1 = b2 = d1) gives 657 / 3,153 = 20.8 %, 62 recordings short of the paper's 719. Not explained by these files (not tested:
+  the shipped `springer_alg` files, folder dated 2022, may not be the exact output that was corrected, or the paper counted
+  differently). 285 of the 657 differ only by noise marks (d1 but not d2); 278 of these are the SQI = 0 recordings, which are
+  entirely noise-marked.
+* **Our 10.0 % is lower mainly because the common support removes the noisy spans** (and with them almost all edited
+  unsure recordings), not because of a different reading of the files.
+* **Where the differing columns are** (b2; 952,664 columns; `a1_diff_partition.csv`): common support of eligible recordings
+  (seen by the primary H→S contrast) 18.2 %; H noisy spans labelled by S in excluded recordings 65.3 %, in eligible recordings
+  15.6 %; columns S labels and H leaves unlabelled outside noisy spans 0.8 % (eligible) and 0.01 % (excluded); common support
+  of excluded recordings 0.06 %. **81.8 % of all differing columns lie in H noisy spans or excluded recordings**, outside the
+  primary contrast.
+* **Consequence (registered now):** the primary DL_HS is computed where 90 % of eligible recordings have identical H and S
+  features and only 18.2 % of the differing columns are visible, so **DL_HS is expected near zero by construction**. The arm
+  H→S_full (A1.3c) is the more informative test of what the automatic segmenter costs a deployed pipeline. It adds the 16.4 %
+  of differing columns that lie in eligible recordings (15.6 % in noisy spans + 0.8 %); the 65.4 % in excluded recordings
+  (mostly fully noise-marked SQI = 0 recordings) stays outside every arm, because eligibility is unchanged.
+
+#### A1.2 Class counts of the label-difference stratum (`a1_stratum_classes.csv`)
+
+| source | label-difference normal | label-difference abnormal | within-source pairs (share) |
+|---|---|---|---|
+| training-a | 26 | 70 | 1,820 (53.4 %) |
+| training-b | 25 | 8 | 200 (5.9 %) |
+| training-c | 2 | 15 | 30 (0.9 %) |
+| training-d | 1 | 13 | 13 (0.4 %) |
+| training-e | 99 | 13 | 1,287 (37.7 %) |
+| training-f | 6 | 10 | 60 (1.8 %) |
+| **all** | **159** | **129** | **3,410** |
+
+129 abnormal ≥ 50, so the label-difference stratum analysis (§5 secondary 2) **stays inferential**: stratified AUROC within the
+stratum, DL_HS with 95 % and 90 % CIs and the registered labels (TOST at ±0.03). Per-source results inside the stratum are
+descriptive only (several sources have fewer than 10 recordings of one class). The rule is `p7b_a1_estimands.stratum_inferential`
+(≥ 50 abnormal).
+
+#### A1.3 Added secondaries (registered before any outcome; LOSO design)
+
+Computed for every classifier × representation block. Labels are attached for RF stft only, using the §5 rules and the margin
+of ±0.03; SMO and wpd are descriptive. All CIs come from the primary's shared `stratified_cluster_bootstrap`: 2,000 resamples,
+seed 2, with the same resamples for every arm, so all contrasts are paired.
+
+* **a. Per-source and equal-weight deployment losses.**
+  * Per-source DL_HS,s = AUROC_s(H→H) − AUROC_s(H→S) for each held-out source, with 95 % and 90 % CIs. These are the
+    within-source rows of the shared resamples; single-class resamples are skipped for that source and counted.
+  * A source with fewer than 10 eligible recordings in either class is **descriptive only**: point estimate and CI, no label.
+    At registration this applies to training-c (7 normal). Rule: `descriptive_only_sources`.
+  * Equal-weight deployment loss = unweighted mean of the six per-source losses (`equal_weight_loss`), with CIs and labels.
+* **b. Stratified AUROC excluding training-e.** DL_HS on the held-out predictions of training-a, b, c, d and f
+  (`stratified_auroc_excluding`), with CIs and labels.
+  * These sources hold 18.1 % of the within-source pairs (§5).
+  * Their LOSO models are unchanged: training-e stays in their training sources.
+* **c. Deployment-realistic arm H→S_full.**
+  * **Training and thresholds.** Models are trained on H on the common support, exactly as in the primary. Each model keeps
+    its H inner thresholds and is deployed with `ec418.weka.cross` on S_full features.
+  * **S_full features.** The 34 aligned statistics are computed on `cinc2016_a1.sfull_labels`: every column S labels, with
+    no restriction to the common support and no H-noisy-span exclusion.
+  * **Recordings.** The arm uses the same 2,871 eligible recordings, folds and outcome labels, because eligibility is
+    unchanged. H→H and H→S_full are therefore paired.
+  * **Audio differs from the H arm by design** in 117 eligible recordings (4.1 %: a 12, b 8, c 0, d 18, e 56, f 23).
+    There, S_full adds 155,709 columns, 1.9 % of S_full columns: 148,350 inside H noisy spans and 7,359 that H leaves
+    unlabelled (`a1_sfull_support.csv`).
+  * In the other 2,754 recordings, S_full features equal the common-support S features.
+  * **Estimands.**
+    * DL_HSfull = AUROC(H→H) − AUROC(H→S_full): stratified AUROC, with 95 % and 90 % CIs and labels for RF stft.
+    * The same contrast per source, equal-weight and excluding training-e (rules a and b).
+    * DL_HSfull − DL_HS, the part attributable to the added audio and labels: descriptive, with a CI.
+  * **Interpretation (fixed now).** This arm estimates the realistic deployment loss of an automatic-segmenter pipeline
+    relative to the hand-corrected one. It is not a pure annotation contrast, because audio and annotation change together.
+    Per A1.1 it is the more informative test.
+  * No PF contrast is defined for this arm. The training-b design is not extended.
+
+#### A1.4 Predictions
+
+The primary prediction (§5) is unchanged. **H→S_full: no directional prediction.** A1.1 fixes how much audio is added
+(117 recordings; 1.9 % of S_full columns, almost all of it marked noisy by the reviewer). It does not show how features
+computed over that audio move the scores, so any direction would be a guess.
+
+#### A1.5 Gates added (explicit errors; stop and report on any failure)
+
+* **G-A1-SFULL** (`cinc2016_a1.check_sfull`, per eligible recording × representation; failure stops the run):
+  * S_full covers the common support and equals the S labels there.
+  * The coverage minimum holds.
+  * The number of recordings where S_full adds columns equals 117 (`a1_sfull_support.csv`).
+  * S_full features are byte-identical to S features in the other 2,754 recordings.
+* **G-A1-KEYS:** H→S_full rows have the same recording keys, folds and labels as H→H. They are scored by the same H-trained
+  models and inner thresholds as H→S.
+* **G-A1-IDENT:** in identical-label recordings where S_full adds no column, H→S_full scores equal H→H scores exactly, in
+  every block.
+* **G-LOCK** now verifies `configs/protocol_phase7b_lock_a1.sha256`.
+
+#### A1.6 Compute (updated)
+
+* **WEKA:** +24 R2 jobs for H→S_full (1 arm × 2 representations × 2 classifiers × 6 outer folds), giving LOSO R1 5,112,
+  LOSO R2 864, training-b R1 1,200 and R2 300. Estimated 20–40 min; the 24 extra jobs are under a minute.
+* **Features:** 5–10 min. The S_full set adds well under a minute, because the energy maps are shared.
+* **Analysis:** 5–10 min. The per-source bootstraps and the extra arm add a few minutes.
+* **Total:** about 30–60 min. There is no pilot on real outcomes.
+
+#### A1.7 Files
+
+New and locked:
+* `src/ec418/data/cinc2016_a1.py` (S_full labels, gate G-A1-SFULL);
+* `src/ec418/evaluation/p7b_a1_estimands.py` (per-source and equal-weight losses, the training-e exclusion, the descriptive
+  and stratum rules; built only on the locked `p7b_estimands`);
+* `tests/test_p7b_a1.py` (synthetic tests, plus consistency of the amended JSON with this text and the frozen A1 tables).
+
+The lock also covers the five original lock files: this document and the JSON, both amended, and three unchanged files.
