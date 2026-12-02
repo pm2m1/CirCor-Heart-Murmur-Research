@@ -13,6 +13,11 @@ which descends from tags `phase7a-results` and `phase7b-closed`.
   - `results/tables/p7c/benchmark{,_concurrency}.csv`, `results/logs/p7c_benchmark.{json,log}`;
   - `configs/environment_deep.txt`.
 
+**Amended by P7C-A1** (2026-12-02, before any synthetic-control fit and before any real-data input, fit, prediction
+or AUROC; see "Amendments"). Governing lock: `configs/protocol_phase7c_lock_a1.sha256`, tag
+`protocol-phase7c-prereg-a1`. Changed passages are marked "P7C-A1". The original text is unchanged at tag
+`protocol-phase7c-prereg` and verified by `configs/protocol_phase7c_lock.sha256`.
+
 **Authorization.**
 - The synthetic controls run on the trained pipeline only after the researcher replies `APPROVE PHASE 7C CONTROLS`.
 - Real-data fits need, in addition, that both controls pass and the reply `APPROVE PHASE 7C RUN`.
@@ -258,16 +263,35 @@ These carry labels (for information) when the floor is met:
 
 ### 4.5 What each outcome means (fixed now)
 
-**Pattern reading** (`p7c_estimands.pattern`). It uses only the registered 0 and ±0.03 rules.
-- Part 1 holds if the lower 95 % of the upside is > 0.
-- Part 2 holds if the 90 % CI of the retrained SW_full loss is inside ±0.03.
-- Part 3 holds if the primary's lower 95 % is > 0.03 **and** the lower 95 % of PF − deployed is > 0.
-- Verdict: "pattern replicated" (all three parts hold), "partly replicated" or "not replicated".
-- If the floor is not met, the verdict is descriptive only.
+**Replication rule (P7C-A1; replaces the original three-part pattern reading, which is kept at tag
+`protocol-phase7c-prereg`).** Composite verdict for the phase-pooled CNN (`p7c_estimands.replication_verdict`):
+
+| condition | requirement |
+|---|---|
+| (a) | the discrimination floor passes (REF lower 95 % ≥ 0.65) |
+| (b) | the deployed SW_full loss, AUROC(REF) − AUROC(R2_SW_full), has a 95 % CI lower bound > 0 |
+| (c) | the retrained SW_full loss, AUROC(REF) − AUROC(R1_SW_full), is practically equivalent: 90 % CI inside ±0.03 |
+| (d) | deployed minus retrained loss at p = 0.5 (D050) has a 95 % CI lower bound > 0 |
+
+| verdict | when |
+|---|---|
+| **REPLICATED** | (a), (b), (c) and (d) all hold |
+| **PARTIALLY REPLICATED** | (a) and (b) hold, but (c) or (d) does not |
+| **NOT REPLICATED** | (a) holds and (b) fails |
+| **DESCRIPTIVE ONLY** | (a) fails |
+
+- **Below phase-free.** "The deployed model falls below phase-free" is claimed only if AUROC(PF) − AUROC(R2_SW_full)
+  has a 95 % CI lower bound > 0 (`below_pf_claim`). The PF pool includes S2 audio, which the phase-pooled pools do not,
+  so this comparison is **conservative** (PF has more audio than the phase-pooled model's pools).
+- **Same rule for RF.** The rule is applied identically to the Phase-7A RF stft columns, on the same 874 patients and
+  the same bootstrap resamples: floor on R1:A; (b) A − R2:F100; (c) A − R1:F100; (d) mean_k R1:F050k − mean_k R2:F050k;
+  below-PF with R1:PF − R2:F100. The two architectures are therefore judged identically.
+- The section-4.2 labels are still reported for every contrast; the verdict uses only (a)–(d). The upside (REF − PF)
+  remains a key secondary and is read with the table below.
 
 | outcome (floor met) | meaning |
 |---|---|
-| all three parts hold | the Phase 5–7A pattern replicates architecturally in a phase-forced CNN |
+| REPLICATED (P7C-A1 rule) | the Phase 5–7A pattern replicates architecturally in a phase-forced CNN |
 | REF ≈ PF (upside 90 % CI inside ±0.03) **and** no deployed loss (primary 90 % CI inside ±0.03) | **the CNN does not use phase**. It treats the three pools interchangeably. This is a valid result, not a failure. |
 | REF ≈ PF, but a large deployed loss | the model relies on phase identity but gains nothing from it. Correct phases are needed for deployment but give no upside. |
 | upside > 0, but no deployed loss | the gain is not carried by phase identity (for example by support differences, since PF includes S2). The deletion probe is read here. |
@@ -289,7 +313,12 @@ seed-mean AUROC of the out-of-fold scores.
     is in diastole.
   - So positions, lengths, amplitudes and every phase-free cue statistic are identical across classes (tests).
   - All columns are selected, with Arm-A validity.
-- **Folds:** 5 outer folds grouped by pair, 3 inner folds grouped by pair.
+- **Folds:** 5 outer folds grouped by pair, 3 inner folds grouped by pair (`synthetic.control_folds`, tags
+  `p7c-pos-folds`, `p7c-pos-inner:{k}`, seed 1). **(P7C-A1)** Both twins of a pair are always in the same outer fold and,
+  in every outer training set, the same inner fold. **Gate G-TWIN** (`synthetic.check_twin_folds`) fails if any pair is
+  split; it is checked before any control fit (test: `test_g_twin_control_folds_keep_pairs_together_and_gate_fails_on_split`).
+- **Seed key (P7C-A1 clarification):** the controls use the registered seed strings with r = 0, that is
+  `p7c-init:{j}:0:{k}:{v}` and `p7c-batch:{j}:0:{k}:{v}:{epoch}`.
 - **Fixed criteria:**
 
 | model | criterion |
@@ -384,6 +413,7 @@ Scoring 175 patients takes < 0.2 s.
 | G-REPRO | see section 7 |
 | G-RF | the RF columns reproduce `results/tables/p7/auroc.csv` and `results/tables/p6/auroc.csv` (\|Δ\| ≤ 1e-12) |
 | G-CTRL | both controls passed before any real-data fit |
+| G-TWIN (P7C-A1) | positive control: every twin pair in exactly one outer fold and one inner fold per outer training set |
 
 ## 9. Execution plan (scripts are written after the lock and implement this specification)
 
@@ -414,3 +444,18 @@ Scoring 175 patients takes < 0.2 s.
 ## Amendments
 
 (none at lock time)
+
+### P7C-A1 — 2026-12-02 (before any synthetic-control fit and before any real-data input, fit, prediction or AUROC)
+
+Requested by the researcher before approving the controls. Passages above are edited in place and marked "P7C-A1".
+Governing lock from now on: `configs/protocol_phase7c_lock_a1.sha256` (tag `protocol-phase7c-prereg-a1`). The original
+lock `configs/protocol_phase7c_lock.sha256` is kept unchanged and verifies the files at tag `protocol-phase7c-prereg`.
+
+1. **Positive-control grouping.** Both twins of a pair are always in the same outer and inner fold. New gate G-TWIN
+   (`synthetic.check_twin_folds`, called by `synthetic.control_folds`) and a test that it passes on the registered
+   construction and fails on a split pair (outer and inner).
+2. **Composite replication rule** (section 4.5): conditions (a)–(d) with the verdicts REPLICATED / PARTIALLY
+   REPLICATED / NOT REPLICATED / DESCRIPTIVE ONLY (`p7c_estimands.replication_verdict`); the "below phase-free" claim
+   rule (`below_pf_claim`), noted as conservative because PF includes S2; applied identically to the Phase-7A RF
+   columns. It replaces the original pattern reading (`p7c_estimands.pattern`, removed).
+3. **Clarification:** the synthetic controls use the registered seed strings with r = 0.

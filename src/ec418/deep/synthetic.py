@@ -176,6 +176,39 @@ def grouped_folds(groups, n_folds: int, seed: int, tag: str) -> np.ndarray:
     return np.array([gf[g] for g in groups])
 
 
+def control_folds(groups, tag: str, n_outer: int = 5, n_inner: int = 3, seed: int = 1):
+    """(P7C-A1) Outer and inner folds of a synthetic control, both grouped by ``groups`` (twin pair or patient):
+    outer = grouped_folds(groups, 5, seed, f"{tag}-folds"); within each outer training set k,
+    inner = grouped_folds(training groups, 3, seed, f"{tag}-inner:{k}"). Returns (outer (n,), inner (5, n) with -1
+    for the outer-test units of k). G-TWIN is checked before returning."""
+    groups = list(groups)
+    outer = grouped_folds(groups, n_outer, seed, f"{tag}-folds")
+    inner = np.full((n_outer, len(groups)), -1, dtype=int)
+    for k in range(n_outer):
+        tr = np.flatnonzero(outer != k)
+        inner[k, tr] = grouped_folds([groups[i] for i in tr], n_inner, seed, f"{tag}-inner:{k}")
+    check_twin_folds(groups, outer, inner)
+    return outer, inner
+
+
+def check_twin_folds(groups, outer, inner) -> int:
+    """G-TWIN (P7C-A1): every group (twin pair) lies in exactly one outer fold and, in every outer training set, in
+    exactly one inner fold. Raises RuntimeError naming the first split group; returns the number of groups checked."""
+    groups = np.asarray(list(groups))
+    outer, inner = np.asarray(outer), np.asarray(inner)
+    if outer.shape != groups.shape or inner.shape[1] != groups.size:
+        raise RuntimeError("G-TWIN: fold arrays do not match the units")
+    for g in np.unique(groups):
+        m = groups == g
+        if np.unique(outer[m]).size != 1:
+            raise RuntimeError(f"G-TWIN failed: group {g} split across outer folds {sorted(set(outer[m]))}")
+        for k in range(inner.shape[0]):
+            v = inner[k, m]
+            if np.unique(v).size != 1 or (outer[m][0] == k) != (v[0] == -1):
+                raise RuntimeError(f"G-TWIN failed: group {g} split or misassigned in the inner folds of outer fold {k}")
+    return int(np.unique(groups).size)
+
+
 def benchmark_patients(n_patients: int, recs_per_patient, selected_windows, seed: int = 9) -> list[Patient]:
     """Random frames with realistic sizes: recordings per patient and selected 1-s windows drawn from the given
     outcome-blind empirical distributions; labels follow a fixed 72-column cycle; y alternates. Timing only."""

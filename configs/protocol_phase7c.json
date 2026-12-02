@@ -260,10 +260,7 @@
   "floor_not_met": "descriptive only (discrimination floor not met)"
  },
  "pattern": {
-  "upside": "lower 95 % of AUROC(REF) - AUROC(PF) > 0",
-  "retrained_free": "90 % CI of AUROC(REF) - AUROC(R1_SW_full) inside +/-0.03",
-  "deployed_costly": "primary lower 95 % > 0.03 AND lower 95 % of AUROC(PF) - AUROC(R2_SW_full) > 0",
-  "verdict": "replicated (all three) / partly / not replicated; descriptive only if the floor is not met"
+  "status": "superseded by P7C-A1 replication_rule (original text at tag protocol-phase7c-prereg)"
  },
  "predictions": {
   "P1": "upside > 0 (Phase 7A RF: A - PF = +0.065 [0.015, 0.113])",
@@ -281,7 +278,7 @@
    "recordings_per_patient": 2,
    "duration_s": 12.0,
    "seed": 7,
-   "folds": "5 outer folds grouped by twin pair (grouped_folds seed 1, tag 'p7c-pos-folds'); 3 inner folds grouped by pair within the outer training set (tag 'p7c-pos-inner:{k}')",
+   "folds": "ec418.deep.synthetic.control_folds(groups = twin pair, tag 'p7c-pos'): 5 outer folds grouped_folds(seed 1, 'p7c-pos-folds'); 3 inner folds within each outer training set grouped_folds(seed 1, 'p7c-pos-inner:{k}'); both twins always in the same outer and inner fold (gate G-TWIN)",
    "procedure": "the registered training and scoring code, 5 training seeds, 3 inner fits, MPS",
    "estimand": "seed-mean AUROC of the out-of-fold scores",
    "criteria": {
@@ -296,7 +293,7 @@
    "recordings_per_patient": 2,
    "seed": 8,
    "labels": "seeded random permutation, 200 Present / 200 Absent, independent of the audio",
-   "folds": "as the positive control (tag 'p7c-neg-folds', 'p7c-neg-inner:{k}')",
+   "folds": "ec418.deep.synthetic.control_folds(groups = patient, tag 'p7c-neg') (same construction)",
    "criteria": {
     "band": [
      0.4,
@@ -310,7 +307,9 @@
    },
    "band_source": "researcher decision 2026-12-02 (the Phase-7C prompt fixed no number)"
   },
-  "rule": "run first; synthetic only; never mixed into real outcomes; any criterion failing -> STOP and diagnose the pipeline, no retuning on real data"
+  "rule": "run first; synthetic only; never mixed into real outcomes; any criterion failing -> STOP and diagnose the pipeline, no retuning on real data",
+  "seed_key": "(P7C-A1 clarification) training seed key (j, r = 0, k, v): init crc32('p7c-init:{j}:0:{k}:{v}'), batch order crc32('p7c-batch:{j}:0:{k}:{v}:{epoch}')",
+  "scores": "outer-test score = mean of the 3 inner fits' P(Present); pp clean = masks 'pp:A', pp deployed full swap = REF models on 'pp:F100', pf = 'pf:A'; bound by bind.check_bound"
  },
  "compute": {
   "benchmark": "scripts/p7c_benchmark.py (synthetic frames; sizes from outcome-blind metadata)",
@@ -353,7 +352,8 @@
   "G-REPRO": "see reproducibility",
   "G-RF": "the RF stft columns reproduce results/tables/p7/auroc.csv and results/tables/p6/auroc.csv AUROCs and 95 % CIs (|diff| <= 1e-12)",
   "G-CTRL": "both synthetic controls passed (results/tables/p7c/controls.csv) before any real-data fit",
-  "rule": "any failed gate: stop and report; no outcome number is computed or printed"
+  "rule": "any failed gate: stop and report; no outcome number is computed or printed",
+  "G-TWIN": "(P7C-A1) positive control: every twin pair in exactly one outer fold and, in every outer training set, in exactly one inner fold (ec418.deep.synthetic.check_twin_folds); checked before any control fit"
  },
  "outputs": {
   "frame_grid_audit": "results/tables/p7c/frame_grid_audit.csv",
@@ -363,7 +363,8 @@
   "tables": "results/tables/p7c/{gate,auroc,contrasts,per_seed,threshold_metrics,probe,epochs}.csv",
   "json": "results/logs/p7c_analysis.json",
   "figure": "results/figures/p7c_main.png",
-  "doc": "docs/P7C_RESULTS.md"
+  "doc": "docs/P7C_RESULTS.md",
+  "controls_scores": "results/tables/p7c/controls_scores.csv.gz"
  },
  "lock_files": [
   "docs/PROTOCOL_PHASE7C.md",
@@ -378,8 +379,42 @@
   "tests/test_p7c_protocol.py"
  ],
  "governing": {
-  "lock_file": "configs/protocol_phase7c_lock.sha256",
-  "tag": "protocol-phase7c-prereg"
+  "lock_file": "configs/protocol_phase7c_lock_a1.sha256",
+  "tag": "protocol-phase7c-prereg-a1",
+  "original_lock": "configs/protocol_phase7c_lock.sha256",
+  "original_tag": "protocol-phase7c-prereg"
  },
- "amendments": []
+ "amendments": [
+  {
+   "id": "P7C-A1",
+   "date": "2026-12-02",
+   "before": "any synthetic-control fit, real-data input, fit, prediction or AUROC",
+   "changes": [
+    "G-TWIN gate and test: both twins always in the same outer and inner fold of the positive control",
+    "composite replication rule (a)-(d) with verdicts REPLICATED / PARTIALLY REPLICATED / NOT REPLICATED / DESCRIPTIVE ONLY replaces the section-4.5 pattern reading; below-PF claim rule; applied identically to the Phase-7A RF columns",
+    "clarification: control seed key uses r = 0"
+   ],
+   "lock": "configs/protocol_phase7c_lock_a1.sha256",
+   "tag": "protocol-phase7c-prereg-a1"
+  }
+ ],
+ "replication_rule": {
+  "amendment": "P7C-A1",
+  "function": "ec418.evaluation.p7c_estimands.replication_verdict",
+  "conditions": {
+   "a": "discrimination floor passes (REF lower 95 % >= 0.65)",
+   "b": "deployed SW_full loss AUROC(REF) - AUROC(R2_SW_full): lower 95 % > 0",
+   "c": "retrained SW_full loss AUROC(REF) - AUROC(R1_SW_full): 90 % CI inside (-0.03, +0.03) (practically equivalent)",
+   "d": "D050 = AUROC(R1_F050) - AUROC(R2_F050): lower 95 % > 0"
+  },
+  "verdicts": {
+   "REPLICATED": "(a), (b), (c), (d)",
+   "PARTIALLY REPLICATED": "(a) and (b), but (c) or (d) fails",
+   "NOT REPLICATED": "(a) and not (b)",
+   "DESCRIPTIVE ONLY": "not (a)"
+  },
+  "below_phase_free": "claimed only if AUROC(PF) - AUROC(R2_SW_full) has lower 95 % > 0 (ec418.evaluation.p7c_estimands.below_pf_claim); conservative because the PF pool includes S2 audio, which the phase-pooled pools do not",
+  "rf": "applied identically to the Phase-7A RF stft columns on the same 874 patients and bootstrap resamples: floor on R1:A; (b) A - R2:F100; (c) A - R1:F100; (d) mean_k R1:F050k - mean_k R2:F050k; below-PF with R1:PF - R2:F100",
+  "labels": "the section-4.2 labels are still reported for every contrast; the verdict uses only (a)-(d)"
+ }
 }

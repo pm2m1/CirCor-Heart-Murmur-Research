@@ -62,21 +62,37 @@ def labelled(kind: str, lo95, hi95, lo90, hi90, floor_ok: bool) -> dict:
     return dict(superiority=s, equivalence=e, overall="; ".join(parts) if parts else "inconclusive")
 
 
-def pattern(floor_ok: bool, upside_lo95: float, retrained_lo90: float, retrained_hi90: float,
-            primary_lo95: float, below_pf_lo95: float) -> dict:
-    """The three-part Phase 5-7A pattern, read with the registered 0 / +/-0.03 rules only.
-    (1) upside: AUROC(pp correct) - AUROC(pf) has lower 95 % > 0;
-    (2) retrained consistent swap nearly free: AUROC(correct) - AUROC(retrained SW_full) 90 % CI inside +/-0.03;
-    (3) deployed mismatch costly: primary lower 95 % > 0.03 AND AUROC(pf) - AUROC(deployed SW_full) lower 95 % > 0.
-    'replicated' only if the floor is met and all three hold; with the floor not met every part is descriptive."""
-    parts = dict(upside=upside_lo95 > 0, retrained_free=(retrained_lo90 > -MARGIN and retrained_hi90 < MARGIN),
-                 deployed_costly=(primary_lo95 > MARGIN and below_pf_lo95 > 0))
-    if not floor_ok:
-        return dict(**parts, verdict=DESCRIPTIVE)
-    n = sum(parts.values())
-    verdict = ("pattern replicated (all three parts)" if n == 3 else
-               "pattern not replicated (no part holds)" if n == 0 else "pattern partly replicated")
-    return dict(**parts, verdict=verdict)
+REPLICATED, PARTIAL, NOT_REPLICATED = "REPLICATED", "PARTIALLY REPLICATED", "NOT REPLICATED"
+DESCRIPTIVE_ONLY = "DESCRIPTIVE ONLY"
+
+
+def replication_verdict(floor_ok: bool, dep_lo95: float, ret_lo90: float, ret_hi90: float, d050_lo95: float) -> dict:
+    """(P7C-A1) Composite replication rule, applied identically to the phase-pooled CNN and to the Phase-7A RF columns:
+    (a) discrimination floor passes; (b) deployed SW_full loss lower 95 % > 0; (c) retrained SW_full loss practically
+    equivalent (90 % CI inside +/-0.03); (d) deployed - retrained loss at p = 0.5 lower 95 % > 0.
+    REPLICATED if (a)-(d); PARTIALLY REPLICATED if (a), (b) and not both (c), (d); NOT REPLICATED if (a) and not (b);
+    DESCRIPTIVE ONLY if not (a)."""
+    vals = [dep_lo95, ret_lo90, ret_hi90, d050_lo95]
+    if not np.all(np.isfinite(vals)):
+        raise RuntimeError("non-finite input to the replication rule")
+    c = dict(a=bool(floor_ok), b=bool(dep_lo95 > 0), c=bool(ret_lo90 > -MARGIN and ret_hi90 < MARGIN), d=bool(d050_lo95 > 0))
+    if not c["a"]:
+        v = DESCRIPTIVE_ONLY
+    elif not c["b"]:
+        v = NOT_REPLICATED
+    elif c["c"] and c["d"]:
+        v = REPLICATED
+    else:
+        v = PARTIAL
+    return dict(**c, verdict=v)
+
+
+def below_pf_claim(pf_minus_deployed_lo95: float) -> bool:
+    """(P7C-A1) "deployed falls below phase-free" is claimed only if PF - deployed SW_full has lower 95 % > 0.
+    Conservative: the PF pool includes S2 audio, which the phase-pooled pools do not."""
+    if not np.isfinite(pf_minus_deployed_lo95):
+        raise RuntimeError("non-finite bound")
+    return bool(pf_minus_deployed_lo95 > 0)
 
 
 def seed_mean_auroc(y, score_by_seed) -> float:

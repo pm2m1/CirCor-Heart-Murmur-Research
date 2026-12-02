@@ -261,6 +261,28 @@ def test_frozen_folds_are_subject_grouped_outer_and_inner():
         assert g.patient_id.is_unique and g.patient_id.nunique() == 874
 
 
+def test_g_twin_control_folds_keep_pairs_together_and_gate_fails_on_split():
+    """(P7C-A1) G-TWIN: both twins share the outer fold and, in every outer training set, the inner fold."""
+    pats, groups = S.positive_control(20, n_recs=1, seed=13)
+    outer, inner = S.control_folds(groups, "p7c-pos")
+    assert S.check_twin_folds(groups, outer, inner) == 20
+    for i in range(0, 40, 2):
+        assert outer[i] == outer[i + 1] and np.array_equal(inner[:, i], inner[:, i + 1])
+        assert inner[outer[i], i] == -1 and all(inner[k, i] >= 0 for k in range(5) if k != outer[i])
+    assert set(outer) == set(range(5)) and all(set(inner[k][inner[k] >= 0]) == {0, 1, 2} for k in range(5))
+    bad = outer.copy()
+    bad[1] = (bad[0] + 1) % 5                                              # split pair 0 across outer folds
+    with pytest.raises(RuntimeError, match="G-TWIN"):
+        S.check_twin_folds(groups, bad, inner)
+    bad_in = inner.copy()
+    k = (outer[0] + 1) % 5
+    bad_in[k, 1] = (bad_in[k, 0] + 1) % 3                                  # split pair 0 across inner folds
+    with pytest.raises(RuntimeError, match="G-TWIN"):
+        S.check_twin_folds(groups, outer, bad_in)
+    no, ni = S.control_folds([f"neg{i}" for i in range(30)], "p7c-neg")      # negative control: one patient per group
+    assert set(no) == set(range(5))
+
+
 def test_synthetic_folds_keep_twins_together():
     groups = [f"pair{i // 2}" for i in range(40)]
     f = S.grouped_folds(groups, 5, 1, "t")
@@ -306,9 +328,16 @@ def test_floor_labels_and_pattern():
     assert E.labelled("loss", -0.01, 0.02, -0.005, 0.015, True)["overall"] == "practically equivalent within +/-0.03"
     assert all(v == E.DESCRIPTIVE for v in E.labelled("loss", 0.05, 0.2, 0.06, 0.19, False).values())
     assert E.labelled("diff", 0.04, 0.1, 0.05, 0.09, True)["superiority"].startswith("deployed loss exceeds retrained loss by more")
-    assert E.pattern(True, 0.01, -0.02, 0.02, 0.05, 0.01)["verdict"] == "pattern replicated (all three parts)"
-    assert E.pattern(True, -0.01, -0.05, 0.02, 0.0, -0.1)["verdict"] == "pattern not replicated (no part holds)"
-    assert E.pattern(False, 0.01, -0.02, 0.02, 0.05, 0.01)["verdict"] == E.DESCRIPTIVE
+    V = E.replication_verdict                                           # (P7C-A1) composite rule
+    assert V(True, 0.01, -0.02, 0.02, 0.01)["verdict"] == E.REPLICATED
+    assert V(True, 0.01, -0.04, 0.02, 0.01)["verdict"] == E.PARTIAL            # (c) fails
+    assert V(True, 0.01, -0.02, 0.02, -0.01)["verdict"] == E.PARTIAL           # (d) fails
+    assert V(True, 0.0, -0.02, 0.02, 0.01)["verdict"] == E.NOT_REPLICATED      # (b) needs lower 95 % > 0 strictly
+    assert V(False, 0.2, -0.02, 0.02, 0.1)["verdict"] == E.DESCRIPTIVE_ONLY
+    assert V(True, 0.01, -0.03, 0.02, 0.01)["verdict"] == E.PARTIAL            # 90 % CI must lie strictly inside
+    assert E.below_pf_claim(0.001) and not E.below_pf_claim(0.0)
+    with pytest.raises(RuntimeError):
+        V(True, float("nan"), 0, 0, 0)
     assert E.positive_control_pass(0.96, 0.5, 0.2)["passed"] and not E.positive_control_pass(0.94, 0.5, 0.2)["passed"]
     assert not E.positive_control_pass(0.99, 0.61, 0.2)["passed"] and not E.positive_control_pass(0.99, 0.5, 0.7)["passed"]
 

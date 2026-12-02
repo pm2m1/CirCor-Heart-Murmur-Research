@@ -64,5 +64,16 @@ def test_decision_rules_and_criteria_match_estimands():
 def test_lock_files_exist_and_governing_lock():
     for p in CFG["lock_files"]:
         assert os.path.exists(p), p
-    assert CFG["governing"] == dict(lock_file="configs/protocol_phase7c_lock.sha256", tag="protocol-phase7c-prereg")
+    assert CFG["governing"] == dict(lock_file="configs/protocol_phase7c_lock_a1.sha256", tag="protocol-phase7c-prereg-a1",
+                                    original_lock="configs/protocol_phase7c_lock.sha256", original_tag="protocol-phase7c-prereg")
+    assert CFG["amendments"][0]["id"] == "P7C-A1" and CFG["amendments"][0]["lock"] == CFG["governing"]["lock_file"]
     assert "configs/protocol_phase7c.json" in CFG["lock_files"] and "docs/PROTOCOL_PHASE7C.md" in CFG["lock_files"]
+
+
+def test_a1_replication_rule_and_twin_gate_registered():
+    r = CFG["replication_rule"]
+    assert r["function"].endswith("replication_verdict") and set(r["conditions"]) == {"a", "b", "c", "d"}
+    assert set(r["verdicts"]) == {E.REPLICATED, E.PARTIAL, E.NOT_REPLICATED, E.DESCRIPTIVE_ONLY}
+    assert "S2" in r["below_phase_free"] and "RF" in r["rf"]
+    assert "G-TWIN" in CFG["gates"] and "G-TWIN" in CFG["controls"]["positive"]["folds"]
+    assert hasattr(S, "check_twin_folds") and hasattr(S, "control_folds")
