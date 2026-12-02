@@ -1,0 +1,8 @@
+control,quantity,value,criterion,passed
+positive,phase-pooled clean AUROC (pp:A),1.000000,>= 0.95,True
+positive,phase-free AUROC (pf:A),0.500005,<= 0.60,True
+positive,collapse: pp clean - pp deployed full swap (pp:F100),1.000000,>= 0.30,True
+positive,"phase-pooled deployed full swap AUROC (pp:F100), descriptive",0.000000,,
+negative,phase-pooled clean AUROC (pp:A),0.498723,"in [0.40, 0.60]",True
+negative,phase-free AUROC (pf:A),0.513180,"in [0.40, 0.60]",True
+negative,phase-pooled deployed full swap AUROC (pp:F100),0.477855,"in [0.40, 0.60]",True
