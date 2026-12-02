@@ -1,0 +1,4 @@
+recordings 3007, patients 874; all checks pass
+columns per recording: median 2686, min 644, max 8064; total 8605450
+first valid column 2 in 3007/3007; invalid columns per recording 3-4
+last valid frame zero-padded: 3007/3007 recordings, max 8 of 64 samples

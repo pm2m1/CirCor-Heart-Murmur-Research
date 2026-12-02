@@ -1,0 +1,74 @@
+{
+ "versions": {
+  "python": "3.12.14",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "machine": "arm64",
+  "chip": "Apple M5 Pro",
+  "mps_available": true
+ },
+ "sizes": {
+  "train_patients": 466,
+  "val_patients": 233,
+  "test_patients": 175,
+  "train_recordings": 1623,
+  "train_active_frames": 2545625,
+  "mean_recs_per_patient": 3.440503432494279,
+  "median_selected_windows": 12.0
+ },
+ "param_counts": {
+  "pp": {
+   "encoder": 49376,
+   "head": 6209,
+   "total": 55585
+  },
+  "pf": {
+   "encoder": 49376,
+   "head": 6205,
+   "total": 55581
+  }
+ }
+}
+{'device': 'mps', 'kind': 'pp', 'epochs': 4, 'sec_per_epoch': 1.1816528543131426, 'sec_score_test': 0.1706908750347793, 'mps_driver_bytes': 2221277184, 'rss_peak_bytes': 3207757824}
+{'device': 'mps', 'kind': 'pf', 'epochs': 4, 'sec_per_epoch': 0.7470205519348383, 'sec_score_test': 0.14994095917791128, 'mps_driver_bytes': 2221277184, 'rss_peak_bytes': 3457679360}
+{'workers': 1, 'mean_sec_per_epoch': 1.1702421039808542, 'max_sec_per_epoch': 1.1702421039808542, 'epochs_per_sec_total': 0.8545240310515785, 'wall_sec': 7.5123726250603795}
+{'workers': 2, 'mean_sec_per_epoch': 1.513187677017413, 'max_sec_per_epoch': 1.5136190727353096, 'epochs_per_sec_total': 1.32171311620917, 'wall_sec': 9.122932291124016}
+{'workers': 3, 'mean_sec_per_epoch': 1.6662879930421088, 'max_sec_per_epoch': 1.689607614534907, 'epochs_per_sec_total': 1.8004090604547656, 'wall_sec': 9.973214624915272}
+{'workers': 4, 'mean_sec_per_epoch': 2.019551044300897, 'max_sec_per_epoch': 2.0306916979607195, 'epochs_per_sec_total': 1.9806382271385816, 'wall_sec': 11.81589808408171}
+{'device': 'cpu', 'kind': 'pp', 'epochs': 1, 'sec_per_epoch': 2.4446820421144366, 'sec_score_test': 0.3009537081234157, 'mps_driver_bytes': 2221277184, 'rss_peak_bytes': 4215455744}
+{
+ "mps_rerun_max_abs_score_diff": 0.0,
+ "mps_rerun_max_abs_param_diff": 0.0,
+ "mps_deterministic_algorithms_ok": true,
+ "mps_deterministic_algorithms_error": "",
+ "mps_deterministic_vs_default_max_abs_score_diff": 0.0,
+ "mps_vs_cpu_max_abs_score_diff_1epoch": 8.255243301391602e-06,
+ "cpu_rerun_max_abs_score_diff_1epoch": 0.0
+}
+{
+ "workers": 4,
+ "concurrency_gain": 2.317826246151563,
+ "sec_per_epoch_pp_single": 0.9254571459023282,
+ "sec_per_epoch_pf_single": 0.7470205519348383,
+ "sec_per_epoch_pp": 0.5048877610752243,
+ "sec_per_epoch_pf": 0.4075407873973713,
+ "sec_score_175": 0.08746114805091841,
+ "max_epochs": 30,
+ "fit_upper_bound_sec": {
+  "pp": 15.146632832256728,
+  "pf": 12.22622362192114
+ },
+ "fits_per_arm": 375,
+ "hours_per_arm_upper_bound": {
+  "REF": 1.5959953258706838,
+  "SW_full_R1": 1.5959953258706838,
+  "F050_R1": 1.5959953258706838,
+  "PF": 1.2917860331273934,
+  "SW_sd_R1": 1.5959953258706838,
+  "G005_R1": 1.5959953258706838
+ },
+ "hours_deployed_scoring": 0.10932643506364803,
+ "hours_core_4_arms": 6.1890984458030935,
+ "hours_all_6_arms": 9.38108909754446
+}

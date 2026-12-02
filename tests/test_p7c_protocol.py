@@ -1,0 +1,68 @@
+"""Phase 7C protocol consistency: configs/protocol_phase7c.json agrees with the locked modules (outcome-blind)."""
+import json
+import os
+
+import pytest
+
+torch = pytest.importorskip("torch")
+
+from ec418.deep import frames as FR  # noqa: E402
+from ec418.deep import model as M  # noqa: E402
+from ec418.deep import synthetic as S  # noqa: E402
+from ec418.evaluation import p7c_estimands as E  # noqa: E402
+
+CFG = json.load(open("configs/protocol_phase7c.json"))
+
+
+def test_frames_and_pooling_match_modules():
+    f = CFG["frames"]
+    assert (f["win_samples"], f["nfft"], f["n_mels"], f["fmin_hz"], f["fmax_hz"], f["log_eps"], f["pad_left_samples"]) == \
+        (FR.WIN, FR.NFFT, FR.N_MELS, FR.FMIN, FR.FMAX, FR.LOG_EPS, FR.PAD_LEFT)
+    assert CFG["pipeline"]["fs"] == FR.FS and CFG["pipeline"]["hop_columns"] == FR.HOP
+    assert tuple(CFG["pooling"]["min_columns"].values()) == FR.MIN_COLUMNS == (10, 40, 40)
+    assert CFG["encoder_input"]["run_padding_frames"] == M.CTX == 6
+
+
+def test_models_and_training_match_modules():
+    m = CFG["models"]
+    assert m["encoder"]["params"] == M.param_counts("pp")["encoder"] == M.param_counts("pf")["encoder"]
+    assert m["phase_pooled"]["head_params"] == M.param_counts("pp")["head"] == 6209
+    assert m["phase_free"]["head_params"] == M.param_counts("pf")["head"] == 6205
+    assert m["encoder"]["receptive_field_frames"] == 1 + sum(k - 1 for k in M.KERNELS) == 13
+    assert m["encoder"]["receptive_field_audio_ms"] == (12 * FR.HOP + FR.WIN) / FR.FS * 1000
+    t = CFG["training"]
+    assert (t["lr"], t["weight_decay"], tuple(t["betas"]), t["batch_patients"], t["max_epochs"], t["patience"]) == \
+        (M.LR, M.WEIGHT_DECAY, M.BETAS, M.BATCH_PATIENTS, M.MAX_EPOCHS, M.PATIENCE)
+
+
+def test_seeds_arms_and_fits():
+    s = CFG["seeds"]
+    assert s["training"] == [1, 2, 3, 4, 5] and s["paired_assignment_seeds"] == [101, 202, 303, 404, 505]
+    a = CFG["arms"]
+    assert a["trained_arms"] == ["REF", "R1_SW_full", "R1_SW_sd", "R1_F050", "R1_G005", "PF"]
+    assert a["fits_total"] == len(a["trained_arms"]) * 5 * 25 * CFG["inner_scheme"]["fits_per_outer"] == CFG["compute"]["fits_total"]
+    assert CFG["compute"]["hours_upper_bound_all_arms"] + CFG["compute"]["hours_build_and_controls_estimate"] < CFG["compute"]["budget_hours"]
+
+
+def test_decision_rules_and_criteria_match_estimands():
+    assert CFG["floor"]["value"] == E.FLOOR == 0.65 and CFG["margin"] == E.MARGIN == 0.03
+    c = CFG["controls"]
+    assert c["positive"]["criteria"] == dict(phase_pooled_clean_min=E.POS_CLEAN_MIN, phase_free_max=E.POS_PF_MAX,
+                                             deployed_full_swap_collapse_min=E.POS_COLLAPSE_MIN) == \
+        dict(phase_pooled_clean_min=0.95, phase_free_max=0.60, deployed_full_swap_collapse_min=0.30)
+    assert tuple(c["negative"]["criteria"]["band"]) == E.NEG_BAND == (0.40, 0.60)
+    assert c["positive"]["duration_s"] == S.DUR_S
+    d = CFG["decision"]
+    assert E.loss_label(0.031, 0.1) == d["loss"]["lo95 > 0.03"] and E.loss_label(0.01, 0.1) == d["loss"]["0 < lo95 <= 0.03"]
+    assert E.loss_label(-0.1, -0.01) == d["loss"]["hi95 < 0"] and E.loss_label(-0.01, 0.01) == d["loss"]["else"]
+    assert E.difference_label(0.031, 0.1) == d["difference"]["lo95 > 0.03"]
+    assert E.difference_label(-0.1, -0.01) == d["difference"]["hi95 < 0"]
+    assert d["floor_not_met"] == E.DESCRIPTIVE
+    assert CFG["bootstrap"]["n_boot"] == 2000 and CFG["bootstrap"]["seed"] == 2
+
+
+def test_lock_files_exist_and_governing_lock():
+    for p in CFG["lock_files"]:
+        assert os.path.exists(p), p
+    assert CFG["governing"] == dict(lock_file="configs/protocol_phase7c_lock.sha256", tag="protocol-phase7c-prereg")
+    assert "configs/protocol_phase7c.json" in CFG["lock_files"] and "docs/PROTOCOL_PHASE7C.md" in CFG["lock_files"]

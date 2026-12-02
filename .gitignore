@@ -9,3 +9,4 @@ tools/build/
 .DS_Store
 .venv-scat/
 data/external/
+.venv-deep/

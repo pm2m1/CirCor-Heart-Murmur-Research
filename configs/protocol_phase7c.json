@@ -1,0 +1,385 @@
+{
+ "protocol": "PROTOCOL_PHASE7C",
+ "prereg_doc": "docs/PROTOCOL_PHASE7C.md",
+ "status": "Part 1 (audit, synthetic-control design, pre-registration). Architectural replication on the same CirCor patients, folds and labels as Phases 5-7A; not exact replication, not independent data.",
+ "base": {
+  "branch": "phase7c-deep",
+  "from": "phase7-reliability @ 6d545ed",
+  "prior_tags": [
+   "phase7a-results",
+   "phase7b-closed"
+  ]
+ },
+ "authorization": {
+  "controls": "APPROVE PHASE 7C CONTROLS",
+  "run": "APPROVE PHASE 7C RUN",
+  "rule": "synthetic controls on the trained pipeline only after APPROVE PHASE 7C CONTROLS; real-data fits only after both controls pass and APPROVE PHASE 7C RUN"
+ },
+ "environment": {
+  "venv": ".venv-deep (packages of .venv pinned identically, plus torch)",
+  "torch": "2.15.0",
+  "python": "3.12.14",
+  "numpy": "2.5.4",
+  "chip": "Apple M5 Pro",
+  "device": "mps",
+  "record": "configs/environment_deep.txt"
+ },
+ "data": {
+  "raw": "data/raw/circor_training_data",
+  "hsmm_cache": "data/interim/e1b/springer",
+  "window_cache": "data/interim/e4/windows",
+  "folds": "configs/folds_patient_level.csv",
+  "folds_sha256": "c4aa74c76946253bd3a5daa54d34ddfaa631d20405427993836ab247314e2339",
+  "detector_models": "results/logs/e4_models/r{r}_f{k}.json",
+  "p7a_feature_hashes": "results/tables/p7/p7_feature_hashes.sha256",
+  "p7a_mix_log": "results/tables/p7/mix_log.csv",
+  "p6_shift_log": "results/tables/p6/shift_log.csv",
+  "p7_r1_predictions": "results/predictions/p7_r1_predictions.csv",
+  "p7_r2_predictions": "results/predictions/p7_r2_predictions.csv",
+  "p6_r1_predictions": "results/predictions/p6_r1_predictions.csv",
+  "p6_r2_predictions": "results/predictions/p6_r2_predictions.csv",
+  "p7_auroc": "results/tables/p7/auroc.csv",
+  "p6_auroc": "results/tables/p6/auroc.csv"
+ },
+ "pipeline": {
+  "source": "scripts/p7_run.py up to the E4q mask, unchanged (HSMM seeds 1000r + 10k outer, + i + 1 inner; cross-fitted decoding; span detectors; E4q selection mask; lab0 = automatic labels before masking; relabellings applied to lab0 before the mask)",
+  "fs": 2000,
+  "hop_columns": 16,
+  "ms_per_column": 8.0,
+  "label_grid": "column t covers samples [16t, 16t+16) at 2 kHz; label taken at the centre 16t+8 (ec418.wavelets.bands.column_labels)",
+  "preprocessing": "resample 4000 -> 2000 Hz, Butterworth band-pass 25-900 Hz (order 4, zero phase), z-normalise (ec418.preprocessing.signal.preprocess)"
+ },
+ "frames": {
+  "centre_sample": "16t + 8 (= label column centre)",
+  "window": "periodic Hann",
+  "win_samples": 64,
+  "win_ms": 32,
+  "nfft": 128,
+  "n_mels": 32,
+  "fmin_hz": 25.0,
+  "fmax_hz": 900.0,
+  "mel": "librosa.filters.mel, Slaney scale and norm",
+  "log_eps": 1e-06,
+  "pad_left_samples": 24,
+  "frames_per_label_column": 1,
+  "padding": "samples outside [0, n) are zeros",
+  "validity": "column valid iff Arm A's STFT column is finite (stft_energy_map(x, 2000, 4)); first valid column 2; the last valid frame has <= 8 zero samples (8 in all 3,007 recordings)"
+ },
+ "encoder_input": {
+  "active_columns": "E4q-selected AND valid",
+  "inactive": "zero (= normalised mean)",
+  "normalisation": "per mel band mean and SD over the fit's training patients' active frames (SD floor 1e-6)",
+  "label_free": "no input depends on the phase labels; identical in every arm",
+  "run_padding_frames": 6
+ },
+ "pooling": {
+  "phase_pooled_masks": [
+   "S1 (1)",
+   "systole (2)",
+   "diastole (4)"
+  ],
+  "s2": "not pooled (Arm A excluded S2); S2 audio is encoder context only",
+  "phase_free_mask": "label in {1, 2, 3, 4} on active columns (the Phase-7A PF support)",
+  "statistic": "masked mean of h_t",
+  "patient": "[mean, max] over the patient's eligible recordings",
+  "min_columns": {
+   "s1": 10,
+   "systole": 40,
+   "diastole": 40
+  },
+  "eligibility": "Arm A's (coverage minimum on the phase-pooled masks under the correct labels), applied once; every arm uses the same eligible recordings"
+ },
+ "models": {
+  "encoder": {
+   "layers": [
+    "Conv1d(32, 64, 5) + ReLU",
+    "Conv1d(64, 64, 5) + ReLU",
+    "Conv1d(64, 64, 3) + ReLU",
+    "Conv1d(64, 32, 3) + ReLU"
+   ],
+   "stride": 1,
+   "dilation": 1,
+   "padding": "valid",
+   "normalisation_layers": "none",
+   "dropout": "none",
+   "receptive_field_frames": 13,
+   "receptive_field_audio_ms": 128,
+   "embedding_dim": 32,
+   "params": 49376
+  },
+  "phase_pooled": {
+   "head": "Linear(192, 32) + ReLU + Linear(32, 1)",
+   "head_params": 6209,
+   "total_params": 55585
+  },
+  "phase_free": {
+   "head": "Linear(64, 94) + ReLU + Linear(94, 1)",
+   "head_params": 6205,
+   "total_params": 55581
+  }
+ },
+ "training": {
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "loss": "BCEWithLogits, pos_weight = n_neg / n_pos of the fit's training patients",
+  "batch_patients": 16,
+  "max_epochs": 30,
+  "early_stopping": "validation weighted BCE on the held-out inner fold; patience 6; best epoch restored (ties -> earlier)",
+  "patience": 6,
+  "precision": "float32",
+  "deterministic": "torch.use_deterministic_algorithms(True)",
+  "device": "mps",
+  "tuning": "none; every value fixed here before outcomes"
+ },
+ "seeds": {
+  "training": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "paired_assignment_seeds": [
+   101,
+   202,
+   303,
+   404,
+   505
+  ],
+  "pairing": "training seed j uses assignment / shift seed k_j (F050: p6h:{k}:{rec_id}; G005: p6g:0.05:{k}:{rec_id})",
+  "init": "torch.manual_seed(crc32('p7c-init:{seed}:{r}:{k}:{v}')) on CPU; encoder built before the head",
+  "batch_order": "numpy default_rng(crc32('p7c-batch:{seed}:{r}:{k}:{v}:{epoch}')).permutation over the training patients sorted by patient_id",
+  "paired_across_arms": "identical encoder init in every arm, identical head init in every phase-pooled arm, identical batch order in every arm"
+ },
+ "inner_scheme": {
+  "fits_per_outer": 3,
+  "fit_v": "train on training patients with inner_fold != v, early stopping on inner_fold == v",
+  "outer_score": "mean of the 3 fits' P(Present) on the outer-test patients",
+  "oof": "inner fold v scored by fit v",
+  "thresholds": "thr_spec80 = threshold_for_specificity(OOF, 0.80); thr_wacc = threshold_max_weighted_accuracy(OOF) (ec418.evaluation.metrics)",
+  "no_eligible_recording": "a patient without an eligible recording is not trained or validated on; as a test patient it is scored with the Present fraction among the outer-training patients that have an eligible recording (identical in every arm)"
+ },
+ "arms": {
+  "REF": "phase-pooled, correct labels (labA), trained and tested",
+  "R1_SW_full": "phase-pooled, trained and tested on SW_full labels (1<->3, 2<->4 on lab0, then mask)",
+  "R1_SW_sd": "phase-pooled, trained and tested on SW_sd labels (2<->4); for this model an exact permutation of the systole/diastole pooled blocks: the pure feature-block permutation sanity check",
+  "R1_F050": "phase-pooled, family F at p = 0.5 with the Phase-7A nested Bernoulli assignment (u = default_rng(crc32('p6h:{k}:{rec_id}')).random(), swapped iff u < 0.5), seed k_j",
+  "R1_G005": "phase-pooled, Phase-6 graded shift f = 0.05 (d_r = s_r max(1, round(0.05 T_r)), seed string p6g:0.05:{k}:{rec_id}, T_r and fallback as Phase 6), seed k_j",
+  "PF": "phase-free CNN, trained and tested once (invariant under every relabelling used here)",
+  "R2_SW_full": "REF models deployed on SW_full labels (primary)",
+  "R2_SW_sd": "REF models deployed on SW_sd labels",
+  "R2_F050": "REF models (seed j) deployed on F050 labels (seed k_j)",
+  "R2_G005": "REF models (seed j) deployed on G005 labels (seed k_j)",
+  "deployed_rule": "no refit of anything: REF's 3 inner models, normalisation and thresholds",
+  "trained_arms": [
+   "REF",
+   "R1_SW_full",
+   "R1_SW_sd",
+   "R1_F050",
+   "R1_G005",
+   "PF"
+  ],
+  "fits_total": 2250
+ },
+ "deletion_probe": {
+  "status": "measurement on real data, not a gate",
+  "models": "REF",
+  "variants": {
+   "uniform": "all three pools use the union {1, 2, 4} mask",
+   "permutations": "the 5 non-identity permutations of the (S1, systole, diastole) masks"
+  },
+  "report": "seed-mean AUROC with 95 % CI"
+ },
+ "auroc": "per training seed: patient scores averaged over the 5 repeats (never across seeds), roc_auc_score; arm AUROC = mean of the 5 seed-level AUROCs",
+ "bootstrap": {
+  "function": "ec418.evaluation.metrics.subject_bootstrap",
+  "groups": "subject_id",
+  "n_boot": 2000,
+  "seed": 2,
+  "table": "wide table keyed by [patient_id, subject_id, y] sorted by patient_id, one column per (arm, seed) plus the Phase-7A/6 RF stft columns; shared by every arm",
+  "ci95": [
+   2.5,
+   97.5
+  ],
+  "ci90": [
+   5,
+   95
+  ],
+  "failure": "any missing or non-finite bootstrap value is a hard failure"
+ },
+ "floor": {
+  "value": 0.65,
+  "rule": "REF seed-mean AUROC 95 % lower bound >= 0.65; otherwise every swap contrast is descriptive only (no labels, no 'replicated' claim)"
+ },
+ "margin": 0.03,
+ "endpoints": {
+  "primary": "L_dep = AUROC(REF) - AUROC(R2_SW_full), phase-pooled CNN; 95 % and 90 % CIs; loss labels and equivalence label (Phase-7A rules)",
+  "key_secondary": {
+   "upside": "AUROC(REF) - AUROC(PF)",
+   "below_pf": "AUROC(PF) - AUROC(R2_SW_full)",
+   "retrained_swap": "AUROC(REF) - AUROC(R1_SW_full)",
+   "D050": "AUROC(R1_F050) - AUROC(R2_F050) (= deployed loss - retrained loss at p = 0.5)",
+   "rf": "the same four contrasts and the primary for RF stft from the committed Phase-7A predictions (A, PF, F100, F050k*), and CNN - RF per contrast (descriptive)"
+  },
+  "secondary": [
+   "R1_SW_sd and R2_SW_sd losses",
+   "G005 R1 and R2 losses and their difference (RF: Phase-6 P6G05k*)",
+   "deletion probe",
+   "AUPRC and Brier (bootstrap CIs)",
+   "sensitivity and specificity at thr_spec80 and thr_wacc (per repeat and seed, each patient's own outer-fold threshold, REF's in R2; mean and SD)",
+   "per-seed AUROCs and SD over seeds",
+   "best epoch and share of fits reaching the 30-epoch cap"
+  ]
+ },
+ "decision": {
+  "loss": {
+   "lo95 > 0.03": "loss larger than the margin",
+   "0 < lo95 <= 0.03": "positive loss; a loss >= 0.03 is not established",
+   "hi95 < 0": "the other arm scores higher than correct phases",
+   "else": "no significant difference"
+  },
+  "difference": {
+   "lo95 > 0.03": "deployed loss exceeds retrained loss by more than the margin",
+   "0 < lo95 <= 0.03": "deployed loss exceeds retrained loss; a difference >= 0.03 is not established",
+   "hi95 < 0": "retrained loss exceeds deployed loss",
+   "else": "no significant difference"
+  },
+  "equivalence": "90 % CI inside (-0.03, +0.03) -> practically equivalent within +/-0.03; otherwise equivalence not shown",
+  "labelled": [
+   "primary (loss)",
+   "upside (loss)",
+   "retrained_swap (loss)",
+   "D050 (difference)",
+   "below_pf (loss)"
+  ],
+  "floor_not_met": "descriptive only (discrimination floor not met)"
+ },
+ "pattern": {
+  "upside": "lower 95 % of AUROC(REF) - AUROC(PF) > 0",
+  "retrained_free": "90 % CI of AUROC(REF) - AUROC(R1_SW_full) inside +/-0.03",
+  "deployed_costly": "primary lower 95 % > 0.03 AND lower 95 % of AUROC(PF) - AUROC(R2_SW_full) > 0",
+  "verdict": "replicated (all three) / partly / not replicated; descriptive only if the floor is not met"
+ },
+ "predictions": {
+  "P1": "upside > 0 (Phase 7A RF: A - PF = +0.065 [0.015, 0.113])",
+  "P2": "retrained SW_full loss ~ 0, within +/-0.03 (Phase 6 RF: 0.008 [-0.016, 0.030])",
+  "P3": "deployed SW_full loss > 0.03 and deployed SW_full below PF (Phase 6/7A RF: 0.194 [0.134, 0.247]; PF - deployed = 0.129 [0.075, 0.181])",
+  "P4": "D050 > 0 (Phase 7A RF: 0.061 [0.040, 0.083])",
+  "P5": "R1_SW_sd ~ REF (block permutation)",
+  "P6": "G005 retrained loss > 0 (Phase 6 RF: 0.073 [0.042, 0.104])"
+ },
+ "controls": {
+  "positive": {
+   "generator": "ec418.deep.synthetic.positive_control",
+   "n_pairs": 200,
+   "n_patients": 400,
+   "recordings_per_patient": 2,
+   "duration_s": 12.0,
+   "seed": 7,
+   "folds": "5 outer folds grouped by twin pair (grouped_folds seed 1, tag 'p7c-pos-folds'); 3 inner folds grouped by pair within the outer training set (tag 'p7c-pos-inner:{k}')",
+   "procedure": "the registered training and scoring code, 5 training seeds, 3 inner fits, MPS",
+   "estimand": "seed-mean AUROC of the out-of-fold scores",
+   "criteria": {
+    "phase_pooled_clean_min": 0.95,
+    "phase_free_max": 0.6,
+    "deployed_full_swap_collapse_min": 0.3
+   }
+  },
+  "negative": {
+   "generator": "ec418.deep.synthetic.negative_control",
+   "n_patients": 400,
+   "recordings_per_patient": 2,
+   "seed": 8,
+   "labels": "seeded random permutation, 200 Present / 200 Absent, independent of the audio",
+   "folds": "as the positive control (tag 'p7c-neg-folds', 'p7c-neg-inner:{k}')",
+   "criteria": {
+    "band": [
+     0.4,
+     0.6
+    ],
+    "models": [
+     "phase-pooled clean",
+     "phase-free",
+     "phase-pooled deployed full swap"
+    ]
+   },
+   "band_source": "researcher decision 2026-12-02 (the Phase-7C prompt fixed no number)"
+  },
+  "rule": "run first; synthetic only; never mixed into real outcomes; any criterion failing -> STOP and diagnose the pipeline, no retuning on real data"
+ },
+ "compute": {
+  "benchmark": "scripts/p7c_benchmark.py (synthetic frames; sizes from outcome-blind metadata)",
+  "workers": 4,
+  "sec_per_epoch_pp_single": 0.925,
+  "sec_per_epoch_pp_4workers": 0.505,
+  "sec_per_epoch_pf_4workers": 0.408,
+  "fit_upper_bound_sec_pp": 15.1,
+  "fits_total": 2250,
+  "hours_upper_bound_all_arms": 9.38,
+  "hours_build_and_controls_estimate": 0.6,
+  "budget_hours": 12,
+  "cuts": "none needed (upper bound below 12 h with every fit at the 30-epoch cap)",
+  "peak_memory_bytes": {
+   "mps_driver": 2221277184,
+   "rss": 4215455744
+  },
+  "checkpoints": "data/interim/p7c/checkpoints (gitignored); SHA-256 of each state dict (model.state_sha256) committed"
+ },
+ "reproducibility": {
+  "mps_rerun": "bit-exact on the benchmark (max |score diff| 0, max |param diff| 0), with and without deterministic algorithms",
+  "mps_vs_cpu_1_epoch_max_abs_score_diff": 8.255243301391602e-06,
+  "registered_tolerance": "exact (max |difference| = 0) for MPS reruns of scores, thresholds and state checksums",
+  "G_REPRO": "rerun of repeat 0, outer fold 0, seed 1, REF (3 inner fits) on MPS reproduces scores, thresholds and state checksums exactly; MPS vs CPU on the same fold is reported descriptively",
+  "outputs": "result tables, prediction files (.csv.gz, gzip -n -9), JSON and figures: the analysis run twice is byte-identical; logs compared line by line excluding timing, timestamp and path fields"
+ },
+ "gates": {
+  "G-LOCK": "governing lock verified by every Phase-7C script before any parameter is read",
+  "G-FOLDS": "folds file sha256",
+  "G1": "detector parameters equal results/logs/e4_models (max |diff| < 1e-8), 25 folds",
+  "G-A7": "the Arm-A stft feature files rebuilt from the same labels and masks are byte-identical to the Phase-7A P7A_stft hashes (25 folds)",
+  "G-ELIG": "CNN eligibility equals Arm A's (recording has P7A_stft features) and the phase-pooled mask counts equal phase_counts on the stft map, every recording and fold",
+  "G-SET": "F050 swap flags equal the Phase-7A mix log (u_{k} < 0.5) and G005 offsets equal the Phase-6 shift log d_G05k{k}, every recording and fold",
+  "G-PF": "phase-free masks identical under the A, SW_full, SW_sd, F050 and G005 labels",
+  "G-INPUT": "encoder input fingerprints identical across arms",
+  "G-NONEMPTY": "every eligible recording has non-empty S1, systole and diastole masks in every arm",
+  "G-BIND": "every score table passes bind.check_bound (ID and input hash), never positional",
+  "G-KEYS": "every arm x seed: 874 patients x 5 repeats, identical keys, subject and y, no missing or duplicate key",
+  "G-PERM": "REF with the head's input blocks permuted, scored on SW_sd masks, reproduces REF's scores within 1e-6 (deployed exact block-permutation check)",
+  "G-REPRO": "see reproducibility",
+  "G-RF": "the RF stft columns reproduce results/tables/p7/auroc.csv and results/tables/p6/auroc.csv AUROCs and 95 % CIs (|diff| <= 1e-12)",
+  "G-CTRL": "both synthetic controls passed (results/tables/p7c/controls.csv) before any real-data fit",
+  "rule": "any failed gate: stop and report; no outcome number is computed or printed"
+ },
+ "outputs": {
+  "frame_grid_audit": "results/tables/p7c/frame_grid_audit.csv",
+  "benchmark": "results/tables/p7c/benchmark.csv",
+  "controls": "results/tables/p7c/controls.csv",
+  "predictions": "results/predictions/p7c_predictions.csv.gz",
+  "tables": "results/tables/p7c/{gate,auroc,contrasts,per_seed,threshold_metrics,probe,epochs}.csv",
+  "json": "results/logs/p7c_analysis.json",
+  "figure": "results/figures/p7c_main.png",
+  "doc": "docs/P7C_RESULTS.md"
+ },
+ "lock_files": [
+  "docs/PROTOCOL_PHASE7C.md",
+  "configs/protocol_phase7c.json",
+  "src/ec418/deep/__init__.py",
+  "src/ec418/deep/frames.py",
+  "src/ec418/deep/model.py",
+  "src/ec418/deep/synthetic.py",
+  "src/ec418/deep/bind.py",
+  "src/ec418/evaluation/p7c_estimands.py",
+  "tests/test_p7c.py",
+  "tests/test_p7c_protocol.py"
+ ],
+ "governing": {
+  "lock_file": "configs/protocol_phase7c_lock.sha256",
+  "tag": "protocol-phase7c-prereg"
+ },
+ "amendments": []
+}
