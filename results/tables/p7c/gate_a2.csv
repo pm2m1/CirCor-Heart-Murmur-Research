@@ -1,0 +1,9 @@
+arm,seed,repeat,fold,inner,state_sha256_match,fit_sha256_match,epochs_match,test_scores_match,val_scores_match,match
+REF,1,0,0,0,True,True,True,True,True,True
+REF,5,0,0,2,True,True,True,True,True,True
+R1_SW_full,2,0,0,1,True,True,True,True,True,True
+R1_SW_full,4,0,0,2,True,True,True,True,True,True
+R1_SW_sd,3,0,0,0,True,True,True,True,True,True
+R1_F050,2,0,0,1,True,True,True,True,True,True
+R1_F050,5,0,0,0,True,True,True,True,True,True
+R1_G005,1,0,0,1,True,True,True,True,True,True

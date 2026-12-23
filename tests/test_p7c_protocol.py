@@ -64,9 +64,11 @@ def test_decision_rules_and_criteria_match_estimands():
 def test_lock_files_exist_and_governing_lock():
     for p in CFG["lock_files"]:
         assert os.path.exists(p), p
-    assert CFG["governing"] == dict(lock_file="configs/protocol_phase7c_lock_a1.sha256", tag="protocol-phase7c-prereg-a1",
-                                    original_lock="configs/protocol_phase7c_lock.sha256", original_tag="protocol-phase7c-prereg")
-    assert CFG["amendments"][0]["id"] == "P7C-A1" and CFG["amendments"][0]["lock"] == CFG["governing"]["lock_file"]
+    assert CFG["governing"] == dict(lock_file="configs/protocol_phase7c_lock_a2.sha256", tag="protocol-phase7c-prereg-a2",
+                                    original_lock="configs/protocol_phase7c_lock.sha256", original_tag="protocol-phase7c-prereg",
+                                    a1_lock="configs/protocol_phase7c_lock_a1.sha256", a1_tag="protocol-phase7c-prereg-a1")
+    assert [a["id"] for a in CFG["amendments"]] == ["P7C-A1", "P7C-A2"]
+    assert CFG["amendments"][0]["lock"] == CFG["governing"]["a1_lock"] and CFG["amendments"][1]["lock"] == CFG["governing"]["lock_file"]
     assert "configs/protocol_phase7c.json" in CFG["lock_files"] and "docs/PROTOCOL_PHASE7C.md" in CFG["lock_files"]
 
 
@@ -77,3 +79,14 @@ def test_a1_replication_rule_and_twin_gate_registered():
     assert "S2" in r["below_phase_free"] and "RF" in r["rf"]
     assert "G-TWIN" in CFG["gates"] and "G-TWIN" in CFG["controls"]["positive"]["folds"]
     assert hasattr(S, "check_twin_folds") and hasattr(S, "control_folds")
+
+
+def test_a2_compute_only():
+    a2 = CFG["amendments"][1]
+    assert a2["type"] == "compute only" and CFG["compute"]["workers"] == 8 and "G-A2" in CFG["gates"]
+    assert "scripts/p7c_run.py" in CFG["lock_files"] and "scripts/p7c_build_cache.py" in CFG["lock_files"]
+    src = open("scripts/p7c_run.py").read()
+    assert 'FIT_LOCK = "configs/protocol_phase7c_lock_a1.sha256"' in src and "NPROC_DEFAULT = 8" in src
+    assert 'mmap_mode="r"' in src
+    # the registered fit settings are untouched by A2
+    assert (CFG["training"]["max_epochs"], CFG["training"]["patience"], CFG["seeds"]["training"]) == (30, 6, [1, 2, 3, 4, 5])

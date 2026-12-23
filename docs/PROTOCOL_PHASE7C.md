@@ -18,6 +18,10 @@ or AUROC; see "Amendments"). Governing lock: `configs/protocol_phase7c_lock_a1.s
 `protocol-phase7c-prereg-a1`. Changed passages are marked "P7C-A1". The original text is unchanged at tag
 `protocol-phase7c-prereg` and verified by `configs/protocol_phase7c_lock.sha256`.
 
+**Amended by P7C-A2** (2026-12-24, compute only, during the run and before any outcome; see "Amendments").
+Governing lock: `configs/protocol_phase7c_lock_a2.sha256`, tag `protocol-phase7c-prereg-a2`. The A1 text is unchanged at
+tag `protocol-phase7c-prereg-a1` and verified by `configs/protocol_phase7c_lock_a1.sha256`.
+
 **Authorization.**
 - The synthetic controls run on the trained pipeline only after the researcher replies `APPROVE PHASE 7C CONTROLS`.
 - Real-data fits need, in addition, that both controls pass and the reply `APPROVE PHASE 7C RUN`.
@@ -372,7 +376,8 @@ Scoring 175 patients takes < 0.2 s.
 - **No cuts are needed.** The optional G005 arm is therefore registered.
 
 **Workers and checkpoints.**
-- The run uses NPROC = 4 MPS worker processes.
+- The run uses NPROC = 4 MPS worker processes. **(P7C-A2: 8 workers, reading one shared read-only memory-mapped log-mel
+  cache; compute only.)**
 - Checkpoints are kept out of the repository (`data/interim/p7c/checkpoints`, gitignored). Only their checksums
   (`model.state_sha256`: SHA-256 of every tensor in key order) are committed.
 
@@ -414,6 +419,7 @@ Scoring 175 patients takes < 0.2 s.
 | G-RF | the RF columns reproduce `results/tables/p7/auroc.csv` and `results/tables/p6/auroc.csv` (\|Δ\| ≤ 1e-12) |
 | G-CTRL | both controls passed before any real-data fit |
 | G-TWIN (P7C-A1) | positive control: every twin pair in exactly one outer fold and one inner fold per outer training set |
+| G-A2 (P7C-A2) | 8 completed fits refitted at once by 8 workers on the memory-mapped cache reproduce the saved weight checksums, epochs and scores exactly |
 
 ## 9. Execution plan (scripts are written after the lock and implement this specification)
 
@@ -459,3 +465,40 @@ lock `configs/protocol_phase7c_lock.sha256` is kept unchanged and verifies the f
    rule (`below_pf_claim`), noted as conservative because PF includes S2; applied identically to the Phase-7A RF
    columns. It replaces the original pattern reading (`p7c_estimands.pattern`, removed).
 3. **Clarification:** the synthetic controls use the registered seed strings with r = 0.
+
+### P7C-A2 — 2026-12-24 (compute only; during the run, before any outcome)
+
+Requested by the researcher after the run had been interrupted three times. Passages above are marked "P7C-A2".
+Governing lock from now on: `configs/protocol_phase7c_lock_a2.sha256` (tag `protocol-phase7c-prereg-a2`). The original
+and A1 locks and tags are unchanged.
+
+**State at amendment.** No AUROC or any other performance number of a real-data arm has been computed or viewed. 61 fits
+and 19 job files exist; all were verified by checksum after the third interruption (`scripts/p7c_verify_state.py` ->
+`results/tables/p7c/state_verify_20261224T042149.csv`; nothing partial or unverifiable).
+
+**Why.** The run reached about 20 jobs per hour against an expected ~60.
+- Each of the 4 workers was CPU-bound at about one core, while the GPU was about 25 % utilised and about 11 of 15 cores
+  were idle.
+- Each worker held a private 1.1 GB copy of the log-mel cache while swap was nearly full.
+- No thermal warning was recorded.
+
+**Changes (compute only).**
+1. **Shared cache.** `scripts/p7c_build_cache.py` writes one cache, `data/interim/p7c/logmel_mmap/{lm.npy, valid.npy,
+   index.csv, manifest.json}`, from the per-recording cache.
+   - The files are made read-only (chmod 444).
+   - The script verifies that every one of the 3,007 recordings is byte-identical (dtype, shape and bytes of the
+     frames and of the validity mask).
+   - The run workers open it with numpy `mmap_mode='r'`, and the manifest SHA-256 is checked before any run or gate.
+2. **Workers 4 → 8.**
+3. **Gate G-A2.** Before the run continues, 8 completed fits are refitted at once by 8 workers on the new cache, into
+   `data/interim/p7c/gate_a2_scratch`:
+   - the fits are REF ×2, R1_SW_full ×2, R1_SW_sd, R1_F050 ×2 and R1_G005;
+   - their weight checksums, best epoch, epochs run, and test and validation scores must equal the saved ones exactly;
+   - match or mismatch only is reported, with no AUROC; any mismatch stops the run.
+4. **Locked scripts.** `scripts/p7c_run.py` and `scripts/p7c_build_cache.py` are added to the lock.
+   - The settings hash stored with every fit stays the SHA-256 of the A1 lock, under which all fit settings were fixed.
+     Completed fits are therefore reused only after checksum verification, exactly as before.
+
+**Unchanged.** Every fit, setting, hyperparameter, seed, fold, arm, mask, eligibility rule, estimand, decision rule,
+criterion and gate of the protocol and P7C-A1. Each fit is deterministic regardless of the number of concurrent workers;
+G-A2 tests this.

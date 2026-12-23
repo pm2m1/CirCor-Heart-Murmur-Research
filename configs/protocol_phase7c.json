@@ -313,7 +313,7 @@
  },
  "compute": {
   "benchmark": "scripts/p7c_benchmark.py (synthetic frames; sizes from outcome-blind metadata)",
-  "workers": 4,
+  "workers": 8,
   "sec_per_epoch_pp_single": 0.925,
   "sec_per_epoch_pp_4workers": 0.505,
   "sec_per_epoch_pf_4workers": 0.408,
@@ -327,7 +327,10 @@
    "mps_driver": 2221277184,
    "rss": 4215455744
   },
-  "checkpoints": "data/interim/p7c/checkpoints (gitignored); SHA-256 of each state dict (model.state_sha256) committed"
+  "checkpoints": "data/interim/p7c/checkpoints (gitignored); SHA-256 of each state dict (model.state_sha256) committed",
+  "workers_note": "P7C-A2: 8 MPS worker processes (was 4); compute only",
+  "log_mel_cache": "P7C-A2: one memory-mapped cache data/interim/p7c/logmel_mmap/{lm.npy, valid.npy, index.csv, manifest.json} (scripts/p7c_build_cache.py), read-only (chmod 444, numpy mmap_mode='r'), verified byte-identical to the per-recording cache for all 3,007 recordings; manifest SHA-256 checked before any run or gate",
+  "fit_settings_hash": "SHA-256 of configs/protocol_phase7c_lock_a1.sha256 (unchanged by P7C-A2; stored with every fit)"
  },
  "reproducibility": {
   "mps_rerun": "bit-exact on the benchmark (max |score diff| 0, max |param diff| 0), with and without deterministic algorithms",
@@ -353,7 +356,8 @@
   "G-RF": "the RF stft columns reproduce results/tables/p7/auroc.csv and results/tables/p6/auroc.csv AUROCs and 95 % CIs (|diff| <= 1e-12)",
   "G-CTRL": "both synthetic controls passed (results/tables/p7c/controls.csv) before any real-data fit",
   "rule": "any failed gate: stop and report; no outcome number is computed or printed",
-  "G-TWIN": "(P7C-A1) positive control: every twin pair in exactly one outer fold and, in every outer training set, in exactly one inner fold (ec418.deep.synthetic.check_twin_folds); checked before any control fit"
+  "G-TWIN": "(P7C-A1) positive control: every twin pair in exactly one outer fold and, in every outer training set, in exactly one inner fold (ec418.deep.synthetic.check_twin_folds); checked before any control fit",
+  "G-A2": "P7C-A2: 8 already completed fits (REF x2, R1_SW_full x2, R1_SW_sd, R1_F050 x2, R1_G005) refitted at once by 8 workers reading the memory-mapped cache, into data/interim/p7c/gate_a2_scratch; state and fit checksums, best epoch, epochs run, and the fit's test and validation scores must equal the saved ones exactly; match/mismatch only (no AUROC); any mismatch -> STOP"
  },
  "outputs": {
   "frame_grid_audit": "results/tables/p7c/frame_grid_audit.csv",
@@ -376,13 +380,17 @@
   "src/ec418/deep/bind.py",
   "src/ec418/evaluation/p7c_estimands.py",
   "tests/test_p7c.py",
-  "tests/test_p7c_protocol.py"
+  "tests/test_p7c_protocol.py",
+  "scripts/p7c_run.py",
+  "scripts/p7c_build_cache.py"
  ],
  "governing": {
-  "lock_file": "configs/protocol_phase7c_lock_a1.sha256",
-  "tag": "protocol-phase7c-prereg-a1",
+  "lock_file": "configs/protocol_phase7c_lock_a2.sha256",
+  "tag": "protocol-phase7c-prereg-a2",
   "original_lock": "configs/protocol_phase7c_lock.sha256",
-  "original_tag": "protocol-phase7c-prereg"
+  "original_tag": "protocol-phase7c-prereg",
+  "a1_lock": "configs/protocol_phase7c_lock_a1.sha256",
+  "a1_tag": "protocol-phase7c-prereg-a1"
  },
  "amendments": [
   {
@@ -396,6 +404,22 @@
    ],
    "lock": "configs/protocol_phase7c_lock_a1.sha256",
    "tag": "protocol-phase7c-prereg-a1"
+  },
+  {
+   "id": "P7C-A2",
+   "date": "2026-12-24",
+   "type": "compute only",
+   "before": "any outcome: no AUROC or other performance number of a real-data arm has been computed or viewed; 61 fits and 19 jobs exist (verified by checksum)",
+   "changes": [
+    "memory-mapped, read-only log-mel cache shared by all workers instead of one private copy per worker",
+    "worker processes 4 -> 8",
+    "gate G-A2: exact reproduction of 8 completed fits under the new setting before the run continues",
+    "scripts/p7c_run.py and scripts/p7c_build_cache.py added to the lock"
+   ],
+   "unchanged": "every fit, setting, hyperparameter, seed, fold, arm, mask, eligibility rule, estimand, decision rule, criterion and gate of the protocol and P7C-A1",
+   "reason": "the run was CPU-bound per worker (4 workers at ~100 % of one core each, GPU ~25 % utilised, ~11 of 15 cores idle) at ~20 jobs/h, and each worker held a private 1.1 GB log-mel copy while swap was nearly full",
+   "lock": "configs/protocol_phase7c_lock_a2.sha256",
+   "tag": "protocol-phase7c-prereg-a2"
   }
  ],
  "replication_rule": {

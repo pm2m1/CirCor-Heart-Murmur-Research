@@ -1,0 +1,3 @@
+recordings 3007, frames 8605450, byte-identical 3007/3007
+manifest: {"index.csv": "d3ee4b17caa08b0001546e3842c66123635f3a749ac9c8a4c7e8a66686d75911", "lm.npy": "cdd370e427a9c72bea552cbaed675575aff56051614e5d6f13495439a1e5e869", "valid.npy": "164aa5f46df76784212c7e154d73059e1bab6c3a6444eb63f0a1ac6cd6f80446"}
+cache verified: every recording byte-identical (lm and valid); files read-only
