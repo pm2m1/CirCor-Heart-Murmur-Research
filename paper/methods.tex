@@ -1,0 +1,31 @@
+% Methods. Facts checked against the repository: paper/methods_check.md. Needs \usepackage{url}.
+
+\section{Methods}
+
+\subsection{Data}
+We used the public training set of the CirCor DigiScope dataset \cite{circor}, which holds heart-sound recordings of 942 mostly paediatric patients, mainly from four chest positions. We excluded 68 patients whose murmur status was unknown. The remaining 874 patients (179 with a murmur, 695 without) gave 3,007 recordings. Some children took part in two screening campaigns under different identifiers. We linked them, which gave 816 subjects, and kept all data from one subject in the same fold.
+
+\subsection{Reference segmenter and features}
+For the classifiers, recordings were resampled to 2\,kHz, band-pass filtered (25--900\,Hz) and normalised. A logistic-regression hidden semi-Markov model (LR-HSMM) \cite{springer} labelled the recording as S1, systole, S2 or diastole in 20\,ms steps, and each 8\,ms analysis frame took the label at its centre. It was trained on the expert annotations of the training folds only. Its input was the original 4\,kHz audio resampled to 1\,kHz. A detector, also trained only within the training folds, selected the parts of each recording to analyse: a logistic regression on six signal features scored how likely an expert was to have annotated each 1\,s window, and the highest-scoring windows were kept (about 55\% per recording, the annotated share in the training folds).
+
+We compared two main classifiers. The random forest (RF; WEKA \cite{weka}, 300 trees) used 34 statistics of short-time Fourier energy in S1, systole and diastole, combined over a patient's recordings by median and maximum. The convolutional network (CNN; 55,585 parameters) had four one-dimensional convolution layers over 32 log-mel bands. It averaged the frame embeddings separately within S1, systole and diastole, then combined recordings by mean and maximum. Frames labelled S2 were not pooled by either model, although S2 audio could reach the CNN through its 128\,ms receptive field. Each had a phase-free counterpart that used the same audio windows, including S2, without phase identity: 34 features for the RF, and a network of matched size for the CNN. As an exploratory comparison, we also fitted a regularised logistic regression to the mean log-mel spectrum of each phase.
+
+\subsection{Changing the labels}
+In every experiment the audio and the analysed windows stayed the same and only the phase labels changed.
+
+\textit{Timing shift.} The label sequence of each recording was moved circularly by a fraction $f$ of its median cardiac cycle ($f=0.02$ to $0.5$), in a random direction, with five random seeds.
+
+\textit{Label exchange.} S1 was exchanged with S2, and systole with diastole, in every recording. In a mixed version, each recording was exchanged with probability 0.5.
+
+\textit{Replacement segmenter.} A second LR-HSMM of the same design was trained on 787 recordings with hand-corrected labels from the PhysioNet/CinC 2016 dataset \cite{cinc2016}, with at most 200 recordings from each source database. It used no CirCor data and was not adjusted to it. Its heart-rate search range is set from its training data and ends at 125\,bpm, so we planned separate estimates for patients above and up to this limit. In a further test, the expert CirCor annotations replaced the segmenter's labels where both were available.
+
+Each change was applied in one or both of two ways. In the \textit{retrained} condition, the changed labels were used for training and testing. In the \textit{not retrained} condition, a classifier trained on the original labels, with its decision threshold fixed, was tested on the changed labels. The expert labels were used only in the second way.
+
+\subsection{Evaluation}
+We used five repeats of five-fold cross-validation, stratified by murmur status and grouped by subject. Thresholds and early stopping used inner folds only. The CNN was trained with five random seeds. The outcome was the patient-level area under the receiver operating characteristic curve (AUROC), and the loss was the AUROC with original labels minus the AUROC with changed labels. Each patient's scores were first averaged over the five repeats. For the RF, one AUROC was computed from these averages. For the CNN, a score was the mean of three networks, one per inner fold; one AUROC was computed per training seed and the five AUROCs were averaged. For randomly drawn label changes, AUROCs, not scores, were likewise averaged over the five seeds.
+
+Confidence intervals (CIs) came from 2,000 bootstrap resamples of subjects, shared by all conditions so that differences were paired. We report 95\% CIs, except for the two primary comparisons with the replacement segmenter, which use 97.5\% CIs to account for two tests. We treated a loss as practically equivalent to zero if its 90\% CI (95\% CI for the replacement segmenter) lay within $\pm0.03$; this is a methodological margin, not a clinical one.
+
+Each experiment's hypotheses, conditions and decision rules were fixed in a version-controlled protocol before its results were computed (\url{https://github.com/pm2m1/CirCor-Heart-Murmur-Research}). The logistic regression is an exception: its approximate AUROC with original labels was already known when it was planned. Later experiments were planned after earlier results on the same dataset were known. Analyses added afterwards are labelled as such.
+
+% References: paper/refs.bib
