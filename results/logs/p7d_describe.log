@@ -1,0 +1,18 @@
+heart_rate_vs_CinC_seg_range  rows  patients  disagreement_mean  disagreement_median  unmatched_onsets_mean  range_bpm
+                       above  2325       157             0.4525               0.5937                 0.4381 43.5-125.0
+                      inside 12710       717             0.1800               0.0448                 0.1273 43.5-125.0 
+
+column_disagreement  share_of_rows
+        [0.0, 0.05)         0.4722
+        [0.05, 0.1)         0.0863
+         [0.1, 0.2)         0.0696
+         [0.2, 0.3)         0.0519
+         [0.3, 0.5)         0.0876
+         [0.5, 0.7)         0.2139
+         [0.7, 1.0)         0.0184 
+
+       rule  patients_every_repeat  present  absent  patients_any_repeat
+ eligible_A                    873      179     694                  874
+eligible_cs                    873      179     694                  874
+eligible_es                    838      171     667                  843 
+

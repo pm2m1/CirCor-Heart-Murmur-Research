@@ -75,8 +75,8 @@ def main():
             ("CNN frozen-REF and frozen-PF inference tasks (2 x 125)", 250),
             ("CNN RET-cs wall (s), 8 slots", (n_fit * fits.seconds.mean() + n_score * sc.seconds.mean()) / slots),
             ("CNN inference wall (s), 8 slots", 250 * e5.seconds.mean() / slots),
-            ("WEKA RET-cs R1 jobs (1 set x 25 folds x 4) + 4", 104), ("WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs, PF-es) x 25", 200),
-            ("WEKA wall (s)", 104 / r1 + 200 / r2)]
+            ("WEKA RET-cs R1 jobs (1 set x 25 folds x 4) + 4", 104), ("WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs) x 25", 175),
+            ("WEKA wall (s)", 104 / r1 + 175 / r2)]
     E = pd.DataFrame(rows, columns=["item", "value"])
     tot = E[E.item.str.contains(r"wall \(s\)")].value.sum()
     E.loc[len(E)] = ["total CNN + WEKA wall (h); feature build, linear model and analysis are extra (7E: minutes)", tot / 3600]
