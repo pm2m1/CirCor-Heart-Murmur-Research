@@ -21,13 +21,16 @@ It must never be quoted alone.
 Required wording, or an equivalent that keeps every element:
 
 > A real segmenter change (CinC-seg, trained on CinC 2016) reduced the AUROC of both frozen models on CirCor: RF 0.045
-> [97.5 % CI 0.008, 0.079], CNN 0.027 [0.002, 0.052]. The loss was concentrated in the 138 patients whose heart rate is above
-> 125 bpm, which CinC-seg cannot represent: RF 0.175 [95 % CI 0.007, 0.348], CNN 0.155 [0.027, 0.274], with 24 murmur
+> [97.5 % CI 0.008, 0.079], CNN 0.027 [0.002, 0.051]. The loss was concentrated in the 138 patients whose heart rate is above
+> 125 bpm, which CinC-seg cannot represent: RF 0.175 [95 % CI 0.007, 0.348], CNN 0.155 [0.028, 0.274], with 24 murmur
 > patients. In the 736 patients within its range it was not shown: RF 0.025 [−0.002, 0.050], CNN 0.009 [−0.009, 0.028].
 >
 > The loss above 125 bpm rests on few patients. Three of its 24 murmur patients carry about half of it, and removing one (RF)
 > or two (CNN) patients makes its interval include 0 (post hoc). The CNN's overall loss is marginal: its 97.5 % lower bound
 > is 0.0015.
+
+Two numbers in this wording were corrected after the tag `phase7d1-closed`: the CNN 97.5 % upper bound (0.052 → 0.051) and the
+CNN lower bound above 125 bpm (0.027 → 0.028); both had been rounded twice.
 
 The registered meaning therefore says that a real segmenter change *can* harm both models. It does not show harm from a
 change within the new segmenter's heart-rate range, and it is not evidence that every segmenter change is harmful.
