@@ -1,0 +1,4 @@
+support,rows,columns,share_of_full,per_recording_share_median,per_recording_share_min,rows_empty
+full Arm-A window (labelled),15035,23093703,1.0,1.0,1.0,0
+common support with CinC-seg,15035,23093250,0.9999803842631907,1.0,0.998,0
+common support with expert labels,15035,14847997,0.6429456982277809,0.7,0.0,38
