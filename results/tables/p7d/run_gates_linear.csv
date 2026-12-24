@@ -1,0 +1,4 @@
+gate,passed,detail
+G-ZERO (linear),True,4370/4370 scores equal the committed 7E scores exactly
+G-ZERO (contrast),True,4370/4370 scores equal the committed 7E scores exactly
+G-REPRO (linear),True,"repeat 0, fold 0 in a second fresh process: 2275 rows identical"
