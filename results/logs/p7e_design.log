@@ -1,0 +1,67 @@
+15035 recording x repeat rows; 796855 explicit checks passed (masked labels = 7C cache lab_A; T_r, offsets and residual agreement = Phase-6 shift log)
+
+E1 reference coverage per class
+     cls  recordings  patients  rows  recordings_with_ref_label  recordings_with_joint_label  rows_decode_failed  ref_share_of_columns_pooled  joint_share_of_columns_pooled  ref_share_per_recording_median  ref_share_per_recording_q1  ref_share_per_recording_q3  joint_cols_per_recording_median  joint_seconds_per_recording_median  joint_share_within_selection_pooled
+Present         616       179  3080                        616                          616                   0                       0.5705                         0.5705                          0.5962                      0.3194                      0.8889                           1346.5                              10.772                               0.6637
+ Absent        2391       695 11955                       2390                         2390                   0                       0.5296                         0.5296                          0.5196                      0.2930                      0.8328                           1254.0                              10.032                               0.6377
+    all        3007       874 15035                       3006                         3006                   0                       0.5378                         0.5377                          0.5381                      0.2986                      0.8463                           1277.0                              10.216                               0.6429
+
+E3 overlap per level (share of selected-and-labelled A columns)
+    f overlap_with  mean_per_row  mean_per_row_seed_min  mean_per_row_seed_max  pooled  rows
+0.02           sd        0.3676                 0.3676                 0.3676  0.3682 15035
+0.02         sd24        0.0000                 0.0000                 0.0000  0.0000 15035
+0.02         full        0.0000                 0.0000                 0.0000  0.0000 15035
+0.02            A        0.9231                 0.9231                 0.9231  0.9230 15035
+0.05           sd        0.3054                 0.3054                 0.3054  0.3060 15035
+0.05         sd24        0.0001                 0.0001                 0.0001  0.0001 15035
+0.05         full        0.0009                 0.0009                 0.0009  0.0009 15035
+0.05            A        0.7993                 0.7993                 0.7994  0.7995 15035
+0.10           sd        0.2069                 0.2069                 0.2070  0.2076 15035
+0.10         sd24        0.0002                 0.0002                 0.0002  0.0002 15035
+0.10         full        0.0072                 0.0072                 0.0072  0.0075 15035
+0.10            A        0.6082                 0.6081                 0.6083  0.6087 15035
+0.20           sd        0.0823                 0.0822                 0.0823  0.0828 15035
+0.20         sd24        0.0559                 0.0558                 0.0559  0.0633 15035
+0.20         full        0.0698                 0.0698                 0.0698  0.0711 15035
+0.20            A        0.2716                 0.2715                 0.2717  0.2729 15035
+0.30           sd        0.1940                 0.1939                 0.1941  0.1935 15035
+0.30         sd24        0.3061                 0.3060                 0.3062  0.3202 15035
+0.30         full        0.2918                 0.2916                 0.2919  0.2932 15035
+0.30            A        0.1051                 0.1050                 0.1052  0.1064 15035
+0.40           sd        0.3330                 0.3330                 0.3331  0.3308 15035
+0.40         sd24        0.5463                 0.5462                 0.5464  0.5568 15035
+0.40         full        0.5134                 0.5133                 0.5135  0.5106 15035
+0.40            A        0.0364                 0.0363                 0.0366  0.0367 15035
+0.50           sd        0.3864                 0.3863                 0.3865  0.3825 15035
+0.50         sd24        0.6395                 0.6394                 0.6397  0.6439 15035
+0.50         full        0.5988                 0.5987                 0.5990  0.5923 15035
+0.50            A        0.0151                 0.0150                 0.0151  0.0149 15035
+
+E2 patient heart-rate tertile boundaries (bpm): 96.77, 113.64
+ tertile  patients  present  absent  present_share  hr_min  hr_median  hr_max  cycle_ms_median  ms28_as_fraction_of_median_cycle  ms56_as_fraction_of_median_cycle  age_Child  age_Adolescent  age_missing  age_Infant  age_Neonate
+    low       296       64     232          0.216  50.676     86.705  96.774            692.0                             0.040                             0.081        180              42           38          34            2
+    mid       289       63     226          0.218  97.087    105.634 113.636            568.0                             0.049                             0.099        239              14           20          15            1
+   high       289       52     237          0.180 115.385    125.000 159.574            480.0                             0.058                             0.117        208              13           14          52            2
+
+summary {
+ "T_r_fallback_rows": 0,
+ "decode_failed_rows": 0,
+ "explicit_checks": 796855,
+ "hr_tertile_boundaries_bpm": [
+  96.7741935483871,
+  113.63636363636364
+ ],
+ "overlap_full_argmax_f": 0.5,
+ "overlap_sd24_argmax_f": 0.5,
+ "overlap_sd_argmax_f": 0.5,
+ "overlap_sd_mean_per_row": {
+  "0.02": 0.36761157098823055,
+  "0.05": 0.3053972812317282,
+  "0.1": 0.20693603228349097,
+  "0.2": 0.08226088189994914,
+  "0.3": 0.19400519528001423,
+  "0.4": 0.33304255176372405,
+  "0.5": 0.3863771762558404
+ },
+ "rows": 15035
+}
