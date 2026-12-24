@@ -328,9 +328,12 @@
    "rss": 4215455744
   },
   "checkpoints": "data/interim/p7c/checkpoints (gitignored); SHA-256 of each state dict (model.state_sha256) committed",
-  "workers_note": "P7C-A2: 8 MPS worker processes (was 4); compute only",
+  "workers_note": "P7C-A3: worker slots = min(8, floor(30 GB / measured peak physical footprint of one task process)); A2's 8 withdrawn",
   "log_mel_cache": "P7C-A2: one memory-mapped cache data/interim/p7c/logmel_mmap/{lm.npy, valid.npy, index.csv, manifest.json} (scripts/p7c_build_cache.py), read-only (chmod 444, numpy mmap_mode='r'), verified byte-identical to the per-recording cache for all 3,007 recordings; manifest SHA-256 checked before any run or gate",
-  "fit_settings_hash": "SHA-256 of configs/protocol_phase7c_lock_a1.sha256 (unchanged by P7C-A2; stored with every fit)"
+  "fit_settings_hash": "SHA-256 of configs/protocol_phase7c_lock_a1.sha256 (unchanged by P7C-A2; stored with every fit)",
+  "process_model": "P7C-A3: every fit and every job-scoring task runs in its own fresh child process that exits afterwards; gc.collect + torch.mps.empty_cache after every epoch (model.train after_epoch hook) and after every task",
+  "memory_guard": "P7C-A3: before launching any task: if swap used has grown by more than 4 GB since the orchestrator started, or available memory (vm_stat free + inactive + speculative + purgeable pages x page size) is below 6 GB, launch nothing until it recovers (checked every 5 s); if not recovered after 10 minutes, launch nothing more, let running tasks finish, log a clear message and exit with code 3",
+  "peak_footprint_a3": "measured by scripts/p7c_run.py --peak (results/tables/p7c/peak_a3.csv): fit REF j1 r0 k0 v0 (30 epochs, fresh process, refit checksum equal to the saved fit) 3.32 GB; REF scoring task 2.21 GB; workers = min(8, floor(30 GB / 3.32 GB)) = 8"
  },
  "reproducibility": {
   "mps_rerun": "bit-exact on the benchmark (max |score diff| 0, max |param diff| 0), with and without deterministic algorithms",
@@ -357,7 +360,8 @@
   "G-CTRL": "both synthetic controls passed (results/tables/p7c/controls.csv) before any real-data fit",
   "rule": "any failed gate: stop and report; no outcome number is computed or printed",
   "G-TWIN": "(P7C-A1) positive control: every twin pair in exactly one outer fold and, in every outer training set, in exactly one inner fold (ec418.deep.synthetic.check_twin_folds); checked before any control fit",
-  "G-A2": "P7C-A2: 8 already completed fits (REF x2, R1_SW_full x2, R1_SW_sd, R1_F050 x2, R1_G005) refitted at once by 8 workers reading the memory-mapped cache, into data/interim/p7c/gate_a2_scratch; state and fit checksums, best epoch, epochs run, and the fit's test and validation scores must equal the saved ones exactly; match/mismatch only (no AUROC); any mismatch -> STOP"
+  "G-A2": "P7C-A2: 8 already completed fits (REF x2, R1_SW_full x2, R1_SW_sd, R1_F050 x2, R1_G005) refitted at once by 8 workers reading the memory-mapped cache, into data/interim/p7c/gate_a2_scratch; state and fit checksums, best epoch, epochs run, and the fit's test and validation scores must equal the saved ones exactly; match/mismatch only (no AUROC); any mismatch -> STOP",
+  "G-A3": "P7C-A3: at the registered worker count, every slot refits 4 consecutive completed fits (fresh process each) into data/interim/p7c/gate_a3_scratch; weight checksums, epochs and test/validation scores equal the saved fits exactly; memory flat from round 2: for every round r >= 2, swap used at the end of round r <= end of round 2 + 0.5 GB and every task's peak physical footprint in round r <= 1.10 x the largest peak in round 2 (thresholds set by the researcher 2026-12-24); match/mismatch and memory table only; any failure -> STOP"
  },
  "outputs": {
   "frame_grid_audit": "results/tables/p7c/frame_grid_audit.csv",
@@ -385,12 +389,14 @@
   "scripts/p7c_build_cache.py"
  ],
  "governing": {
-  "lock_file": "configs/protocol_phase7c_lock_a2.sha256",
-  "tag": "protocol-phase7c-prereg-a2",
+  "lock_file": "configs/protocol_phase7c_lock_a3.sha256",
+  "tag": "protocol-phase7c-prereg-a3",
   "original_lock": "configs/protocol_phase7c_lock.sha256",
   "original_tag": "protocol-phase7c-prereg",
   "a1_lock": "configs/protocol_phase7c_lock_a1.sha256",
-  "a1_tag": "protocol-phase7c-prereg-a1"
+  "a1_tag": "protocol-phase7c-prereg-a1",
+  "a2_lock": "configs/protocol_phase7c_lock_a2.sha256",
+  "a2_tag": "protocol-phase7c-prereg-a2"
  },
  "amendments": [
   {
@@ -420,6 +426,23 @@
    "reason": "the run was CPU-bound per worker (4 workers at ~100 % of one core each, GPU ~25 % utilised, ~11 of 15 cores idle) at ~20 jobs/h, and each worker held a private 1.1 GB log-mel copy while swap was nearly full",
    "lock": "configs/protocol_phase7c_lock_a2.sha256",
    "tag": "protocol-phase7c-prereg-a2"
+  },
+  {
+   "id": "P7C-A3",
+   "date": "2026-12-24",
+   "type": "compute only",
+   "before": "any outcome: no AUROC or other performance number of a real-data arm has been computed or viewed; 85 fits and 27 jobs exist (verified by checksum after the out-of-memory reboot)",
+   "reason": "under P7C-A2 (8 workers) the run exhausted memory and the Mac was rebooted. Measured (scripts/p7c_mem_diag.py, one worker, 5 consecutive completed fits): physical footprint 0.31 -> 11.45 -> 19.11 -> 24.03 -> 28.45 -> 32.52 GiB after fits 1-5, growing within every fit and never released, while torch.mps current/driver allocations stayed at ~1 / 2.1-2.4 GiB. scripts/p7c_mem_diag2.py localised it: growth in the CPU heap (MALLOC_SMALL/LARGE), +0.85 GiB per 60 steps with new batch shapes vs +0.05 GiB per 60 steps with shapes already seen, partly released by empty_cache + gc; i.e. memory grows with the number of distinct batch shapes a process has seen (most likely the MPS backend's per-shape graph cache)",
+   "changes": [
+    "one fresh child process per fit and per job-scoring task (the OS reclaims all memory when it exits)",
+    "gc.collect + torch.mps.empty_cache after every epoch (new optional after_epoch hook in model.train; default None = unchanged) and after every task",
+    "memory guard (swap growth > 4 GB or available < 6 GB -> wait; 10 min -> clean exit, code 3)",
+    "worker slots from the measured peak footprint (total < 30 GB, at most 8); A2's 8 workers withdrawn",
+    "gate G-A3; G-REPRO rerun also as fresh child processes"
+   ],
+   "unchanged": "every fit, setting, hyperparameter, seed, fold, arm, mask, eligibility rule, estimand, decision rule, criterion and gate of the protocol, P7C-A1 and P7C-A2 (except the worker count); fit settings hash stays on the A1 lock",
+   "lock": "configs/protocol_phase7c_lock_a3.sha256",
+   "tag": "protocol-phase7c-prereg-a3"
   }
  ],
  "replication_rule": {

@@ -1,0 +1,22 @@
+{'after': 'fit 1 REF j1 r0 k0 v0', 'epochs': 30, 'checksum_match': True, 't': 81.8, 'fit': 1, 'phase': 'between', 'footprint': 12297970520, 'mps_current': 0, 'mps_driver': 2276261888, 'swap_used': 0}
+{'after': 'fit 2 REF j1 r0 k0 v1', 'epochs': 28, 'checksum_match': True, 't': 253.6, 'fit': 2, 'phase': 'between', 'footprint': 20523416240, 'mps_current': 0, 'mps_driver': 2367897600, 'swap_used': 0}
+{'after': 'fit 3 REF j1 r0 k0 v2', 'epochs': 19, 'checksum_match': True, 't': 414.1, 'fit': 3, 'phase': 'between', 'footprint': 25804687720, 'mps_current': 0, 'mps_driver': 2428452864, 'swap_used': 0}
+{'after': 'fit 4 REF j2 r0 k0 v0', 'epochs': 17, 'checksum_match': True, 't': 602.6, 'fit': 4, 'phase': 'between', 'footprint': 30550267576, 'mps_current': 0, 'mps_driver': 2483044352, 'swap_used': 0}
+{'after': 'fit 5 REF j2 r0 k0 v1', 'epochs': 16, 'checksum_match': True, 't': 860.0, 'fit': 5, 'phase': 'between', 'footprint': 34917409512, 'mps_current': 0, 'mps_driver': 2531983360, 'swap_used': 0}
+
+after each fit (GiB):
+                after  epochs checksum_match  footprint  mps_current  mps_driver  swap_used
+  init (cache mapped)     NaN            NaN      0.314          0.0       0.000        0.0
+fit 1 REF j1 r0 k0 v0    30.0           True     11.453          0.0       2.120        0.0
+fit 2 REF j1 r0 k0 v1    28.0           True     19.114          0.0       2.205        0.0
+fit 3 REF j1 r0 k0 v2    19.0           True     24.032          0.0       2.262        0.0
+fit 4 REF j2 r0 k0 v0    17.0           True     28.452          0.0       2.313        0.0
+fit 5 REF j2 r0 k0 v1    16.0           True     32.519          0.0       2.358        0.0
+
+within each fit (sampled every 5 s; GiB): start, max, end of footprint and mps_driver
+  fit 1: footprint 3.084 -> max 11.378 -> end 11.378; mps_driver 2.018 -> max 2.128 -> end 2.128
+  fit 2: footprint 11.385 -> max 19.098 -> end 19.098; mps_driver 2.121 -> max 2.205 -> end 2.205
+  fit 3: footprint 19.166 -> max 24.001 -> end 24.001; mps_driver 2.205 -> max 2.267 -> end 2.261
+  fit 4: footprint 24.032 -> max 28.446 -> end 28.446; mps_driver 2.262 -> max 2.312 -> end 2.312
+  fit 5: footprint 28.446 -> max 32.519 -> end 32.519; mps_driver 2.311 -> max 2.360 -> end 2.360
+exit 0

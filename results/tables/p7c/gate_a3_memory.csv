@@ -1,0 +1,5 @@
+round,fits,peak_footprint_max,peak_footprint_median,swap_used_at_end_max,available_at_end_min,swap_flat,peak_flat
+1,8,3419097944,3329821408.0,0.0,22495215616,True,True
+2,8,3664071416,3547114388.0,0.0,23274536960,True,True
+3,8,3747941496,3531385760.0,0.0,19125665792,True,True
+4,8,3500723104,3431893704.0,0.0,22041837568,True,True

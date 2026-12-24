@@ -1,0 +1,3 @@
+task,kind,slot,exit,seconds,peak_footprint,swap_used_at_end,available_at_end,max_peak_bytes,workers_under_30GB
+fit_REF_1_0_0_0,fit,,0,40.7,3316697848,0.0,40139194368,3316697848,8
+score_REF_1_0_0,score,,0,16.3,2209647136,0.0,39797145600,3316697848,8

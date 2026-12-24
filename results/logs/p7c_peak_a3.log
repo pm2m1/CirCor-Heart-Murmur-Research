@@ -1,0 +1,4 @@
+           task  seconds  peak_footprint  swap_used_at_end  available_at_end
+fit_REF_1_0_0_0     40.7      3316697848               0.0       40139194368
+score_REF_1_0_0     16.3      2209647136               0.0       39797145600
+max peak footprint 3.32 GB -> workers = min(8, floor(30 GB / peak)) = 8

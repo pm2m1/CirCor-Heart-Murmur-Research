@@ -64,11 +64,12 @@ def test_decision_rules_and_criteria_match_estimands():
 def test_lock_files_exist_and_governing_lock():
     for p in CFG["lock_files"]:
         assert os.path.exists(p), p
-    assert CFG["governing"] == dict(lock_file="configs/protocol_phase7c_lock_a2.sha256", tag="protocol-phase7c-prereg-a2",
+    assert CFG["governing"] == dict(lock_file="configs/protocol_phase7c_lock_a3.sha256", tag="protocol-phase7c-prereg-a3",
                                     original_lock="configs/protocol_phase7c_lock.sha256", original_tag="protocol-phase7c-prereg",
-                                    a1_lock="configs/protocol_phase7c_lock_a1.sha256", a1_tag="protocol-phase7c-prereg-a1")
-    assert [a["id"] for a in CFG["amendments"]] == ["P7C-A1", "P7C-A2"]
-    assert CFG["amendments"][0]["lock"] == CFG["governing"]["a1_lock"] and CFG["amendments"][1]["lock"] == CFG["governing"]["lock_file"]
+                                    a1_lock="configs/protocol_phase7c_lock_a1.sha256", a1_tag="protocol-phase7c-prereg-a1",
+                                    a2_lock="configs/protocol_phase7c_lock_a2.sha256", a2_tag="protocol-phase7c-prereg-a2")
+    assert [a["id"] for a in CFG["amendments"]] == ["P7C-A1", "P7C-A2", "P7C-A3"]
+    assert [a["lock"] for a in CFG["amendments"]] == [CFG["governing"]["a1_lock"], CFG["governing"]["a2_lock"], CFG["governing"]["lock_file"]]
     assert "configs/protocol_phase7c.json" in CFG["lock_files"] and "docs/PROTOCOL_PHASE7C.md" in CFG["lock_files"]
 
 
@@ -83,10 +84,32 @@ def test_a1_replication_rule_and_twin_gate_registered():
 
 def test_a2_compute_only():
     a2 = CFG["amendments"][1]
-    assert a2["type"] == "compute only" and CFG["compute"]["workers"] == 8 and "G-A2" in CFG["gates"]
+    assert a2["type"] == "compute only" and "G-A2" in CFG["gates"]
     assert "scripts/p7c_run.py" in CFG["lock_files"] and "scripts/p7c_build_cache.py" in CFG["lock_files"]
     src = open("scripts/p7c_run.py").read()
-    assert 'FIT_LOCK = "configs/protocol_phase7c_lock_a1.sha256"' in src and "NPROC_DEFAULT = 8" in src
+    assert 'FIT_LOCK = "configs/protocol_phase7c_lock_a1.sha256"' in src
     assert 'mmap_mode="r"' in src
     # the registered fit settings are untouched by A2
     assert (CFG["training"]["max_epochs"], CFG["training"]["patience"], CFG["seeds"]["training"]) == (30, 6, [1, 2, 3, 4, 5])
+
+
+def test_a3_compute_only_process_model_guard_and_workers():
+    a3 = CFG["amendments"][2]
+    assert a3["type"] == "compute only" and "G-A3" in CFG["gates"]
+    assert 1 <= CFG["compute"]["workers"] <= 8
+    src = open("scripts/p7c_run.py").read()
+    for needle in ["GUARD_SWAP_GROWTH = 4e9", "GUARD_MIN_AVAILABLE = 6e9", "GUARD_WAIT = 600", "FLAT_SWAP = 0.5e9", "FLAT_PEAK = 1.10",
+                   "GATE_A3_ROUNDS = 4", "after_epoch=release_memory", "subprocess.Popen"]:
+        assert needle in src, needle
+
+
+def test_after_epoch_hook_does_not_change_the_fit():
+    import numpy as np
+    from tests.test_p7c import _pats
+    from ec418.deep import model as M
+    calls = []
+    pats = _pats(8)
+    a = M.train("pp", pats[:6], pats[6:], "pp:A", (1, 0, 0, 0), torch.device("cpu"), max_epochs=3)
+    b = M.train("pp", pats[:6], pats[6:], "pp:A", (1, 0, 0, 0), torch.device("cpu"), max_epochs=3, after_epoch=calls.append)
+    assert calls == list(range(b.epochs_run)) and (a.best_epoch, a.epochs_run) == (b.best_epoch, b.epochs_run)
+    assert M.state_sha256(a.state) == M.state_sha256(b.state) and np.array_equal(a.mu, b.mu)

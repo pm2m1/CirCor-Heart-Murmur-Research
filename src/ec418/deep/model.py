@@ -204,8 +204,10 @@ def _weighted_bce(logits, y, pw):
 
 
 def train(kind: str, train_pats, val_pats, variant: str, seed_key: tuple, device, max_epochs: int = MAX_EPOCHS,
-          patience: int = PATIENCE) -> Fit:
-    """One fit: train on ``train_pats`` (masks ``variant``), early-stop on ``val_pats`` (same variant)."""
+          patience: int = PATIENCE, after_epoch=None) -> Fit:
+    """One fit: train on ``train_pats`` (masks ``variant``), early-stop on ``val_pats`` (same variant).
+    ``after_epoch`` (P7C-A3, compute only): optional callable(epoch) run after each epoch's bookkeeping, used to release
+    memory (gc.collect + torch.mps.empty_cache); it must not touch the model, optimiser or data."""
     train_pats = sorted(train_pats, key=lambda p: p.patient_id)
     val_pats = sorted(val_pats, key=lambda p: p.patient_id)
     y = np.array([p.y for p in train_pats])
@@ -241,8 +243,10 @@ def train(kind: str, train_pats, val_pats, variant: str, seed_key: tuple, device
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
             wait += 1
-            if wait >= patience:
-                break
+        if after_epoch is not None:
+            after_epoch(epoch)
+        if wait >= patience:
+            break
     return Fit(kind, best_state, mu, sd, best_epoch, len(hist), hist)
 
 
