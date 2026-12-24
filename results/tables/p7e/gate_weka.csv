@@ -1,0 +1,4 @@
+gate,passed,detail
+G-CODEPATH parts 2-3,True,"12/12 set x classifier units identical (scores, thr_spec80, thr_wacc) to committed p6_r1_predictions"
+G-R2ZERO,True,25/25 folds: R2 with test arm A == committed R1 Arm A (RF)
+G-REPRO,True,"P7Ems28k101_stft r0 f0 rerun in experiments/p7e_repro == r1 output (scores, thresholds)"

@@ -1,0 +1,69 @@
+$ java -Xmx2g -cp /Users/kiyo/Desktop/ec418-circor-research/tools/weka.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/mtj.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/arpack_combined.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/core.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/build WekaBatchRunner experiments/p7e_r2/jobs_4.tsv
+WEKA version 3.9.7
+Dec 24, 2026 9:17:39 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeSystemARPACK
+Dec 24, 2026 9:17:39 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeRefARPACK
+job P7EG30k505_stft|RF|0|0|outer ok train=699 test=175 fit_s=0.864 predict_s=0.0149 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|0|0|outer ok train=699 test=175 fit_s=0.520 predict_s=0.0103 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|0|1|outer ok train=700 test=174 fit_s=0.466 predict_s=0.0093 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|0|1|outer ok train=700 test=174 fit_s=0.464 predict_s=0.0133 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|0|1|outer ok train=700 test=174 fit_s=0.469 predict_s=0.0090 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|0|2|outer ok train=699 test=175 fit_s=0.495 predict_s=0.0076 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|0|2|outer ok train=699 test=175 fit_s=0.496 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|0|3|outer ok train=699 test=175 fit_s=0.408 predict_s=0.0208 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|0|3|outer ok train=699 test=175 fit_s=0.407 predict_s=0.0083 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|0|3|outer ok train=699 test=175 fit_s=0.406 predict_s=0.0172 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|0|4|outer ok train=699 test=175 fit_s=0.465 predict_s=0.0122 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|0|4|outer ok train=699 test=175 fit_s=0.468 predict_s=0.0112 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|1|0|outer ok train=700 test=174 fit_s=0.513 predict_s=0.0072 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|1|0|outer ok train=700 test=174 fit_s=0.510 predict_s=0.0063 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|1|0|outer ok train=700 test=174 fit_s=0.510 predict_s=0.0053 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|1|1|outer ok train=699 test=175 fit_s=0.477 predict_s=0.0113 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|1|1|outer ok train=699 test=175 fit_s=0.474 predict_s=0.0145 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|1|2|outer ok train=699 test=175 fit_s=0.433 predict_s=0.0092 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|1|2|outer ok train=699 test=175 fit_s=0.433 predict_s=0.0142 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|1|2|outer ok train=699 test=175 fit_s=0.428 predict_s=0.0145 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|1|3|outer ok train=699 test=175 fit_s=0.504 predict_s=0.0059 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|1|3|outer ok train=699 test=175 fit_s=0.508 predict_s=0.0068 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|1|4|outer ok train=699 test=175 fit_s=0.480 predict_s=0.0086 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|1|4|outer ok train=699 test=175 fit_s=0.472 predict_s=0.0122 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|1|4|outer ok train=699 test=175 fit_s=0.480 predict_s=0.0108 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|2|0|outer ok train=700 test=174 fit_s=0.495 predict_s=0.0069 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|2|0|outer ok train=700 test=174 fit_s=0.497 predict_s=0.0070 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|2|1|outer ok train=699 test=175 fit_s=0.464 predict_s=0.0095 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|2|1|outer ok train=699 test=175 fit_s=0.470 predict_s=0.0081 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|2|1|outer ok train=699 test=175 fit_s=0.472 predict_s=0.0075 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|2|2|outer ok train=699 test=175 fit_s=0.522 predict_s=0.0068 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|2|2|outer ok train=699 test=175 fit_s=0.524 predict_s=0.0072 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|2|3|outer ok train=699 test=175 fit_s=0.505 predict_s=0.0122 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|2|3|outer ok train=699 test=175 fit_s=0.501 predict_s=0.0096 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|2|3|outer ok train=699 test=175 fit_s=0.502 predict_s=0.0084 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|2|4|outer ok train=699 test=175 fit_s=0.491 predict_s=0.0054 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|2|4|outer ok train=699 test=175 fit_s=0.493 predict_s=0.0061 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|3|0|outer ok train=700 test=174 fit_s=0.512 predict_s=0.0124 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|3|0|outer ok train=700 test=174 fit_s=0.512 predict_s=0.0087 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|3|0|outer ok train=700 test=174 fit_s=0.514 predict_s=0.0083 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|3|1|outer ok train=699 test=175 fit_s=0.531 predict_s=0.0061 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|3|1|outer ok train=699 test=175 fit_s=0.525 predict_s=0.0082 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|3|2|outer ok train=699 test=175 fit_s=0.508 predict_s=0.0062 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|3|2|outer ok train=699 test=175 fit_s=0.506 predict_s=0.0113 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|3|2|outer ok train=699 test=175 fit_s=0.503 predict_s=0.0136 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|3|3|outer ok train=699 test=175 fit_s=0.505 predict_s=0.0065 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|3|3|outer ok train=699 test=175 fit_s=0.511 predict_s=0.0079 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|3|4|outer ok train=699 test=175 fit_s=0.525 predict_s=0.0051 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|3|4|outer ok train=699 test=175 fit_s=0.527 predict_s=0.0135 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|3|4|outer ok train=699 test=175 fit_s=0.518 predict_s=0.0132 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|4|0|outer ok train=700 test=174 fit_s=0.432 predict_s=0.0066 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|4|0|outer ok train=700 test=174 fit_s=0.433 predict_s=0.0131 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|4|1|outer ok train=699 test=175 fit_s=0.503 predict_s=0.0095 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|4|1|outer ok train=699 test=175 fit_s=0.503 predict_s=0.0096 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|4|1|outer ok train=699 test=175 fit_s=0.512 predict_s=0.0073 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|4|2|outer ok train=699 test=175 fit_s=0.462 predict_s=0.0114 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|4|2|outer ok train=699 test=175 fit_s=0.460 predict_s=0.0165 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k101_stft|RF|4|3|outer ok train=699 test=175 fit_s=0.518 predict_s=0.0069 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG50k404_stft|RF|4|3|outer ok train=699 test=175 fit_s=0.524 predict_s=0.0073 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems56k202_stft|RF|4|3|outer ok train=699 test=175 fit_s=0.511 predict_s=0.0152 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7EG30k505_stft|RF|4|4|outer ok train=699 test=175 fit_s=0.511 predict_s=0.0106 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7Ems28k303_stft|RF|4|4|outer ok train=699 test=175 fit_s=0.491 predict_s=0.0107 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+completed 62/62 jobs

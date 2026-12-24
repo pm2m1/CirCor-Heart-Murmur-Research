@@ -1,0 +1,17 @@
+group,recordings,patients
+Present (all),616,179
+Absent (all),2390,695
+grade I/VI (no diastolic murmur),312,102
+grade II/VI (no diastolic murmur),107,27
+grade III/VI (no diastolic murmur),181,45
+timing holosystolic,340,101
+timing early/mid/late,272,77
+age=Neonate Present/Absent,2/6,1/4
+age=Infant Present/Absent,54/168,25/76
+age=Child Present/Absent,480/1810,132/495
+age=Adolescent Present/Absent,60/190,16/53
+tertile=low Present/Absent,227/790,64/232
+tertile=mid Present/Absent,232/830,63/226
+tertile=high Present/Absent,157/770,52/237
+campaign=CC2014 Present/Absent,214/987,63/302
+campaign=CC2015 Present/Absent,402/1403,116/393
