@@ -1,5 +1,9 @@
 # P7E_RESULTS: open CirCor questions E1–E6
 
+> **Read with [P7E_ADDENDUM.md](P7E_ADDENDUM.md)**, which corrects wording and four prose numbers of this document after the
+> independent audit ([P7E_AUDIT.md](P7E_AUDIT.md)) and discloses that the E1, E2, E3, E5 and E6 outputs were on disk when
+> the analysis script was last edited. The text below is unchanged.
+
 **Governing protocol:** `docs/PROTOCOL_PHASE7E.md` with amendment P7E-A1 (`docs/PROTOCOL_PHASE7E_A1.md`); tag
 **`protocol-phase7e-prereg-a1`** (commit `30fad23`), lock `configs/protocol_phase7e_lock_a1.sha256`. The original tag
 `protocol-phase7e-prereg` (`57c1e04`) and lock `configs/protocol_phase7e_lock.sha256` are unchanged; the A1 lock covers them.
