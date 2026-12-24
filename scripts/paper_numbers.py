@@ -5,7 +5,9 @@ and parsed with float()). Key grammar (also used by tests/test_paper_numbers.py,
   CSV : "<col>=<text> && <col>=<text> :: <value col>[|<low col>|<high col>]"   (exactly one row must match)
   JSON: "json:<dotted.path>[|<dotted.path low>|<dotted.path high>]"         (list items by integer index)
   log : "re:<regular expression with one group>"                             (exactly one match)
-Numbers that exist in no committed output are listed in results/paper/paper_numbers_missing.csv, not computed.
+Numbers that exist in no committed output are listed in results/paper/paper_numbers_missing.csv, not computed here.
+Exception: rows from results/paper/paper_extra.csv (scripts/paper_extra.py) were computed after the results from committed
+predictions with the registered bootstrap; their status says so and their phase_tag is "none".
 Outputs: results/paper/paper_numbers.csv, results/paper/paper_numbers_missing.csv.
 usage: .venv/bin/python scripts/paper_numbers.py
 """
@@ -18,7 +20,7 @@ OUT = "results/paper"
 COLS = ["id", "value", "CI_low", "CI_high", "CI_level", "unit", "description", "status", "source_file", "source_key", "phase_tag"]
 TAGS = [("results/tables/p6/", "phase6-results"), ("results/tables/p7/", "phase7a-results"), ("results/tables/p7b/", "phase7b-results"),
         ("results/p7b_diagnostics/", "phase7b-closed"), ("results/tables/p7c/", "phase7c-results"), ("results/tables/p7e/", "phase7e-results"),
-        ("configs/protocol_phase7e.json", "protocol-phase7e-prereg")]
+        ("configs/protocol_phase7e.json", "protocol-phase7e-prereg"), ("results/paper/paper_extra.csv", "none: computed after results (paper-cinc)")]
 
 
 def phase_tag(path):
@@ -111,8 +113,6 @@ for m in ["linear", "contrast"]:
     for o in ["RF A", "CNN REF", "RF PF", "CNN PF"]:
         add(f"diff_{m}_minus_{o.replace(' ', '_').lower()}", T7E + "e6_baselines.csv", f"kind=difference && model={m} && other={o} :: estimate|lo95|hi95",
             "AUROC difference", f"E6 {m} minus {o} (correct phases, paired)", "exploratory", 95)
-missing("diff_cnn_minus_rf_correct", "CNN minus RF correct-phase AUROC, paired CI", "docs/P7E_AUDIT.md section 5 (audit script output outside the repository)")
-missing("diff_linear_minus_contrast_correct", "linear minus contrast correct-phase AUROC, paired CI", "docs/P7E_AUDIT.md section 5")
 
 # ------------------------------------------------------------------ swaps: retrained and deployed
 for arm, nm in [("SWsd", "SW_sd"), ("SWfull", "SW_full")]:
@@ -136,12 +136,9 @@ for m in ["RF", "CNN"]:
 for q, d in [("L_R1", "retrained"), ("L_R2", "deployed")]:
     add(f"loss_rf_{d}_F050", T7 + "curves.csv", f"clf=RF && rep=stft && family=F && quantity={q} && dose=0.5 :: value|ci95_lo|ci95_hi", "AUROC loss",
         f"RF: {d} loss at F p=0.5", "registered", 95)
-missing("loss_cnn_F050_R1_R2", "CNN retrained and deployed loss at F p=0.5 with CIs (only AUROCs and their difference D050 are committed)", "not computed anywhere")
 for lab, arms in [("SWsd", "SWsd"), ("SWfull", "SWfull"), ("F p=0.5", "F050")]:
     add(f"auc_linear_R1_{arms}", T7E + "e6_baselines.csv", f"kind=auroc_R1 && model=linear && other={lab} :: estimate|lo95|hi95", "AUROC",
         f"E6 linear retrained {lab}", "exploratory", 95)
-missing("loss_linear_contrast_swaps", "linear and contrast retrained / deployed losses with CIs (only AUROCs are committed)", "docs/P7E_AUDIT.md section 5 (deployed only)")
-missing("info_loss_turned_round", "CNN REF - (1 - AUROC) and (1 - AUROC) - PF for large shifts and swaps (audit M2)", "docs/P7E_AUDIT.md finding M2")
 
 # ------------------------------------------------------------------ deployed arms: AUROC, max(AUROC, 1 - AUROC), AUROC - PF; realised ms; RF/CNN losses
 DEP = [("RF", "RF", "R2 SWsd"), ("RF", "RF", "R2 SWfull"), ("RF", "RF", "R2 F p=0.5 (Phase 7A)"),
@@ -175,7 +172,6 @@ for arm, lab in [(f"G{c}", f"G f={f}") for c, f in LEV] + [("ms28", "fixed 28 ms
             f"E5 {m} deployed loss, {lab}", "descriptive", 95)
     add(f"e5_rf_minus_cnn_{arm}", T7E + "e5_curves.csv", f"arm={arm} && model=RF :: rf_minus_cnn|rf_minus_cnn_lo95|rf_minus_cnn_hi95", "AUROC loss difference",
         f"E5 RF minus CNN deployed loss, {lab}", "registered" if arm == "G10" else "descriptive", 95)
-missing("shift_losses_linear_contrast", "linear and contrast deployed shift-curve losses and CNN - linear loss differences (audit M1)", "docs/P7E_AUDIT.md section 5 and M1")
 
 # ------------------------------------------------------------------ Phase 7A dose-response, hump, growth
 for row in _csv_rows(T7 + "curves.csv"):
@@ -184,11 +180,22 @@ for row in _csv_rows(T7 + "curves.csv"):
         add(f"p7a_F_{q}_{dose}", T7 + "curves.csv", f"clf=RF && rep=stft && family=F && quantity={q} && dose={dose} :: value|ci95_lo|ci95_hi",
             "AUROC loss" if q != "D" else "AUROC loss difference", f"Phase 7A family F (RF stft), {q} at dose p={dose}", "descriptive", 95)
 for c, d in [("MD_F", "mean deployed - retrained loss over doses (primary)"), ("ID_F (trapezoid)", "integrated difference (trapezoid)"),
-             ("D_F(0.5)", "deployed - retrained loss at p=0.5"), ("H_R1,F", "retrained hump"), ("H_R2,F", "deployed hump"), ("G_R2,F", "deployed growth"),
-             ("IL_R1,F", "retrained integrated loss"), ("IL_R2,F", "deployed integrated loss"), ("MD_D", "family D mean difference"),
-             ("H_R2,D", "family D deployed hump"), ("G_R2,D", "family D deployed growth")]:
+             ("D_F(0.5)", "deployed - retrained loss at p=0.5"),
+             ("IL_R1,F", "retrained integrated loss"), ("IL_R2,F", "deployed integrated loss"), ("MD_D", "family D mean difference")]:
     add(f"p7a_{slug(c)}", T7 + "contrasts.csv", f"clf=RF && rep=stft && contrast={c} :: delta|ci95_lo|ci95_hi", "AUROC loss",
         f"Phase 7A {c}: {d}", "registered", 95)
+# hump and growth: every committed value (PROTOCOL_PHASE7A 3.3 item 2, locked shape summaries, no labels). IL = trapezoid mean
+# of the loss over the intermediate doses 0.1-0.9; L(0) = 0 (Arm A); H = IL - (L(0) + L(1)) / 2; G_R2 = L_R2(0.9) - L_R2(0.1).
+HG = {"H_R1": "retrained hump: IL_R1 - [L_R1(0) + L_R1(1)]/2 (positive = intermediate doses lose more than the endpoint average)",
+      "H_R2": "deployed hump: IL_R2 - [L_R2(0) + L_R2(1)]/2",
+      "G_R2": "deployed growth: L_R2(0.9) - L_R2(0.1)"}
+for clf, rep in [("RF", "stft"), ("RF", "wpd"), ("SMO", "stft"), ("SMO", "wpd")]:
+    for fam in ["F", "D"]:
+        for q, d in HG.items():
+            c = f"{q},{fam}"
+            id_ = f"p7a_{slug(c)}" if (clf, rep) == ("RF", "stft") else f"p7a_{clf.lower()}_{rep}_{slug(c)}"
+            add(id_, T7 + "contrasts.csv", f"clf={clf} && rep={rep} && contrast={c} :: delta|ci95_lo|ci95_hi", "AUROC loss",
+                f"Phase 7A {clf} {rep} family {fam}, {c}: {d}", "registered", 95)
 add("p7a_MD_F_90", T7 + "contrasts.csv", "clf=RF && rep=stft && contrast=MD_F :: delta|ci90_lo|ci90_hi", "AUROC loss", "Phase 7A MD_F, 90 % CI", "registered", 90)
 
 # ------------------------------------------------------------------ E4 sensitivity and specificity changes
@@ -275,6 +282,13 @@ add("p6_tolerance_ms", T6 + "tolerance.csv", " :: threshold_ms", "ms", "Phase 6 
 for c, f in LEV:
     add(f"p7e_residual_agreement_{c}", T7E + "design_overlap.csv", f"f={f} && overlap_with=A :: mean_per_row", "share",
         f"share of selected labelled columns unchanged by the graded shift f={f}", "descriptive")
+# ------------------------------------------------------------------ computed after results (scripts/paper_extra.py; missing items 1-6)
+PX = OUT + "/paper_extra.csv"
+for row in _csv_rows(PX):
+    unit = "AUROC difference" if ("minus" in row["id"] or "flipped" in row["id"]) else "AUROC loss"
+    add(row["id"], PX, f"id={row['id']} :: estimate|lo95|hi95", unit, row["definition"], row["status"], 95)
+    if row["item"] in ("1", "2"):
+        add(row["id"] + "_90", PX, f"id={row['id']} :: estimate|lo90|hi90", unit, row["definition"] + ", 90 % CI", row["status"], 90)
 missing("e4_cnn", "E4 sensitivity / specificity for the CNN or the E6 baselines", "not computed (audit m5)")
 
 os.makedirs(OUT, exist_ok=True)

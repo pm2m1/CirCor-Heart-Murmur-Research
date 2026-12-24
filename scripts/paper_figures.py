@@ -3,6 +3,7 @@
 fig_shift_curves : deployed AUROC vs realised shift (median ms) for RF, CNN, linear and contrast, with 95 % CIs, the
                    correct-phase AUROC at 0 ms, the fixed-shift arms (open markers) and the RF / CNN phase-free lines.
 fig_swap_losses  : retrained vs deployed AUROC loss (95 % CI) by swap type (SW_sd, SW_full, F p=0.5) for RF and CNN.
+                   The CNN F p=0.5 losses (tick marked *) were computed after the results (scripts/paper_extra.py).
 Width 3.35 in (one CinC column). Outputs: results/paper/fig_*.pdf and .png (PDF without creation date).
 usage: .venv/bin/python scripts/paper_figures.py
 """
@@ -100,17 +101,17 @@ fig, axes = plt.subplots(1, 2, figsize=(W, 1.95), sharey=True)
 for ax, m in zip(axes, ["RF", "CNN"]):
     for j, (lab, key) in enumerate(SW):
         for k, reg in enumerate(["retrained", "deployed"]):
-            i = f"loss_{m.lower()}_{reg}_F050" if key == "F050" else f"loss_{m.lower()}_{reg}_{key}_loss"
+            if key == "F050":
+                i = f"x_cnn_loss_{'R1' if reg == 'retrained' else 'R2'}_F050" if m == "CNN" else f"loss_rf_{reg}_F050"
+            else:
+                i = f"loss_{m.lower()}_{reg}_{key}_loss"
             x = j + (k - 0.5) * 0.32
-            if i not in NUM:
-                ax.text(j, 0.40, "not\ncommitted", fontsize=5.4, color="#666666", ha="center", va="center")
-                break
             v, lo, hi = g(i)
             ax.errorbar(x, v, yerr=[[v - lo], [hi - v]], fmt=RMRK[reg], ms=3.6, color=RCOL[reg], mew=0, elinewidth=0.9, capsize=1.6,
                         capthick=0.7, label=reg if (m == "RF" and j == 0) else None)
     ax.axhline(0, color="#888888", lw=0.6)
     ax.set_xticks(range(3))
-    ax.set_xticklabels([s for s, _ in SW])
+    ax.set_xticklabels([s + ("*" if (m == "CNN" and k == "F050") else "") for s, k in SW])
     ax.set_xlim(-0.6, 2.6)
     ax.set_title(m, fontsize=7, pad=3)
     ax.spines[["top", "right"]].set_visible(False)

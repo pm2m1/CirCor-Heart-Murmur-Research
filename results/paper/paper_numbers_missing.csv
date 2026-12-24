@@ -1,9 +1,3 @@
 id,description,available_only_in
-diff_cnn_minus_rf_correct,"CNN minus RF correct-phase AUROC, paired CI",docs/P7E_AUDIT.md section 5 (audit script output outside the repository)
-diff_linear_minus_contrast_correct,"linear minus contrast correct-phase AUROC, paired CI",docs/P7E_AUDIT.md section 5
-loss_cnn_F050_R1_R2,CNN retrained and deployed loss at F p=0.5 with CIs (only AUROCs and their difference D050 are committed),not computed anywhere
-loss_linear_contrast_swaps,linear and contrast retrained / deployed losses with CIs (only AUROCs are committed),docs/P7E_AUDIT.md section 5 (deployed only)
-info_loss_turned_round,CNN REF - (1 - AUROC) and (1 - AUROC) - PF for large shifts and swaps (audit M2),docs/P7E_AUDIT.md finding M2
-shift_losses_linear_contrast,linear and contrast deployed shift-curve losses and CNN - linear loss differences (audit M1),docs/P7E_AUDIT.md section 5 and M1
 p7b_label_difference_stratum_size,"size of the 7B label-difference stratum (288 recordings: 159 normal, 129 abnormal) as one committed value",docs/P7B_RESULTS.md section 3.2 (results/tables/p7b/a1_stratum_classes.csv holds per-source counts only)
 e4_cnn,E4 sensitivity / specificity for the CNN or the E6 baselines,not computed (audit m5)

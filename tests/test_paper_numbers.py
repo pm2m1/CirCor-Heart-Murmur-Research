@@ -1,6 +1,9 @@
 """Re-read every source of results/paper/paper_numbers.csv and check every value, independently of scripts/paper_numbers.py.
 
-- each source file is tracked by git and byte-identical to its copy at the row's phase tag;
+- each source file is tracked by git and byte-identical to its copy at the row's phase tag (rows computed after the
+  results, phase_tag "none: ...", come from results/paper/paper_extra.csv: tracked and identical to the staged copy);
+- results/paper/paper_extra_vs_audit.csv: every computed quantity is within 0.002 of docs/P7E_AUDIT.md or its committed
+  reference;
 - each value (and CI bound) equals the source cell exactly (CSV cells read as text with pandas, converted with float());
 - the table schema, ids, statuses and CI levels are well formed; missing items are not in the table.
 """
@@ -30,7 +33,12 @@ def table():
 def test_schema(table):
     assert list(table.columns) == COLS
     assert table["id"].is_unique
-    assert set(table["status"]) <= {"registered", "descriptive", "exploratory"}
+    assert set(table["status"]) <= {"registered", "descriptive", "exploratory",
+                                    "computed after results, descriptive", "computed after results, exploratory"}
+    after = table["phase_tag"].str.startswith("none")
+    assert (table.loc[after, "source_file"] == "results/paper/paper_extra.csv").all()
+    assert table.loc[after, "status"].str.startswith("computed after results").all()
+    assert not table.loc[~after, "status"].str.startswith("computed after results").any()
     assert len(table) > 0
     for _, r in table.iterrows():
         has_ci = r["CI_low"] != ""
@@ -48,9 +56,21 @@ def test_missing_not_in_table(table):
 def test_sources_committed_and_unchanged_since_tag(table):
     for (path, tag), _ in table.groupby(["source_file", "phase_tag"]):
         _git("ls-files", "--error-unmatch", path)
-        at_tag = _git("show", f"{tag}:{path}")
+        at_tag = _git("show", f":{path}") if tag.startswith("none") else _git("show", f"{tag}:{path}")
         with open(os.path.join(ROOT, path), "rb") as fh:
             assert fh.read() == at_tag, f"{path} differs from {tag}"
+
+
+def test_extra_matches_audit():
+    c = pd.read_csv(os.path.join(ROOT, "results/paper/paper_extra_vs_audit.csv"))
+    extra = pd.read_csv(os.path.join(ROOT, "results/paper/paper_extra.csv"))
+    assert (c["abs_diff"] <= 0.002).all(), c[c["abs_diff"] > 0.002]
+    assert c[c["audit_location"].str.startswith("docs/P7E_AUDIT.md")]["id"].nunique() == 46  # 11 x 3 section 5 table, 5 x 2 M2, 2 paired, 1 M1
+    assert set(c["id"]) - {"x_cnn_D050 (check only)"} <= set(extra["id"])
+    assert set(extra["status"]) == {"computed after results, descriptive", "computed after results, exploratory"}
+    lin = extra["id"].str.contains("linear|contrast")
+    assert (extra.loc[lin, "status"] == "computed after results, exploratory").all()
+    assert (extra.loc[~lin, "status"] == "computed after results, descriptive").all()
 
 
 _CSV = {}
