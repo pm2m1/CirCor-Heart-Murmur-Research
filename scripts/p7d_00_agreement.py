@@ -64,7 +64,8 @@ def segments(lab):
     def t(c):                                                    # boundary inside (8c - 4, 8c + 4] ms on the grid 20a - 10
         return np.where(c == 0, 0.0, 20.0 * np.round((8.0 * c + 10.0) / 20.0) - 10.0)
     a, b = t(s), t(e)
-    b[-1] = 8.0 * lab.size
+    last = np.r_[v[1:] == 0, True]                               # a state that ends at the recording end (or before an
+    b[last] = 8.0 * e[last]                                      # unlabelled column) ends off the grid: use the column edge
     seg = np.column_stack([a / 1000, b / 1000, v])[v > 0]
     return seg
 
