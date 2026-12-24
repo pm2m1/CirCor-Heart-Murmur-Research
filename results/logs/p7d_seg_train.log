@@ -1,0 +1,31 @@
+            recordings  annotated  usable  selected  selected_labelled_h
+source                                                                  
+training-a         409        409     392       200             1.803927
+training-b         490        490     368       200             0.442526
+training-c          31         31      27        27             0.387332
+training-d          55         55      52        52             0.201730
+training-e        2141       2054    1926       200             1.288352
+training-f         114        114     108       108             0.911921
+files read: 3946 | all under data/external/cinc2016/extracted | class-label files read: 0
+parameters: {
+ "mean_s1": 0.13032765092274007,
+ "sd_s1": 0.018618182185969626,
+ "mean_s2": 0.10431706880343793,
+ "sd_s2": 0.017854476487210186,
+ "sd_sys": 0.021873508998779226,
+ "dia_a": 0.19052372467268058,
+ "dia_b": -0.01446143588061324,
+ "period_range": [
+  0.4800000000000004,
+  1.3800000000000006
+ ],
+ "sys_ratio_range": [
+  0.2618534798534796,
+  0.5164635603345274
+ ],
+ "n_recordings": 787,
+ "n_periods": 787
+}
+training list sha256 7312d3d02c094f16e84e202063382a9fb566eddd31428d7545f3d82ad7a4008c
+model sha256 feae97700a5543dc180c90776931b8cee8aefede51629fba1444b9fac4a6b576
+.venv/bin/python scripts/p7d_00_seg_train.py  16.19s user 1.68s system 370% cpu 4.824 total
