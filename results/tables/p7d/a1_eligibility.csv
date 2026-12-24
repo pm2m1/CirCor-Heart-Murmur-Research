@@ -1,0 +1,7 @@
+cls,rule,recordings_mean,patients_mean,recordings_total
+Present,arm_A,611.2,179.0,616
+Present,primary_common_support,581.8,179.0,616
+Present,cincseg_alone,584.8,179.0,616
+Absent,arm_A,2376.4,694.2,2391
+Absent,primary_common_support,2357.8,694.2,2391
+Absent,cincseg_alone,2366.6,695.0,2391

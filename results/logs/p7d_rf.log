@@ -1,0 +1,16 @@
+G-LOCK, G-FROZEN: PASS - locks verified; 1831 frozen files equal the manifests
+G-LABELS (RF audio): PASS - rebuilt Arm-A and PF feature files byte-identical to the frozen ones: 25/25 and 25/25 folds
+G-PF (RF): PASS - PF feature files on cs identical from either segmenter's labels: 25/25 folds
+.venv/bin/python scripts/p7d_rf.py build  384.98s user 7.85s system 773% cpu 50.802 total
+p7d_gate_REFfull: WEKA 25 jobs in 3 s
+G-ZERO (RF REFfull): PASS - 4370/4370 scores equal the committed P6A_stft scores exactly; thresholds equal
+p7d_gate_PFfull: WEKA 25 jobs in 3 s
+G-ZERO (RF PFfull): PASS - 4370/4370 scores equal the committed P7PF_stft scores exactly; thresholds equal
+.venv/bin/python scripts/p7d_rf.py gates  47.76s user 1.18s system 611% cpu 8.004 total
+p7d_r2: WEKA 125 jobs in 9 s
+p7d_r2pf: WEKA 25 jobs in 2 s
+deployed 26220
+p7d_r1: WEKA 100 jobs in 7 s
+p7d_repro: WEKA 4 jobs in 1 s
+G-REPRO (RF): PASS - RET-cs repeat 0, fold 0 rerun: scores and thresholds identical
+saved {'DEPall': 4370, 'DEPcs': 4370, 'DEPes': 4370, 'PFcs': 4370, 'REFcs': 4370, 'REFes': 4370, 'RETcs': 4370}

@@ -1,0 +1,153 @@
+{
+ "protocol": "docs/PROTOCOL_PHASE7D1.md",
+ "phase": "7D-1",
+ "title": "A real segmenter change on CirCor (Part 1: pre-registration)",
+ "preregistered": "2026-12-25",
+ "branch": "phase7d-segmenter from tag phase7e-closed (d8edfb0)",
+ "governing": {
+  "lock_file": "configs/protocol_phase7d1_lock.sha256",
+  "tag": "protocol-phase7d1-prereg"
+ },
+ "authorization": "no model is scored or retrained with CinC-seg labels before the reply APPROVE PHASE 7D-1 RUN; the common-support REF-cs and PF-cs arms and the expert-label arms also wait for it",
+ "frozen_inputs": {
+  "manifest": "configs/protocol_phase7d1_inputs.sha256",
+  "inherited": [
+   "configs/protocol_phase7e_inputs.sha256",
+   "configs/protocol_phase7e_inputs_a1.sha256"
+  ]
+ },
+ "data": {
+  "folds": "configs/folds_patient_level.csv",
+  "folds_sha256": "c4aa74c76946253bd3a5daa54d34ddfaa631d20405427993836ab247314e2339",
+  "patients": 874,
+  "subjects": 816,
+  "recordings": 3007
+ },
+ "segmenter": {
+  "name": "CinC-seg",
+  "model": "results/tables/p7d/cincseg_model.json",
+  "model_sha256": "feae97700a5543dc180c90776931b8cee8aefede51629fba1444b9fac4a6b576",
+  "training_list": "results/tables/p7d/seg_training_list.csv",
+  "training_list_sha256": "7312d3d02c094f16e84e202063382a9fb566eddd31428d7545f3d82ad7a4008c",
+  "per_source_cap": 200,
+  "sampling_seed_string": "p7d:seg:{rec_id}",
+  "fit_seed_string": "p7d:seg:train",
+  "selected": {
+   "training-a": 200,
+   "training-b": 200,
+   "training-c": 27,
+   "training-d": 52,
+   "training-e": 200,
+   "training-f": 108
+  },
+  "sanity_stop": "median absolute onset error > 60 ms in every source with unsampled recordings",
+  "sanity_result_ms": {
+   "training-a": 9.0,
+   "training-b": 9.0,
+   "training-e": 9.0
+  },
+  "no_tuning_on_circor": true
+ },
+ "support": {
+  "cs": "sel & lab0 != 0 & CinC-seg != 0 (p7d_estimands.common_support)",
+  "es": "sel & lab0 != 0 & expert .tsv != 0",
+  "eligible": ">= 10 S1, >= 40 systole, >= 40 diastole valid columns under BOTH label sets on that support; one decision shared by all paired arms",
+  "evaluation_cs": "all 874 patients; a patient without an eligible recording in a repeat is handled by the frozen rule of each model, identically in all paired arms",
+  "evaluation_es": {
+   "rule": "patients with >= 1 eligible_es recording in every repeat",
+   "patients": 838,
+   "present": 171,
+   "absent": 667
+  }
+ },
+ "models": {
+  "co_primary": [
+   "RF",
+   "CNN"
+  ],
+  "secondary": [
+   "linear",
+   "contrast"
+  ]
+ },
+ "arms": {
+  "REF-cs": "frozen models, original labels on cs",
+  "DEP-cs": "same models and thresholds, CinC-seg labels on cs",
+  "RET-cs": "retrained and tested on CinC-seg labels on cs; same folds, seeds, settings (contrast: unfitted, so RET-cs = DEP-cs)",
+  "PF-cs": "frozen phase-free models (RF P7PF_stft, CNN PF) scored on cs; used in PF - DEP-cs",
+  "REF-full": "committed Arm A, 7C REF, 7E baselines, PF on the full support (reported beside)",
+  "REF-es": "frozen models, original labels on es",
+  "DEP-es": "same models, expert labels on es; inference only, secondary"
+ },
+ "auroc": "patient scores averaged over the 5 repeats and, for the CNN, the 5 training seeds, then one AUROC (prompt); sensitivity: mean of seed-level AUROCs (7C/7E convention)",
+ "bootstrap": {
+  "function": "ec418.evaluation.metrics.subject_bootstrap",
+  "unit": "linked subject (816)",
+  "n_boot": 2000,
+  "seed": 2,
+  "shared": "one joint bootstrap across all arms"
+ },
+ "rules": {
+  "module": "src/ec418/evaluation/p7d_estimands.py",
+  "margin": 0.03,
+  "floor": 0.65,
+  "ci_loss": [
+   1.25,
+   98.75
+  ],
+  "ci_equivalence": [
+   2.5,
+   97.5
+  ],
+  "primary": [
+   "AUROC(REF-cs) - AUROC(DEP-cs), RF",
+   "AUROC(REF-cs) - AUROC(DEP-cs), CNN"
+  ],
+  "below_phase_free": "97.5 % CI lower bound of AUROC(PF-cs) - AUROC(DEP-cs) > 0 (RF, CNN)"
+ },
+ "thresholds": "Arm-A / REF inner-fold thresholds thr_spec80 and thr_wacc, both reported, descriptive",
+ "forecast": {
+  "RF": {
+   "shift_like": 0.08793362040031077,
+   "swap_like": 0.004314581972877945,
+   "low": 0.004314581972877945,
+   "high": 0.08793362040031077
+  },
+  "CNN": {
+   "shift_like": 0.014894762869244524,
+   "swap_like": 0.013732116854945867,
+   "low": 0.013732116854945867,
+   "high": 0.014894762869244524
+  },
+  "linear": {
+   "shift_like": 0.01503970216017563,
+   "swap_like": 0.012328714879033045,
+   "low": 0.012328714879033045,
+   "high": 0.01503970216017563
+  },
+  "contrast": {
+   "shift_like": 0.013458091045484288,
+   "swap_like": 0.014341070145037707,
+   "low": 0.013458091045484288,
+   "high": 0.014341070145037707
+  }
+ },
+ "observed_agreement": {
+  "mean_column_disagreement": 0.2221112296675731,
+  "share_recordings_swapped": 0.01928832723644829
+ },
+ "gates": [
+  "G-LOCK",
+  "G-FROZEN",
+  "G-CINC",
+  "G-ZERO",
+  "G-LABELS",
+  "G-KEYS",
+  "G-PF",
+  "G-REPRO"
+ ],
+ "compute": {
+  "pattern": "one fresh process per CNN fit or scoring task, 8 slots, P7C-A3 memory guard",
+  "estimate": "results/tables/p7d/compute_estimate.csv"
+ }
+}

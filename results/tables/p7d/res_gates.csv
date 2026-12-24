@@ -1,0 +1,8 @@
+gate,passed,detail
+"G-LOCK, G-FROZEN (analysis)",True,locks verified; 1831 files equal the manifests
+run gates: run_gates_rf.csv,True,6/6 passed
+run gates: run_gates_linear.csv,True,3/3 passed
+run gates: run_gates_cnn.csv,True,10/10 passed
+G-CINC,True,"3946 files under the CinC 2016 folder, hashes unchanged"
+G-KEYS,True,67 model x arm x seed blocks: 874 patients x 5 repeats equal to the folds file; bad: []
+G-BOOT,True,"2000 joint resamples, all finite"

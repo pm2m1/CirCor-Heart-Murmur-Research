@@ -1,0 +1,19 @@
+$ java -Xmx2g -cp /Users/kiyo/Desktop/ec418-circor-research/tools/weka.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/mtj.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/arpack_combined.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/core.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/build WekaBatchRunner experiments/p7d_r1/jobs_7.tsv
+WEKA version 3.9.7
+Dec 25, 2026 2:56:40 AM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeSystemARPACK
+Dec 25, 2026 2:56:40 AM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeRefARPACK
+job P7DDEPcs_stft|RF|0|1|inner1 ok train=467 test=233 fit_s=0.659 predict_s=0.0215 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|0|3|inner1 ok train=466 test=233 fit_s=0.314 predict_s=0.0187 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|1|0|inner1 ok train=466 test=234 fit_s=0.376 predict_s=0.0176 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|1|2|inner1 ok train=466 test=233 fit_s=0.291 predict_s=0.0168 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|1|4|inner1 ok train=466 test=233 fit_s=0.268 predict_s=0.0193 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|2|1|inner1 ok train=466 test=233 fit_s=0.325 predict_s=0.0189 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|2|3|inner1 ok train=466 test=233 fit_s=0.280 predict_s=0.0117 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|3|0|inner1 ok train=467 test=233 fit_s=0.320 predict_s=0.0129 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|3|2|inner1 ok train=466 test=233 fit_s=0.278 predict_s=0.0099 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|3|4|inner1 ok train=466 test=233 fit_s=0.352 predict_s=0.0155 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|4|1|inner1 ok train=466 test=233 fit_s=0.280 predict_s=0.0088 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P7DDEPcs_stft|RF|4|3|inner1 ok train=466 test=233 fit_s=0.321 predict_s=0.0131 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+completed 12/12 jobs

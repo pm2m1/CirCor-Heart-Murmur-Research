@@ -1,0 +1,4 @@
+rule,patients_every_repeat,present,absent,patients_any_repeat
+eligible_A,873,179,694,874
+eligible_cs,873,179,694,874
+eligible_es,838,171,667,843
