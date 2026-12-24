@@ -5,7 +5,9 @@
 - results/paper/paper_extra_vs_audit.csv: every computed quantity is within 0.002 of docs/P7E_AUDIT.md or its committed
   reference;
 - each value (and CI bound) equals the source cell exactly (CSV cells read as text with pandas, converted with float());
-- the table schema, ids, statuses and CI levels are well formed; missing items are not in the table.
+- the table schema, ids, statuses and CI levels are well formed; missing items are not in the table;
+- Phase 7D-1: co-primary and below-phase-free rows carry 97.5 % CIs and the registered status; heart-rate groups carry their
+  class counts; numbers that exist only in docs/P7D1_AUDIT.md are labelled post hoc (read as printed, never recomputed).
 """
 import json
 import os
@@ -33,7 +35,7 @@ def table():
 def test_schema(table):
     assert list(table.columns) == COLS
     assert table["id"].is_unique
-    assert set(table["status"]) <= {"registered", "descriptive", "exploratory",
+    assert set(table["status"]) <= {"registered", "descriptive", "exploratory", "post hoc (audit)",
                                     "computed after results, descriptive", "computed after results, exploratory"}
     after = table["phase_tag"].str.startswith("none")
     assert (table.loc[after, "source_file"] == "results/paper/paper_extra.csv").all()
@@ -42,7 +44,7 @@ def test_schema(table):
     assert len(table) > 0
     for _, r in table.iterrows():
         has_ci = r["CI_low"] != ""
-        assert has_ci == (r["CI_high"] != "") == (r["CI_level"] in ("90", "95")), r["id"]
+        assert has_ci == (r["CI_high"] != "") == (r["CI_level"] in ("90", "95", "97.5")), r["id"]
         if has_ci:
             assert float(r["CI_low"]) <= float(r["value"]) <= float(r["CI_high"]), r["id"]
 
@@ -53,6 +55,31 @@ def test_hump_growth_descriptive(table):
     assert len(hg) == 24  # 4 classifier x representation, families F and D, H_R1 / H_R2 / G_R2
     assert (hg["status"] == "descriptive").all()
     assert set(hg["source_file"]) == {"results/tables/p7/contrasts.csv"}
+
+
+def test_p7d_rows(table):
+    t = table.set_index("id")
+    # co-primaries and below phase-free: registered, 97.5 % CI from the committed result tables
+    for i in ["p7d_loss_RF", "p7d_loss_CNN", "p7d_below_pf_RF", "p7d_below_pf_CNN"]:
+        assert t.loc[i, "status"] == "registered" and t.loc[i, "CI_level"] == "97.5", i
+        assert t.loc[i, "source_file"].startswith("results/tables/p7d/res_") and t.loc[i, "phase_tag"] == "phase7d1-results", i
+    assert float(t.loc["p7d_loss_RF", "CI_low"]) > 0 and float(t.loc["p7d_loss_CNN", "CI_low"]) > 0      # "loss shown"
+    assert float(t.loc["p7d_below_pf_RF", "CI_low"]) <= 0 and float(t.loc["p7d_below_pf_CNN", "CI_low"]) <= 0   # not below phase-free
+    assert t.loc["p7d_loss_CNN_95", "CI_level"] == "95"
+    # heart-rate groups (A1) with class counts
+    for grp, n in [("within", (736, 155, 581)), ("above", (138, 24, 114))]:
+        assert tuple(int(float(t.loc[f"p7d_hr_{grp}_{c}", "value"])) for c in ["patients", "present", "absent"]) == n
+        for m in ["RF", "CNN"]:
+            assert t.loc[f"p7d_hr_{grp}_loss_{m}", "status"] == "descriptive" and t.loc[f"p7d_hr_{grp}_loss_{m}", "CI_level"] == "95"
+    assert [int(float(t.loc[f"p7d_expert_set_{c}", "value"])) for c in ["patients_every_repeat", "present", "absent"]] == [838, 171, 667]
+    # audit-only numbers: post hoc, read from the committed audit text
+    p7d = table[table["id"].str.startswith("p7d_")]
+    aud = p7d["source_file"] == "docs/P7D1_AUDIT.md"
+    assert aud.sum() == 12
+    assert (p7d.loc[aud, "status"] == "post hoc (audit)").all() and (p7d.loc[aud, "phase_tag"] == "phase7d1-closed").all()
+    assert (p7d.loc[aud, "source_key"].str.startswith("re:")).all()
+    assert not (p7d.loc[~aud, "status"] == "post hoc (audit)").any()
+    assert (table.loc[table["status"] == "post hoc (audit)", "source_file"] == "docs/P7D1_AUDIT.md").all()
 
 
 def test_missing_not_in_table(table):
@@ -103,7 +130,7 @@ def _reread(path, key):
     if key.startswith("re:"):
         m = re.findall(key[3:], open(os.path.join(ROOT, path)).read(), re.M)
         assert len(m) == 1, (path, key)
-        return [float(m[0])]
+        return [float(x.replace("\u2212", "-")) for x in (m[0] if isinstance(m[0], tuple) else (m[0],))]
     sel, cols = key.split(" :: ")
     df = _csv(path)
     mask = pd.Series(True, index=df.index)

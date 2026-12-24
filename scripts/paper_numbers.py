@@ -4,8 +4,10 @@ Every number is located by (source_file, source_key) and copied as written in th
 and parsed with float()). Key grammar (also used by tests/test_paper_numbers.py, which re-reads every source):
   CSV : "<col>=<text> && <col>=<text> :: <value col>[|<low col>|<high col>]"   (exactly one row must match)
   JSON: "json:<dotted.path>[|<dotted.path low>|<dotted.path high>]"         (list items by integer index)
-  log : "re:<regular expression with one group>"                             (exactly one match)
+  text: "re:<regular expression with one group, or three: value, low, high>"  (exactly one match; "−" read as "-")
 Numbers that exist in no committed output are listed in results/paper/paper_numbers_missing.csv, not computed here.
+Phase 7D-1 numbers that exist only in the audit (docs/P7D1_AUDIT.md, post hoc) are read from its text as printed and are not
+recomputed; their status is "post hoc (audit)".
 Exception: rows from results/paper/paper_extra.csv (scripts/paper_extra.py) were computed after the results from committed
 predictions with the registered bootstrap; their status says so and their phase_tag is "none".
 Outputs: results/paper/paper_numbers.csv, results/paper/paper_numbers_missing.csv.
@@ -18,7 +20,10 @@ import re
 
 OUT = "results/paper"
 COLS = ["id", "value", "CI_low", "CI_high", "CI_level", "unit", "description", "status", "source_file", "source_key", "phase_tag"]
-TAGS = [("results/tables/p6/", "phase6-results"), ("results/tables/p7/", "phase7a-results"), ("results/tables/p7b/", "phase7b-results"),
+TAGS = [("results/tables/p7d/agreement", "protocol-phase7d1-prereg"), ("results/tables/p7d/disagreement_bands.csv", "protocol-phase7d1-prereg"),
+        ("results/tables/p7d/evaluation_sets.csv", "protocol-phase7d1-prereg"), ("results/tables/p7d/forecast.csv", "protocol-phase7d1-prereg"),
+        ("results/tables/p7d/a1_", "protocol-phase7d1-prereg-a1"), ("results/tables/p7d/", "phase7d1-results"), ("docs/P7D1_AUDIT.md", "phase7d1-closed"),
+        ("results/tables/p6/", "phase6-results"), ("results/tables/p7/", "phase7a-results"), ("results/tables/p7b/", "phase7b-results"),
         ("results/p7b_diagnostics/", "phase7b-closed"), ("results/tables/p7c/", "phase7c-results"), ("results/tables/p7e/", "phase7e-results"),
         ("configs/protocol_phase7e.json", "protocol-phase7e-prereg"), ("results/paper/paper_extra.csv", "none: computed after results (paper-cinc)")]
 
@@ -53,7 +58,7 @@ def resolve(path, key):
         m = re.findall(key[3:], open(path).read(), re.M)
         if len(m) != 1:
             raise RuntimeError(f"{path}: {len(m)} matches for {key}")
-        vals = [float(m[0])]
+        vals = [float(x.replace("\u2212", "-")) for x in (m[0] if isinstance(m[0], tuple) else (m[0],))]
     else:
         sel, cols = key.split(" :: ")
         conds = [c.split("=", 1) for c in sel.split(" && ")] if sel else []
@@ -75,6 +80,8 @@ def add(id_, path, key, unit, desc, status, ci_level=None):
     v, lo, hi = resolve(path, key)
     if (lo is None) != (ci_level is None):
         raise RuntimeError(f"{id_}: CI level given without an interval or vice versa")
+    if ci_level is not None and ci_level not in (90, 95, 97.5):
+        raise RuntimeError(f"{id_}: CI level {ci_level}")
     ROWS.append(dict(id=id_, value=repr(v), CI_low="" if lo is None else repr(lo), CI_high="" if hi is None else repr(hi),
                      CI_level="" if ci_level is None else ci_level, unit=unit, description=desc, status=status,
                      source_file=path, source_key=key, phase_tag=phase_tag(path)))
@@ -282,6 +289,96 @@ add("p6_tolerance_ms", T6 + "tolerance.csv", " :: threshold_ms", "ms", "Phase 6 
 for c, f in LEV:
     add(f"p7e_residual_agreement_{c}", T7E + "design_overlap.csv", f"f={f} && overlap_with=A :: mean_per_row", "share",
         f"share of selected labelled columns unchanged by the graded shift f={f}", "descriptive")
+# ------------------------------------------------------------------ Phase 7D-1: a real segmenter change (CinC-seg) on CirCor
+# Status: "registered" = labelled endpoint (co-primary loss, 97.5 % CI; below phase-free); "descriptive" = registered secondary or
+# descriptive output without a label (95 % CI; agreement, heart-rate groups, retrained, expert labels, no exclusions, sensitivity /
+# specificity, arm AUROCs); "post hoc (audit)" = only in docs/P7D1_AUDIT.md, read as printed there (rounded), never recomputed.
+T7D, AUD = "results/tables/p7d/", "docs/P7D1_AUDIT.md"
+AGR = T7D + "agreement.csv"
+for c, u, d in [("recordings", "recordings", "outer-test recordings"), ("patients", "patients", "patients"), ("rows", "rows", "recording x repeat rows"),
+                ("column_disagreement_mean", "share of columns", "mean column disagreement"), ("column_disagreement_median", "share of columns", "median column disagreement"),
+                ("column_disagreement_p90", "share of columns", "90th percentile column disagreement"), ("s1_s2_swap_mean", "share of columns", "S1/S2 swapped columns"),
+                ("sys_dia_swap_mean", "share of columns", "systole/diastole swapped columns"),
+                ("share_rows_majority_swapped", "share of rows", "rows with more than half of the systole/diastole columns swapped"),
+                ("unmatched_150ms", "share of onsets", "onsets unmatched within 150 ms"), ("abs_p90_ms", "ms", "90th percentile |onset difference| (matched)"),
+                ("share_equal", "share of onsets", "matched onsets equal"), ("share_earlier", "share of onsets", "matched onsets earlier"),
+                ("share_later", "share of onsets", "matched onsets later")]:
+    add(f"p7d_agree_{c}", AGR, f"group=overall && value=all :: {c}", u, f"Phase 7D-1 agreement CinC-seg vs original segmenter (outcome-blind): {d}", "descriptive")
+for st in ["S1", "S2"]:
+    add(f"p7d_agree_{st}_signed_mean_ms", T7D + "agreement_onsets.csv", f"state={st} :: signed_mean_ms", "ms", f"Phase 7D-1 mean signed {st} onset difference (CinC-seg - original)", "descriptive")
+    add(f"p7d_agree_{st}_unmatched", T7D + "agreement_onsets.csv", f"state={st} :: unmatched_150ms", "share of onsets", f"Phase 7D-1 {st} onsets unmatched within 150 ms", "descriptive")
+for b in ["[0.0, 0.05)", "[0.05, 0.1)", "[0.1, 0.2)", "[0.2, 0.3)", "[0.3, 0.5)", "[0.5, 0.7)", "[0.7, 1.0)"]:
+    add(f"p7d_agree_band_{slug(b)}", T7D + "disagreement_bands.csv", f"column_disagreement={b} :: share_of_rows", "share of rows",
+        f"Phase 7D-1 rows with column disagreement in {b}", "descriptive")
+for cls in ["Present", "Absent"]:
+    for rule, d in [("arm_A", "Arm A (original labels)"), ("primary_common_support", "common support, eligible under both (primary)"),
+                    ("cincseg_alone", "eligible under CinC-seg alone (no exclusions)")]:
+        add(f"p7d_recordings_{cls.lower()}_{rule}", T7D + "a1_eligibility.csv", f"cls={cls} && rule={rule} :: recordings_mean", "recordings per repeat",
+            f"Phase 7D-1 {cls} recordings per repeat: {d}", "descriptive")
+for col in ["patients_every_repeat", "present", "absent"]:
+    add(f"p7d_expert_set_{col}", T7D + "evaluation_sets.csv", f"rule=eligible_es :: {col}", "patients", f"Phase 7D-1 expert-label evaluation set: {col}", "descriptive")
+    add(f"p7d_cs_set_{col}", T7D + "evaluation_sets.csv", f"rule=eligible_cs :: {col}", "patients", f"Phase 7D-1 common-support set (eligible every repeat): {col}", "descriptive")
+for grp in ["within", "above"]:
+    gd = "<= 125 bpm (within CinC-seg's range)" if grp == "within" else "> 125 bpm (outside CinC-seg's range)"
+    for col, u in [("patients", "patients"), ("present", "patients"), ("absent", "patients"), ("disagreement_mean", "share of columns"),
+                   ("disagreement_median", "share of columns"), ("hr_min", "bpm"), ("hr_max", "bpm")]:
+        add(f"p7d_hr_{grp}_{col}", T7D + "a1_hr_groups.csv", f"group={grp} :: {col}", u, f"Phase 7D-1 heart-rate group {gd}: {col} (A1; disagreement over recording rows)", "descriptive")
+P7DM = {"RF": "RF", "CNN": "CNN", "linear": "linear", "contrast": "contrast"}
+for row in _csv_rows(T7D + "res_auroc.csv"):
+    m, a = row["model"], row["arm"]
+    add(f"p7d_auc_{m}_{a}", T7D + "res_auroc.csv", f"model={m} && arm={a} :: estimate|lo95|hi95", "AUROC", f"Phase 7D-1 AUROC, {m}, arm {a}", "descriptive", 95)
+for m in ["RF", "CNN"]:
+    k = f"model={m} :: "
+    add(f"p7d_loss_{m}", T7D + "res_primary.csv", k + "estimate|lo975|hi975", "AUROC loss", f"Phase 7D-1 co-primary: {m} AUROC(REF-cs) - AUROC(DEP-cs), 97.5 % CI (label: loss shown)", "registered", 97.5)
+    add(f"p7d_loss_{m}_95", T7D + "res_primary.csv", k + "estimate|lo95|hi95", "AUROC loss", f"Phase 7D-1 co-primary: {m} AUROC(REF-cs) - AUROC(DEP-cs), 95 % CI", "registered", 95)
+    add(f"p7d_forecast_{m}_low", T7D + "res_primary.csv", k + "predicted_low", "AUROC loss", f"Phase 7D-1 forecast range, low end, {m} (written before any outcome)", "descriptive")
+    add(f"p7d_forecast_{m}_high", T7D + "res_primary.csv", k + "predicted_high", "AUROC loss", f"Phase 7D-1 forecast range, high end, {m}", "descriptive")
+    add(f"p7d_below_pf_{m}", T7D + "res_below_pf.csv", k + "estimate|lo975|hi975", "AUROC difference",
+        f"Phase 7D-1 below phase-free: {m} AUROC(PF-cs) - AUROC(DEP-cs), 97.5 % CI (label: not below phase-free)", "registered", 97.5)
+    for grp in ["within", "above"]:
+        gd = "<= 125 bpm" if grp == "within" else "> 125 bpm"
+        add(f"p7d_hr_{grp}_loss_{m}", T7D + "res_hr.csv", f"group={grp} && model={m} :: estimate|lo95|hi95", "AUROC loss",
+            f"Phase 7D-1 {m} loss REF-cs - DEP-cs in patients {gd} (A1 secondary, no label)", "descriptive", 95)
+    for w in ["sens", "spec"]:
+        for t in ["thr_spec80", "thr_wacc"]:
+            kk = f"model={m} && threshold={t} && measure={w} :: "
+            wd = "sensitivity" if w == "sens" else "specificity"
+            add(f"p7d_{w}_{m}_{t}_ref", T7D + "res_sens_spec.csv", kk + "REFcs", "proportion", f"Phase 7D-1 {m} {wd} at {t}, REF-cs", "descriptive")
+            add(f"p7d_{w}_{m}_{t}_dep", T7D + "res_sens_spec.csv", kk + "DEPcs", "proportion", f"Phase 7D-1 {m} {wd} at {t}, DEP-cs", "descriptive")
+            add(f"p7d_{w}_change_{m}_{t}", T7D + "res_sens_spec.csv", kk + "change_estimate|change_lo95|change_hi95", "proportion",
+                f"Phase 7D-1 {m} change in {wd} at {t}, DEP-cs - REF-cs", "descriptive", 95)
+SEC = [("RET-cs loss", "ret_loss", ["RF", "CNN", "linear"], "loss after retraining on CinC-seg labels, REF-cs - RET-cs"),
+       ("deployed minus retrained loss", "dep_minus_ret", ["RF", "CNN", "linear"], "deployed minus retrained loss, RET-cs - DEP-cs"),
+       ("deployed loss", "loss", ["linear", "contrast"], "deployed loss REF-cs - DEP-cs"),
+       ("expert labels: REF-es", "expert_ref_auc", ["RF", "CNN", "linear", "contrast"], "AUROC with the original labels on the expert-label support (838 patients)"),
+       ("expert labels: DEP-es", "expert_dep_auc", ["RF", "CNN", "linear", "contrast"], "AUROC with the expert labels (838 patients)"),
+       ("expert labels: loss", "expert_loss", ["RF", "CNN", "linear", "contrast"], "expert-label loss REF-es - DEP-es (null result, not equivalence)"),
+       ("deployment without exclusions: loss", "noexcl_loss", ["RF", "CNN", "linear", "contrast"], "loss without exclusions, REF (all eligible) - DEP-all"),
+       ("sensitivity (scores averaged over seeds): REFcs - DEPcs", "seedavg_loss", ["CNN"], "co-primary loss with scores averaged over seeds first (sensitivity analysis)")]
+for grp, short, models, d in SEC:
+    for m in models:
+        add(f"p7d_{short}_{m}", T7D + "res_secondary.csv", f"group={grp} && model={m} :: estimate|lo95|hi95",
+            "AUROC" if "auc" in short else ("AUROC difference" if short == "dep_minus_ret" else "AUROC loss"), f"Phase 7D-1 {m}: {d}", "descriptive", 95)
+# audit only (post hoc; docs/P7D1_AUDIT.md, values as printed)
+N3, CI = r"(−?\d+\.\d+)", r"\s+\[(−?\d+\.\d+),\s+(−?\d+\.\d+)\]"
+for id_, key, u, d, lvl in [
+        ("p7d_audit_hr_diff_RF", r"re:minus loss within the range: RF " + N3 + CI, "AUROC difference", "post hoc: RF loss above 125 bpm minus loss within", 95),
+        ("p7d_audit_hr_diff_CNN", r"re:minus loss within the range: RF [^\n]*?, CNN " + N3 + CI, "AUROC difference", "post hoc: CNN loss above 125 bpm minus loss within", 95),
+        ("p7d_audit_above_drop1_RF", r"re:Removing the single most influential patient gives RF " + N3 + CI, "AUROC loss",
+         "post hoc: RF loss above 125 bpm after removing the most influential patient", 95),
+        ("p7d_audit_above_drop2_CNN", r"re:For the CNN, removing two gives " + N3 + CI, "AUROC loss", "post hoc: CNN loss above 125 bpm after removing the two most influential patients", 95),
+        ("p7d_audit_above_no_circor_limit_RF", r"re:125 bpm is RF " + N3 + CI, "AUROC loss",
+         "post hoc: RF loss above 125 bpm without the 5 patients above the original segmenter's limit (154.9 bpm)", 95),
+        ("p7d_audit_above_no_circor_limit_CNN", r"re:125 bpm is RF [^\n]*? and CNN " + N3 + CI, "AUROC loss",
+         "post hoc: CNN loss above 125 bpm without the 5 patients above the original segmenter's limit", 95),
+        ("p7d_audit_top3_share_RF", r"re:the 3 that contribute most carry (\d+) % \(RF\)", "percent of the loss", "post hoc: share of the RF loss above 125 bpm from 3 murmur patients", None),
+        ("p7d_audit_top3_share_CNN", r"re:\(RF\) and\s+(\d+) % \(CNN\) of the loss", "percent of the loss", "post hoc: share of the CNN loss above 125 bpm from 3 murmur patients", None),
+        ("p7d_audit_cnn_lo975_10000_min", r"re:\((\d\.\d+) to \d\.\d+\)\.", "AUROC loss", "post hoc: smallest CNN 97.5 % lower bound, 10,000 resamples x 5 seeds", None),
+        ("p7d_audit_cnn_lo975_10000_max", r"re:\(\d\.\d+ to (\d\.\d+)\)\.", "AUROC loss", "post hoc: largest CNN 97.5 % lower bound, 10,000 resamples x 5 seeds", None),
+        ("p7d_audit_cnn_seeds_lo975_above0", r"re:bound is above 0 in (\d+) of 200", "seeds of 200", "post hoc: seeds (2,000 resamples each) with CNN 97.5 % lower bound above 0", None),
+        ("p7d_audit_cnn_share_le0", r"re:^(\d\.\d+) % of the registered resamples give a loss", "percent of resamples", "post hoc: registered resamples with CNN loss <= 0", None)]:
+    add(id_, AUD, key, u, "Phase 7D-1 audit, " + d + " (as printed in docs/P7D1_AUDIT.md)", "post hoc (audit)", lvl)
+
 # ------------------------------------------------------------------ computed after results (scripts/paper_extra.py; missing items 1-6)
 PX = OUT + "/paper_extra.csv"
 for row in _csv_rows(PX):

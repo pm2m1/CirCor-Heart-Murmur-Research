@@ -4,6 +4,10 @@ fig_shift_curves : deployed AUROC vs realised shift (median ms) for RF, CNN, lin
                    correct-phase AUROC at 0 ms, the fixed-shift arms (open markers) and the RF / CNN phase-free lines.
 fig_swap_losses  : retrained vs deployed AUROC loss (95 % CI) by swap type (SW_sd, SW_full, F p=0.5) for RF and CNN.
                    The CNN F p=0.5 losses (tick marked *) were computed after the results (scripts/paper_extra.py).
+fig_real_segmenter: Phase 7D-1 AUROC loss (original - new labels, 95 % CI) for RF and CNN: all patients (co-primary; its
+                   registered 97.5 % CI is in the text), heart rate <= 125 bpm and > 125 bpm (A1 secondary), and the expert
+                   labels (another support: 838 patients). n = patients with a murmur. Caption must carry the heart-rate and
+                   few-patients qualifier of docs/P7D1_ADDENDUM.md section 1.
 Width 3.35 in (one CinC column). Outputs: results/paper/fig_*.pdf and .png (PDF without creation date).
 usage: .venv/bin/python scripts/paper_figures.py
 """
@@ -120,4 +124,28 @@ axes[0].set_ylim(-0.05, 0.85)
 axes[0].legend(loc="upper left", frameon=False, handlelength=1.0, borderaxespad=0.1, labelspacing=0.25)
 fig.tight_layout(pad=0.3, w_pad=0.6)
 save(fig, "fig_swap_losses")
-print("figures -> results/paper/fig_shift_curves.{pdf,png}, fig_swap_losses.{pdf,png}")
+
+# ------------------------------------------------------------------ figure 3
+GRP = [("all patients", "p7d_cs_set_present", "p7d_loss_{m}_95"), ("\u2264 125 bpm", "p7d_hr_within_present", "p7d_hr_within_loss_{m}"),
+       ("> 125 bpm", "p7d_hr_above_present", "p7d_hr_above_loss_{m}"), ("expert labels", "p7d_expert_set_present", "p7d_expert_loss_{m}")]
+fig, ax = plt.subplots(figsize=(W, 2.15))
+ax.axhline(0, color="#888888", lw=0.6, zorder=0)
+ax.axhline(0.03, color="#888888", lw=0.6, ls=(0, (3, 2)), zorder=0)
+ax.text(3.62, 0.033, "margin 0.03", fontsize=5.6, color="#666666", ha="right", va="bottom")
+ax.axvline(2.5, color="#BBBBBB", lw=0.6, zorder=0)
+for j, (lab, n_id, l_id) in enumerate(GRP):
+    for k, m in enumerate(["RF", "CNN"]):
+        v, lo, hi = g(l_id.format(m=m))
+        ax.errorbar(j + (k - 0.5) * 0.3, v, yerr=[[v - lo], [hi - v]], fmt=MRK[m], ms=3.6, color=COL[m], mew=0, elinewidth=0.9,
+                    capsize=1.6, capthick=0.7, label=m if j == 0 else None)
+ax.set_xticks(range(len(GRP)))
+ax.set_xticklabels([f"{lab}\n(n = {int(g(n_id)[0])})" for lab, n_id, _ in GRP])
+ax.set_xlim(-0.55, 3.65)
+ax.set_ylim(-0.07, 0.37)
+ax.set_ylabel("AUROC loss, original \u2212 new labels")
+ax.text(-0.5, 0.36, "95 % CI; n = patients with murmur", fontsize=5.6, color="#666666", ha="left", va="top")
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.93), frameon=False, handlelength=1.0, borderaxespad=0.1, labelspacing=0.25)
+fig.tight_layout(pad=0.3)
+save(fig, "fig_real_segmenter")
+print("figures -> results/paper/fig_shift_curves.{pdf,png}, fig_swap_losses.{pdf,png}, fig_real_segmenter.{pdf,png}")
