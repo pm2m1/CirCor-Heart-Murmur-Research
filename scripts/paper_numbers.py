@@ -282,11 +282,11 @@ ids = [r["id"] for r in ROWS]
 if len(ids) != len(set(ids)):
     raise RuntimeError("duplicate id: " + str([i for i in ids if ids.count(i) > 1][:5]))
 with open(f"{OUT}/paper_numbers.csv", "w", newline="") as fh:
-    w = csv.DictWriter(fh, COLS)
+    w = csv.DictWriter(fh, COLS, lineterminator="\n")
     w.writeheader()
     w.writerows(ROWS)
 with open(f"{OUT}/paper_numbers_missing.csv", "w", newline="") as fh:
-    w = csv.DictWriter(fh, ["id", "description", "available_only_in"])
+    w = csv.DictWriter(fh, ["id", "description", "available_only_in"], lineterminator="\n")
     w.writeheader()
     w.writerows(MISSING)
 print(f"{len(ROWS)} numbers -> {OUT}/paper_numbers.csv; {len(MISSING)} missing -> {OUT}/paper_numbers_missing.csv")
