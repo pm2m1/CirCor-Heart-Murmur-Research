@@ -81,4 +81,4 @@ train     all        eligible_cs              3007             874          2349
 train     all   eligible_es_auto              3007             874          2117.96            2083            2145         672.20           667           676
 train     all eligible_es_expert              3007             874          2374.92            2344            2408         696.80           695           698
 train     all        eligible_es              3007             874          2113.52            2079            2141         671.32           666           675
-NPROC=10 .venv/bin/python scripts/p7d_00_agreement.py  74.22s user 2.92s system 758% cpu 10.175 total
+NPROC=10 .venv/bin/python scripts/p7d_00_agreement.py  73.96s user 2.86s system 759% cpu 10.111 total
