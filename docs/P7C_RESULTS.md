@@ -1,5 +1,8 @@
 # P7C_RESULTS — Phase 7C: deep model forced to use cardiac phase (architectural replication of Phases 5–7A)
 
+> **Read with [P7C_ADDENDUM.md](P7C_ADDENDUM.md)**, which corrects and interprets this document after the independent audit
+> ([P7C_AUDIT.md](P7C_AUDIT.md)). The text below is unchanged.
+
 **Governing protocol:** `docs/PROTOCOL_PHASE7C.md` with amendments P7C-A1, P7C-A2 and P7C-A3; tag
 **`protocol-phase7c-prereg-a3`** (commit `475fea1`), lock `configs/protocol_phase7c_lock_a3.sha256`. The lock is verified by
 `scripts/p7c_run.py` and `scripts/p7c_analyze.py` before they read any parameter. Earlier tags and locks are unchanged:
