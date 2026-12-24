@@ -47,6 +47,14 @@ def test_schema(table):
             assert float(r["CI_low"]) <= float(r["value"]) <= float(r["CI_high"]), r["id"]
 
 
+def test_hump_growth_descriptive(table):
+    # PROTOCOL_PHASE7A 3.3 item 2: hump and growth are descriptive secondary shape summaries (no labels)
+    hg = table[table["source_key"].str.contains(r"contrast=(?:H_R1|H_R2|G_R2),[FD] ::", regex=True)]
+    assert len(hg) == 24  # 4 classifier x representation, families F and D, H_R1 / H_R2 / G_R2
+    assert (hg["status"] == "descriptive").all()
+    assert set(hg["source_file"]) == {"results/tables/p7/contrasts.csv"}
+
+
 def test_missing_not_in_table(table):
     miss = pd.read_csv(MISSING, dtype=str)
     assert list(miss.columns) == ["id", "description", "available_only_in"]

@@ -184,7 +184,7 @@ for c, d in [("MD_F", "mean deployed - retrained loss over doses (primary)"), ("
              ("IL_R1,F", "retrained integrated loss"), ("IL_R2,F", "deployed integrated loss"), ("MD_D", "family D mean difference")]:
     add(f"p7a_{slug(c)}", T7 + "contrasts.csv", f"clf=RF && rep=stft && contrast={c} :: delta|ci95_lo|ci95_hi", "AUROC loss",
         f"Phase 7A {c}: {d}", "registered", 95)
-# hump and growth: every committed value (PROTOCOL_PHASE7A 3.3 item 2, locked shape summaries, no labels). IL = trapezoid mean
+# hump and growth: every committed value (PROTOCOL_PHASE7A 3.3 item 2: descriptive secondary shape summaries, no labels). IL = trapezoid mean
 # of the loss over the intermediate doses 0.1-0.9; L(0) = 0 (Arm A); H = IL - (L(0) + L(1)) / 2; G_R2 = L_R2(0.9) - L_R2(0.1).
 HG = {"H_R1": "retrained hump: IL_R1 - [L_R1(0) + L_R1(1)]/2 (positive = intermediate doses lose more than the endpoint average)",
       "H_R2": "deployed hump: IL_R2 - [L_R2(0) + L_R2(1)]/2",
@@ -195,7 +195,7 @@ for clf, rep in [("RF", "stft"), ("RF", "wpd"), ("SMO", "stft"), ("SMO", "wpd")]
             c = f"{q},{fam}"
             id_ = f"p7a_{slug(c)}" if (clf, rep) == ("RF", "stft") else f"p7a_{clf.lower()}_{rep}_{slug(c)}"
             add(id_, T7 + "contrasts.csv", f"clf={clf} && rep={rep} && contrast={c} :: delta|ci95_lo|ci95_hi", "AUROC loss",
-                f"Phase 7A {clf} {rep} family {fam}, {c}: {d}", "registered", 95)
+                f"Phase 7A {clf} {rep} family {fam}, {c}: {d}", "descriptive", 95)
 add("p7a_MD_F_90", T7 + "contrasts.csv", "clf=RF && rep=stft && contrast=MD_F :: delta|ci90_lo|ci90_hi", "AUROC loss", "Phase 7A MD_F, 90 % CI", "registered", 90)
 
 # ------------------------------------------------------------------ E4 sensitivity and specificity changes
