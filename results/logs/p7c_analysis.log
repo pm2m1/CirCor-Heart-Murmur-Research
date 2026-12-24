@@ -1,0 +1,96 @@
+       gate  passed                                                                                                                                                                                                                                                                                                                                                                                                                                    detail
+     G-LOCK    True                                                                                                                                                                                                                                                                                                                                                                                          configs/protocol_phase7c_lock_a3.sha256 verified
+build_gates    True                                                                                                                                                                                                                                  G-FOLDS: folds sha256 equals the JSON; G1: max abs diff 0, 25 folds; G-A7: 25/25 rebuilt P7A_stft files byte-identical to Phase 7A; G-ELIG, G-SET, G-PF, G-NONEMPTY: 3300952 explicit checks, no failure
+  run_gates    True G-CTRL: both synthetic controls passed (controls.csv); G-BIND: every score table passed bind.check_bound (ID + input SHA-256); G-INPUT: frames_sha256 identical across arms and seeds for every (repeat, patient); G-PERM: max |score diff| 5.07e-07 (tolerance 1e-6), 125 REF jobs x 3 fits; G-REPRO: MPS rerun of REF j1 r0 k0: max |score diff| 0, checksums equal True; resumes: 282 resume lines in results/logs/p7c_run_resumes.log
+     G-CTRL    True                                                                                                                                                                                                                                                                                                                                                                                           positive and negative synthetic controls passed
+     G-KEYS    True                                                                                                                                                                                                                                                                                                                                           16 arms x 5 seeds: 874 patients x 5 repeats, keys/subject/y equal the folds file (0 bad blocks)
+     G-WIDE    True                                                                                                                                                                                                                                                                                                                                                                                                        874 patients, sorted by patient_id
+       G-RF    True                                                                                                                                                                                                                                                                                                                                            26 RF columns: AUROC and 95 % CI vs results/tables/p7/auroc.csv and p6/auroc.csv, max |diff| 0
+  model            arm    auroc  auroc_ci95_lo  auroc_ci95_hi    auprc    brier
+    CNN            REF 0.906711       0.869765       0.937603 0.839143 0.095148
+    CNN     R1_SW_full 0.894091       0.853894       0.927720 0.826828 0.101583
+    CNN       R1_SW_sd 0.906819       0.870342       0.938103 0.838502 0.095998
+    CNN        R1_F050 0.839814       0.800179       0.880252 0.742620 0.130782
+    CNN        R1_G005 0.897152       0.861655       0.928516 0.818308 0.103146
+    CNN             PF 0.778374       0.729982       0.823997 0.632855 0.165077
+    CNN     R2_SW_full 0.154418       0.115343       0.197038 0.125915 0.201649
+    CNN       R2_SW_sd 0.163371       0.124674       0.206190 0.129685 0.199959
+    CNN        R2_F050 0.550742       0.521543       0.579973 0.437440 0.150795
+    CNN        R2_G005 0.895790       0.860239       0.927353 0.818938 0.113225
+    CNN  probe_uniform 0.450606       0.399863       0.498453 0.228370 0.168699
+    CNN probe_perm_SDY 0.163371       0.124674       0.206190 0.129685 0.199959
+    CNN probe_perm_YSD 0.779982       0.733317       0.822367 0.636977 0.582808
+    CNN probe_perm_YDS 0.223116       0.181611       0.269120 0.129852 0.199828
+    CNN probe_perm_DSY 0.280711       0.232887       0.327497 0.142624 0.546785
+    CNN probe_perm_DYS 0.837989       0.798369       0.872875 0.705748 0.118546
+RF stft        RF:R1:A 0.799486       0.756700       0.841317 0.663520 0.111368
+RF stft       RF:R1:PF 0.734697       0.685785       0.782142 0.563585 0.132226
+RF stft     RF:R1:F100 0.791624       0.747005       0.832771 0.650441 0.113451
+RF stft     RF:R2:F100 0.605916       0.563578       0.651174 0.250921 0.170178
+RF stft     RF:R1:D100 0.790129       0.742965       0.830614 0.650117 0.113459
+RF stft     RF:R2:D100 0.596254       0.551319       0.640836 0.243195 0.172264
+RF stft     RF:R1:F050 0.716807       0.676680       0.757175 0.504640 0.137247
+RF stft     RF:R2:F050 0.656102       0.620763       0.692681 0.381253 0.153960
+RF stft      RF:R1:G05 0.726186       0.681598       0.770959 0.528438 0.133163
+RF stft      RF:R2:G05 0.718757       0.673179       0.762814 0.508839 0.150929
+                 group    model                                      contrast     delta   ci95_lo   ci95_hi   ci90_lo   ci90_hi                                                                                 overall
+               primary      CNN                primary: deployed SW_full loss  0.752293  0.685054  0.814649  0.697212  0.805655                                                             loss larger than the margin
+         key secondary      CNN                1 upside: correct - phase-free  0.128337  0.089769  0.165519  0.095801  0.159684                                                             loss larger than the margin
+         key secondary      CNN     2 below phase-free: PF - deployed SW_full  0.623956  0.551592  0.694805  0.563996  0.683276                                                             loss larger than the margin
+         key secondary      CNN                      3 retrained SW_full loss  0.012620  0.004616  0.022066  0.005782  0.020448 positive loss; a loss >= 0.03 is not established; practically equivalent within +/-0.03
+         key secondary      CNN 4 D050 = deployed - retrained loss at p = 0.5  0.289072  0.247820  0.329544  0.255072  0.323350                            deployed loss exceeds retrained loss by more than the margin
+             secondary      CNN                          retrained SW_sd loss -0.000108 -0.002604  0.002155 -0.002194  0.001838                                                                                        
+             secondary      CNN                           deployed SW_sd loss  0.743340  0.675790  0.805598  0.686229  0.797150                                                                                        
+             secondary      CNN                           retrained G005 loss  0.009559  0.001259  0.017808  0.002795  0.016547                                                                                        
+             secondary      CNN                            deployed G005 loss  0.010921  0.003592  0.018255  0.004937  0.017040                                                                                        
+             secondary      CNN    D_G005 = deployed - retrained loss at G005  0.001362 -0.005196  0.008076 -0.004045  0.006839                                                                                        
+               primary       RF                primary: deployed SW_full loss  0.193569  0.133622  0.246531  0.144590  0.237898                                                             loss larger than the margin
+         key secondary       RF                1 upside: correct - phase-free  0.064788  0.014864  0.113273  0.022074  0.105131                                        positive loss; a loss >= 0.03 is not established
+         key secondary       RF     2 below phase-free: PF - deployed SW_full  0.128781  0.074884  0.181167  0.082155  0.172533                                                             loss larger than the margin
+         key secondary       RF                      3 retrained SW_full loss  0.007861 -0.015705  0.029699 -0.011618  0.026423                                                   practically equivalent within +/-0.03
+         key secondary       RF 4 D050 = deployed - retrained loss at p = 0.5  0.060705  0.039479  0.082578  0.043357  0.079384                            deployed loss exceeds retrained loss by more than the margin
+             secondary       RF                          retrained SW_sd loss  0.009357 -0.010752  0.029601 -0.007479  0.027045                                                                                        
+             secondary       RF                           deployed SW_sd loss  0.203231  0.144501  0.256675  0.154779  0.248573                                                                                        
+             secondary       RF                           retrained G005 loss  0.073299  0.041984  0.103950  0.047060  0.099664                                                                                        
+             secondary       RF                            deployed G005 loss  0.080728  0.047008  0.112990  0.052278  0.107924                                                                                        
+             secondary       RF    D_G005 = deployed - retrained loss at G005  0.007429 -0.015044  0.028680 -0.011903  0.025332                                                                                        
+CNN - RF (descriptive) CNN - RF                primary: deployed SW_full loss  0.558724  0.500411  0.618591  0.509618  0.608127                                                                                        
+CNN - RF (descriptive) CNN - RF                1 upside: correct - phase-free  0.063549  0.009030  0.115768  0.016352  0.107715                                                                                        
+CNN - RF (descriptive) CNN - RF     2 below phase-free: PF - deployed SW_full  0.495175  0.429722  0.562500  0.440546  0.554000                                                                                        
+CNN - RF (descriptive) CNN - RF                      3 retrained SW_full loss  0.004759 -0.016996  0.029771 -0.013627  0.025476                                                                                        
+CNN - RF (descriptive) CNN - RF 4 D050 = deployed - retrained loss at p = 0.5  0.228367  0.189764  0.266180  0.195664  0.261394                                                                                        
+CNN - RF (descriptive) CNN - RF                          retrained SW_sd loss -0.009464 -0.029965  0.011076 -0.027140  0.007377                                                                                        
+CNN - RF (descriptive) CNN - RF                           deployed SW_sd loss  0.540109  0.479869  0.600549  0.489192  0.590149                                                                                        
+CNN - RF (descriptive) CNN - RF                           retrained G005 loss -0.063740 -0.092541 -0.033438 -0.088585 -0.038073                                                                                        
+CNN - RF (descriptive) CNN - RF                            deployed G005 loss -0.069807 -0.100675 -0.036469 -0.095614 -0.042117                                                                                        
+CNN - RF (descriptive) CNN - RF    D_G005 = deployed - retrained loss at G005 -0.006067 -0.027765  0.016312 -0.023961  0.012492                                                                                        
+                 probe      CNN      deletion probe loss: REF - probe_uniform  0.456105  0.398706  0.516484  0.407890  0.506449                                                                                        
+                 probe      CNN     deletion probe loss: REF - probe_perm_SDY  0.743340  0.675790  0.805598  0.686229  0.797150                                                                                        
+                 probe      CNN     deletion probe loss: REF - probe_perm_YSD  0.126730  0.087277  0.168211  0.093062  0.159900                                                                                        
+                 probe      CNN     deletion probe loss: REF - probe_perm_YDS  0.683595  0.615640  0.746516  0.627397  0.737838                                                                                        
+                 probe      CNN     deletion probe loss: REF - probe_perm_DSY  0.626001  0.562302  0.690905  0.570546  0.682090                                                                                        
+                 probe      CNN     deletion probe loss: REF - probe_perm_DYS  0.068722  0.042736  0.096864  0.045810  0.091861                                                                                        
+                                 0           1
+model                          CNN          RF
+floor_auroc               0.906711    0.799486
+floor_ci95_lo             0.869765      0.7567
+floor_ci95_hi             0.937603    0.841317
+a_floor                       True        True
+b_deployed_lo95           0.685054    0.133622
+b                             True        True
+c_retrained_ci90_lo       0.005782   -0.011618
+c_retrained_ci90_hi       0.020448    0.026423
+c                             True        True
+d_D050_lo95                0.24782    0.039479
+d                             True        True
+verdict                 REPLICATED  REPLICATED
+pf_minus_deployed         0.623956    0.128781
+pf_minus_deployed_lo95    0.551592    0.074884
+below_pf_claim                True        True
+       arm  fits  best_epoch_median  best_epoch_q1  best_epoch_q3  epochs_run_median  at_cap  fit_seconds_total
+        PF   375               16.0           12.0           23.0               23.0      98           28385.94
+   R1_F050   375               16.0           11.0           21.0               23.0      77           29313.89
+   R1_G005   375               12.0            8.0           15.0               19.0      22           24824.70
+R1_SW_full   375               10.0            6.0           15.0               17.0      11           23503.07
+  R1_SW_sd   375               11.0            8.0           17.0               18.0      26           27403.28
+       REF   375               13.0            8.0           17.0               20.0      42           26949.40

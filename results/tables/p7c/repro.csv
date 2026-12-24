@@ -1,0 +1,3 @@
+device,max_abs_score_diff,thr_spec80_diff,thr_wacc_diff,state_checksums_equal,fit_checksums_equal,files_identical
+mps,0.0,0.0,0.0,True,True,True
+cpu,0.2526585067,0.005779832601547241,0.02201002836227417,False,False,False

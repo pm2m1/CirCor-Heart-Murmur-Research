@@ -1,0 +1,32 @@
+item,value,source
+A3 fit tasks,2250,task_memory.csv
+A3 fit tasks with nonzero exit,0,task_memory.csv
+A3 fit task seconds total,170365.9,task_memory.csv
+A3 fit peak footprint max (GB),4.0,task_memory.csv
+A3 fit peak footprint median (GB),3.43,task_memory.csv
+A3 score tasks,750,task_memory.csv
+A3 score tasks with nonzero exit,0,task_memory.csv
+A3 score task seconds total,17115.2,task_memory.csv
+A3 score peak footprint max (GB),2.51,task_memory.csv
+A3 score peak footprint median (GB),2.13,task_memory.csv
+"A3 swap used at task end, max (GB)",0.0,task_memory.csv
+"A3 available memory at task end, min (GB)",17.24,task_memory.csv
+fits in fits.csv,2250,fits.csv
+distinct fit state checksums,2250,fits.csv
+fits on device mps,2250,fits.csv
+"fit training seconds total (all fits, as recorded at fit time)",160380.3,fits.csv
+fits that reached the 30-epoch cap,276,fits.csv
+"epochs run, total over all fits",45631,fits.csv
+fit seconds per epoch run (total seconds / total epochs),3.51,fits.csv
+"final segment (P7C-A3, resume 4) jobs-done elapsed (s)",23488,p7c_run.log
+final segment start,2026-12-24T05:33:11,p7c_run.log
+final exit line,exit 0,p7c_run.log
+memory-guard lines in run log,0,p7c_run.log
+interruption markers in run log,2,p7c_run.log
+resume markers in run log,4,p7c_run.log
+resume-log lines 'fit reused' (checksum-verified),209,p7c_run_resumes.log
+resume-log lines 'job result' (reused job files),65,p7c_run_resumes.log
+resume-log lines total,282,p7c_run_resumes.log
+prediction rows,349600,results/predictions/p7c_predictions.csv.gz
+prediction file sha256,a946af80505a651d944222a708b7a9205077faea26aaf46c530fa434a49bfa67,results/predictions/p7c_predictions.csv.gz
+checkpoint hash lines,2250,checkpoint_hashes.sha256
