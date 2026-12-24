@@ -13,6 +13,6 @@ contrast                0.8614                    0.2221                    0.01
                                                                CNN RET-cs wall (s), 8 slots 3937.10
                                                             CNN inference wall (s), 8 slots 1050.10
                                              WEKA RET-cs R1 jobs (1 set x 25 folds x 4) + 4  104.00
-          WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs, PF-es) x 25  200.00
-                                                                              WEKA wall (s)   22.44
+                 WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs) x 25  175.00
+                                                                              WEKA wall (s)   20.22
 total CNN + WEKA wall (h); feature build, linear model and analysis are extra (7E: minutes)    1.39

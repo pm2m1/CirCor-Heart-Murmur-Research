@@ -8,6 +8,6 @@ CNN frozen-REF and frozen-PF inference tasks (2 x 125),250.0
 "CNN RET-cs wall (s), 8 slots",3937.1031000000003
 "CNN inference wall (s), 8 slots",1050.1000000000001
 WEKA RET-cs R1 jobs (1 set x 25 folds x 4) + 4,104.0
-"WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs, PF-es) x 25",200.0
-WEKA wall (s),22.436378806841887
-"total CNN + WEKA wall (h); feature build, linear model and analysis are extra (7E: minutes)",1.3915665218907898
+"WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs) x 25",175.0
+WEKA wall (s),20.220066750104298
+"total CNN + WEKA wall (h); feature build, linear model and analysis are extra (7E: minutes)",1.390950879652807

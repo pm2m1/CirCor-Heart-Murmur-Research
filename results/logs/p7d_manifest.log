@@ -1,0 +1,14 @@
+    gate                             file                                                        entry  found  expected   ok
+  G-ZERO            p6_r1_predictions.csv  RF P6A_stft, 874 patients x 5 repeats, with both thresholds   4370      4370 True
+  G-ZERO            p6_r2_predictions.csv  RF P6A_stft, 874 patients x 5 repeats, with both thresholds   4370      4370 True
+  G-ZERO            p7_r1_predictions.csv RF P7PF_stft, 874 patients x 5 repeats, with both thresholds   4370      4370 True
+  G-ZERO           p7c_predictions.csv.gz            CNN REF, 874 x 5 repeats x 5 seeds, input SHA-256  21850     21850 True
+  G-ZERO           p7c_predictions.csv.gz             CNN PF, 874 x 5 repeats x 5 seeds, input SHA-256  21850     21850 True
+  G-ZERO        p7e_e6_predictions.csv.gz                                    linear A, 874 x 5 repeats   4370      4370 True
+  G-ZERO        p7e_e6_predictions.csv.gz                                  contrast A, 874 x 5 repeats   4370      4370 True
+  G-ZERO         checkpoint_hashes.sha256                                             REF state hashes    375       375 True
+  G-ZERO data/interim/p7c/checkpoints/REF                                             checkpoint files    375       375 True
+  G-ZERO         checkpoint_hashes.sha256                                              PF state hashes    375       375 True
+  G-ZERO  data/interim/p7c/checkpoints/PF                                             checkpoint files    375       375 True
+G-LABELS               cincseg_labels.npz        recordings with CinC-seg, expert and validity columns   3007      3007 True
+Phase-7E manifests hold (973 files); 858 further files hashed
