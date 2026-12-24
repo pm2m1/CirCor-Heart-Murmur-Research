@@ -1,5 +1,9 @@
 # P7D1_RESULTS: a real segmenter change on CirCor
 
+> **Read with [P7D1_ADDENDUM.md](P7D1_ADDENDUM.md)**, which corrects wording, two disclosures and nine rounded numbers of this
+> document after the independent audit ([P7D1_AUDIT.md](P7D1_AUDIT.md)). "A real segmenter change harms both models" must
+> always carry the heart-rate and few-patients qualifier given there. The text below is unchanged.
+
 **Governing protocol:** `docs/PROTOCOL_PHASE7D1.md` with amendment P7D1-A1 (`docs/PROTOCOL_PHASE7D1_A1.md`), tag
 `protocol-phase7d1-prereg-a1` (`89d3151`), lock `configs/protocol_phase7d1_lock_a1.sha256`. The original tag and lock are unchanged.
 Run approved and completed on 2026-12-25.
