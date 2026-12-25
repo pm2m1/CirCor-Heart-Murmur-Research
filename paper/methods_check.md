@@ -73,3 +73,5 @@ The IEEE and ACM DOI pages could not be read automatically, so circor, springer 
 | expert-label test: 838 patients with an eligible recording in every repeat | 7D1:114-117 |
 | 97.5 % CIs for the phase-free comparisons in the replacement-segmenter experiment | 7D1:131 |
 | fixed threshold for the RF and CNN only | `docs/PROTOCOL_V5_PREREG.md:105-110`, 7C:166-167 |
+
+`methods.tex` was shortened on 2026-12-25; the removed details are in `paper/methods_details.md`. The facts and sources above still apply.
