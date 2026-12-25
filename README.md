@@ -10,6 +10,12 @@ Working title: *Physiology-Aligned Multiresolution Analysis for Patient-Independ
 A Comparative Study of Wavelet and Fourier Features*.
 Every number in `docs/` comes from a script in this repo run on the real CirCor files.
 
+## Licence
+My code in this repository is Copyright (C) 2026 Parth Mishra and licensed under the GNU General Public License, version 3 or (at
+your option) any later version (GPL-3.0-or-later, see `LICENSE`). It comes with no warranty.
+Third-party and derived files keep their own licences and notices: see `THIRD_PARTY.md`.
+The datasets, data derived from them and the literature material in `references/` are **not** covered by my licence.
+
 ## What is here
 ```
 configs/      protocol.json (LOCKED), folds_patient_level.csv (+sha256), PROTOCOL copy
