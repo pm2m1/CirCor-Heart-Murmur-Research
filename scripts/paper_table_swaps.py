@@ -48,7 +48,7 @@ def build():
          r"\begin{table*}[t]", r"\centering",
          r"\caption{AUROC with original labels, and AUROC loss (95\% CI) after the phase labels were exchanged. A loss is the AUROC with "
          r"original labels minus the AUROC with exchanged labels. $^{e}$ exploratory; $^{a}$ computed after the results were known.}",
-         r"\label{tab:swaps}", r"\begin{tabular}{lccc}", r"\hline",
+         r"\label{tab:swaps}", r"\vspace{4mm}", "", r"\begin{tabular}{lccc}", r"\hline",
          r"Model & AUROC, original labels & Loss, retrained & Loss, not retrained \\", r"\hline"]
     for name, rows in GROUPS:
         L.append(rf"\multicolumn{{4}}{{l}}{{\textit{{{name}}}}} \\")

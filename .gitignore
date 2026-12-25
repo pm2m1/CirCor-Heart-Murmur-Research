@@ -10,3 +10,13 @@ tools/build/
 .venv-scat/
 data/external/
 .venv-deep/
+# CinC template (downloaded by paper/get_cinc_template.sh) and LaTeX output
+paper/cinc.cls
+paper/cinc.bst
+paper/balance.sty
+paper/main.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
