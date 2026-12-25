@@ -22,3 +22,11 @@ Notes on the current wording:
   agreement; the phase-free comparisons; the influential patients; sensitivity and specificity; expert labels.
 - **Discussion:** the reversal of the CNN and the logistic regression ("appear to" is the right strength); "does not require a deep
   network"; "modest"; "few recordings were mostly exchanged"; missed murmurs; CinC 2016 confounding; "unresolved".
+
+## Added on 2026-12-25
+
+- **Discussion, contrast alone 0.86:** correct (0.861 [0.822, 0.897], `auc_contrast_correct`, exploratory). It is the mean over the 32
+  log-mel bands of systole minus diastole, with nothing fitted.
+- **Abstract:** AUROC defined; pairs are RF then CNN. "0.01 with retraining" holds for both models (0.008 and 0.013).
+- **Table 1:** * marks the values whose status is "computed after results"; the logistic regression is labelled exploratory.
+- **Acknowledgements:** the statement that the author reviewed the work is the author's own; it was not checked here.

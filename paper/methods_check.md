@@ -75,3 +75,11 @@ The IEEE and ACM DOI pages could not be read automatically, so circor, springer 
 | fixed threshold for the RF and CNN only | `docs/PROTOCOL_V5_PREREG.md:105-110`, 7C:166-167 |
 
 `methods.tex` was shortened on 2026-12-25; the removed details are in `paper/methods_details.md`. The facts and sources above still apply.
+
+Statements added on 2026-12-25:
+
+| statement | source |
+|---|---|
+| Patient heart rate from the median cycle length in the original segmenter's labels | `docs/PROTOCOL_PHASE7E.md:141` (60 / median over the patient's test rows of the median complete-cycle length), `scripts/p7e_00_design.py:181`; used by `scripts/p7d_analyze.py:73-74` |
+| Exchanging only systole and diastole reorders the inputs of the CNN and the logistic regression | CNN: `docs/PROTOCOL_PHASE7C.md:178, 269`, `src/ec418/deep/model.py` (one pooled block per phase). Logistic regression: 32 band means per phase, L2 penalty (`scripts/p7e_e6.py`). Not true of the RF, whose features treat the two phases differently (`src/ec418/features/extract.py:59-64`) |
+| Dated amendments are recorded with the protocols | "Amendments" sections of `docs/PROTOCOL_*.md`; `docs/PROTOCOL_PHASE7E_A1.md`, `docs/PROTOCOL_PHASE7D1_A1.md` |

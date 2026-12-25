@@ -55,7 +55,7 @@ RESULTS_OTHER = [r"a shift of 5\%", r"up to a 5\% shift", r"from a 10\% shift fo
                  r"no match within 150\,ms", r"exceed 0.03", r"above 125\,bpm", "by 7 to 10 percentage points"]
 ABSTRACT = [
     (r"In {} patients of the CirCor DigiScope dataset ({} with a murmur)", ["flow_04|v|0", "flow_05|v|0"]),
-    (r"AUROC was {} (RF) and {} (CNN), against {} and {} without phases",
+    (r"(AUROC) was {} (RF) and {} (CNN), against {} and {} without phases",
      [f"{i}|v|2" for i in ("auc_rf_correct", "auc_cnn_correct", "auc_rf_pf", "auc_cnn_pf")]),
     (r"cost {} and {} without retraining, but {} with retraining",
      ["p7a_F_L_R2_1.0|v|2", "loss_cnn_deployed_sw_full_loss|v|2", "p7a_F_L_R1_1.0|v|2"]),
@@ -64,7 +64,8 @@ ABSTRACT = [
      est("p7d_hr_above_loss_RF") + est("p7d_hr_above_loss_CNN") + ["p7d_hr_above_present|v|0"]),
 ]
 ABSTRACT_OTHER = ["S1 with S2", r"125\,bpm"]
-DISCUSSION = [(r"above 125\,bpm rests on {} patients", ["p7d_hr_above_present|v|0"])]
+DISCUSSION = [(r"this contrast alone gave an AUROC of {}", ["auc_contrast_correct|v|2"]),
+              (r"above 125\,bpm rests on {} patients", ["p7d_hr_above_present|v|0"])]
 
 
 def check(text, claims, other):

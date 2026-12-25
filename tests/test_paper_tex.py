@@ -23,7 +23,7 @@ def test_rounding_and_missing():
     assert T.fmt("0.0005") == "0.001" and T.fmt("-0.0125") == "$-$0.013" and T.fmt("-0.0001") == "0.000"
     assert T.fmt("0.23449999") == "0.234"                    # rounded once, not via 0.2345
     assert T.cell({}, "no_such_id") == "not available"
-    assert T.mark("registered") == "" and T.mark("computed after results, exploratory") == "$^{e,a}$"
+    assert T.mark("registered") == T.mark("exploratory") == "" and T.mark("computed after results, exploratory") == r"\rlap{*}"
 
 
 def test_methods_and_references():
