@@ -7,6 +7,10 @@ Sources for every item: `paper/methods_check.md`.
   two band-power ratios, envelope periodicity, kurtosis, clipping and segmenter confidence (`src/ec418/segmentation/spans.py:3-11`).
 - In each recording the highest-scoring windows were kept. The share kept (about 55 %) is the annotated share in the training folds.
 
+## S2 and the CNN
+- Frames labelled S2 were not pooled by either model, but S2 audio could reach the CNN through its 128 ms receptive field
+  (`docs/PROTOCOL_PHASE7C.md:94-96, 110`).
+
 ## Averaging
 - **Order:** each patient's scores were averaged over the five repeats first. For the RF, one AUROC was computed from these averages.
 - **CNN score:** the mean of three networks, one per inner fold. One AUROC was computed per training seed, and the five AUROCs were averaged.

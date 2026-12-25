@@ -37,9 +37,9 @@ RESULTS = [
     (r"{} remained for the RF and {} for the CNN", ["loss_rf_retrained_F050", "x_cnn_loss_R1_F050"]),
     (r"cost the RF {} ({} to {}) and the CNN {} ({} to {})", est("e5_loss_rf_G05") + est("e5_loss_cnn_G05")),
     (r"the RF lost {} ({} to {}) more", est("e5_primary_95")),
-    (r"different labels to {}\% of frames", ["p7d_agree_column_disagreement_mean|v|0|100"]),
-    (r"differed in only {}\%", ["p7d_agree_column_disagreement_median|v|0|100"]),
-    (r"Systole and diastole were exchanged in {}\% of frames", ["p7d_agree_sys_dia_swap_mean|v|1|100"]),
+    (r"disagreed on {}\% of frames on ", ["p7d_agree_column_disagreement_mean|v|0|100"]),
+    (r"average, {}\% in the median recording", ["p7d_agree_column_disagreement_median|v|0|100"]),
+    (r"Systole and diastole were exchanged in {}\% of frames on average", ["p7d_agree_sys_dia_swap_mean|v|1|100"]),
     (r"in only {}\% of recordings", ["p7d_agree_share_rows_majority_swapped|v|1|100"]),
     (r"by {} (97.5\% CI {} to {}) for the RF and {} ({} to {}) for the CNN", est("p7d_loss_RF") + est("p7d_loss_CNN")),
     (r"larger in the {} patients", ["p7d_hr_above_patients|v|0"]),
@@ -47,7 +47,7 @@ RESULTS = [
     (r"In the {} patients up to 125\,bpm they were {} ({} to {}) and {} ({} to {})",
      ["p7d_hr_within_patients|v|0"] + est("p7d_hr_within_loss_RF") + est("p7d_hr_within_loss_CNN")),
     (r"only {} of its patients had a murmur", ["p7d_hr_above_present|v|0"]),
-    (r"AUROC was {} for the RF and {} for the CNN. With", ["p7d_auc_RF_RETcs", "p7d_auc_CNN_RETcs"]),
+    (r"AUROC was {} for the RF and {} for the CNN, with no loss shown", ["p7d_auc_RF_RETcs", "p7d_auc_CNN_RETcs"]),
     (r"in the {} patients who had them", ["p7d_expert_set_patients_every_repeat|v|0"]),
 ]
 # numbers that are settings or words, or that are checked in test_statements
@@ -115,7 +115,7 @@ def test_statements():
     # both CIs up to 125 bpm include 0; no expert-label loss shown
     for m in ("RF", "CNN"):
         assert f(f"p7d_hr_within_loss_{m}", "l") < 0 < f(f"p7d_hr_within_loss_{m}", "h")
-        assert f(f"p7d_expert_loss_{m}", "l") < 0
+        assert f(f"p7d_expert_loss_{m}", "l") < 0 and f(f"p7d_ret_loss_{m}", "l") < 0  # no loss shown
         assert 0 < f(f"p7d_loss_{m}", "l") < 0.03 < f(f"p7d_loss_{m}_95", "h")
     # leaving out one (RF) or two (CNN) patients above 125 bpm makes the CI include 0
     assert f("p7d_audit_above_drop1_RF", "l") < 0 < f("p7d_audit_above_drop1_RF", "h")
