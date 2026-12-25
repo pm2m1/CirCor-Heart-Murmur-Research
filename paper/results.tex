@@ -1,0 +1,23 @@
+% Results, first draft. Every number must be verified against results/paper/paper_numbers.csv.
+
+\section{Results}
+
+\subsection{Original labels}
+With the original labels, AUROC was 0.799 (95\% CI 0.757 to 0.841) for the RF and 0.907 (0.870 to 0.938) for the CNN. This was 0.065 (0.015 to 0.113) and 0.128 (0.090 to 0.166) higher than the matched phase-free models. The exploratory logistic regression reached 0.902, and no difference from the CNN was shown (0.004, $-0.012$ to 0.020).
+
+\subsection{Exchanged labels}
+Exchanging the labels in every recording cost little if the classifier was retrained, but much more if it was not (Table~\ref{tab:swaps}). Without retraining, both models fell below their phase-free counterparts, by 0.129 (0.075 to 0.181) for the RF and 0.624 (0.552 to 0.695) for the CNN. The CNN's AUROC was 0.154, so it ranked patients with and without murmurs largely in reverse. The logistic regression did the same.
+
+Consistency also mattered during training. When a random half of the recordings had exchanged labels, retraining no longer recovered the loss, which was 0.083 for the RF and 0.067 for the CNN.
+
+\subsection{Shifted labels}
+Small timing errors affected the two models differently (Fig.~\ref{fig:shift}). A shift of 5\% of the cardiac cycle cost the RF 0.081 (0.047 to 0.113) and the CNN 0.011 (0.004 to 0.018) without retraining. At 10\%, the RF lost 0.099 (0.058 to 0.141) more than the CNN. From 30\% onwards the CNN and the logistic regression ranked patients in reverse, whereas the RF stayed above chance.
+
+\subsection{Replacement segmenter}
+The two segmenters gave different labels to 22\% of frames on average, but the median recording differed in only 6\%. In 20\% of heartbeat onsets there was no match within 150\,ms. Where onsets matched, the median timing difference was 0\,ms. More than half of the systolic and diastolic frames were exchanged in only 1.9\% of recordings. The usual problem was therefore a lost heartbeat rhythm in some recordings, not a shift or an exchange.
+
+Without retraining, the replacement segmenter reduced AUROC by 0.045 (97.5\% CI 0.008 to 0.079) for the RF and 0.027 (0.002 to 0.051) for the CNN (Fig.~\ref{fig:real}). Neither loss was shown to exceed 0.03, and neither met our criterion for equivalence. The CNN remained above its phase-free counterpart; for the RF this was not established.
+
+Most of the loss came from patients with heart rates above 125\,bpm, the limit of the replacement segmenter. In these 138 patients the loss was 0.175 for the RF and 0.155 for the CNN. In the 736 patients up to 125\,bpm it was 0.025 and 0.009, and both CIs included zero. The estimate for the faster group is fragile: it includes only 24 patients with a murmur, and a check made afterwards showed that three of them carried about half of the loss.
+
+At the fixed thresholds, sensitivity fell by 7 to 10 percentage points in both models, with no change in specificity shown. After retraining on the new labels, the CNN reached 0.915. With expert labels in place of the segmenter's, in the 838 patients who had them, there was no evidence of a loss in either model.
