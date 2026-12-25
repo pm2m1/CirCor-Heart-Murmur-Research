@@ -8,7 +8,8 @@ fig_real_segmenter: Phase 7D-1 AUROC loss (original - new labels, 95 % CI) for R
                    registered 97.5 % CI is in the text), heart rate <= 125 bpm and > 125 bpm (A1 secondary), and the expert
                    labels (another support: 838 patients). n = patients with a murmur. Caption must carry the heart-rate and
                    few-patients qualifier of docs/P7D1_ADDENDUM.md section 1.
-Width 3.35 in (one CinC column). Outputs: results/paper/fig_*.pdf and .png (PDF without creation date).
+fig_shift_curves and fig_real_segmenter are drawn at the CinC column width (232.957 TeX pt), so that no text is scaled in the paper;
+all their text is 9 pt. fig_swap_losses (3.35 in) is not in the paper. Outputs: results/paper/fig_*.pdf and .png (PDF without creation date).
 usage: .venv/bin/python scripts/paper_figures.py
 """
 import csv
@@ -20,9 +21,14 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 OUT = "results/paper"
 W = 3.35
+WC = 232.957 / 72.27  # \columnwidth of cinc.cls, inches
+FS = 9
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.2,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "lines.linewidth": 1.2,
                      "pdf.fonttype": 42, "font.family": "DejaVu Sans", "svg.hashsalt": "paper"})
+BASE = dict(plt.rcParams)
+PAPER = {"font.size": FS, "axes.labelsize": FS, "xtick.labelsize": FS, "ytick.labelsize": FS, "legend.fontsize": FS,
+         "font.family": "STIXGeneral", "mathtext.fontset": "stix"}
 # Okabe-Ito (colour-blind safe); every model also has its own marker
 COL = {"RF": "#E69F00", "CNN": "#0072B2", "linear": "#009E73"}
 MRK = {"RF": "o", "CNN": "s", "linear": "^"}
@@ -48,7 +54,7 @@ def save(fig, name):
 
 # ------------------------------------------------------------------ figure 1
 LEV = [("G02", "0_02"), ("G05", "0_05"), ("G10", "0_1"), ("G20", "0_2"), ("G30", "0_3"), ("G40", "0_4"), ("G50", "0_5")]
-FLAB = ["0.02", "0.05", "0.1", "0.2", "0.3", "0.4", "0.5"]
+FLAB = ["", "0.05", "0.1", "0.2", "0.3", "0.4", "0.5"]
 CORRECT = {"RF": "auc_rf_correct", "CNN": "auc_cnn_correct", "linear": "auc_linear_correct"}
 
 
@@ -62,14 +68,15 @@ def dep_id(m, lev):
 
 xs = [0.0] + [g(f"realised_ms_{a}")[0] for a, _ in LEV]
 
-fig, ax = plt.subplots(figsize=(W, 2.55))
+plt.rcParams.update(PAPER)
+fig, ax = plt.subplots(figsize=(WC, 3.1))
 ax.axhline(0.5, color="#888888", lw=0.6, ls=":", zorder=0)
-ax.text(286, 0.505, "chance", fontsize=5.8, color="#666666", ha="right", va="bottom")
+ax.text(286, 0.505, "chance", color="#666666", ha="right", va="bottom")
 for m in ["RF", "CNN"]:
     pf = g(f"auc_{m.lower()}_pf")[0]
     ax.axhline(pf, color=COL[m], lw=0.9, ls=(0, (4, 2)), zorder=1)
-ax.text(286, g("auc_cnn_pf")[0] + 0.008, "CNN phase-free", fontsize=5.8, color=COL["CNN"], ha="right", va="bottom")
-ax.text(286, g("auc_rf_pf")[0] - 0.012, "RF phase-free", fontsize=5.8, color="#9A6A00", ha="right", va="top")
+ax.text(286, g("auc_cnn_pf")[0] + 0.006, "CNN phase-free", color=COL["CNN"], ha="right", va="bottom")
+ax.text(212, g("auc_rf_pf")[0] - 0.008, "RF phase-free", color="#9A6A00", ha="right", va="top")
 for m in ["RF", "CNN", "linear"]:
     pts = [g(CORRECT[m])] + [g(dep_id(m, lev)) for _, lev in LEV]
     y = [p[0] for p in pts]
@@ -82,14 +89,15 @@ ax.set_ylabel("AUROC, not retrained")
 ax.spines[["right"]].set_visible(False)
 top = ax.secondary_xaxis("top")
 top.set_xticks(xs[1:])
-top.set_xticklabels(FLAB, fontsize=5.6)
+top.set_xticklabels(FLAB)  # the tick at 0.02 has no label: no room at 9 pt
 top.tick_params(length=2, pad=1)
-top.set_xlabel("Shift (fraction of cardiac cycle)", fontsize=6.2, labelpad=2)
+top.set_xlabel("Shift (fraction of cardiac cycle)", labelpad=3)
 ax.legend(loc="lower left", frameon=False, handlelength=1.6, borderaxespad=0.2, labelspacing=0.25)
 fig.tight_layout(pad=0.3)
 save(fig, "fig_shift_curves")
 
 # ------------------------------------------------------------------ figure 2
+plt.rcParams.update({k: BASE[k] for k in PAPER})
 SW = [("SW_sd", "sw_sd"), ("SW_full", "sw_full"), ("F p=0.5", "F050")]
 RCOL = {"retrained": "#7F7F7F", "deployed": "#D55E00"}
 RMRK = {"retrained": "o", "deployed": "s"}
@@ -120,10 +128,11 @@ save(fig, "fig_swap_losses")
 # ------------------------------------------------------------------ figure 3
 GRP = [("All\npatients", "p7d_cs_set_present", "p7d_loss_{m}_95"), ("Up to\n125 bpm", "p7d_hr_within_present", "p7d_hr_within_loss_{m}"),
        ("Above\n125 bpm", "p7d_hr_above_present", "p7d_hr_above_loss_{m}"), ("Expert\nlabels", "p7d_expert_set_present", "p7d_expert_loss_{m}")]
-fig, ax = plt.subplots(figsize=(W, 2.15))
+plt.rcParams.update(PAPER)
+fig, ax = plt.subplots(figsize=(WC, 2.9))
 ax.axhline(0, color="#888888", lw=0.6, zorder=0)
 ax.axhline(0.03, color="#888888", lw=0.6, ls=(0, (3, 2)), zorder=0)
-ax.text(3.62, 0.033, "margin 0.03", fontsize=5.6, color="#666666", ha="right", va="bottom")
+ax.text(3.62, 0.033, "margin 0.03", color="#666666", ha="right", va="bottom")
 ax.axvline(2.5, color="#BBBBBB", lw=0.6, zorder=0)
 for j, (lab, n_id, l_id) in enumerate(GRP):
     for k, m in enumerate(["RF", "CNN"]):
@@ -133,11 +142,11 @@ for j, (lab, n_id, l_id) in enumerate(GRP):
 ax.set_xticks(range(len(GRP)))
 ax.set_xticklabels([f"{lab}\n(n = {int(g(n_id)[0])})" for lab, n_id, _ in GRP])
 ax.set_xlim(-0.55, 3.65)
-ax.set_ylim(-0.07, 0.37)
+ax.set_ylim(-0.07, 0.45)
 ax.set_ylabel("AUROC loss")
-ax.text(-0.5, 0.36, "95 % CI; n = patients with murmur", fontsize=5.6, color="#666666", ha="left", va="top")
+ax.text(-0.5, 0.445, "95% CI; n = patients with a murmur", color="#666666", ha="left", va="top")
 ax.spines[["top", "right"]].set_visible(False)
-ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.93), frameon=False, handlelength=1.0, borderaxespad=0.1, labelspacing=0.25)
+ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.92), frameon=False, handlelength=1.0, borderaxespad=0.1, labelspacing=0.25)
 fig.tight_layout(pad=0.3)
 save(fig, "fig_real_segmenter")
 print("figures -> results/paper/fig_shift_curves.{pdf,png}, fig_swap_losses.{pdf,png}, fig_real_segmenter.{pdf,png}")
