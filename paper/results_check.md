@@ -29,4 +29,4 @@ Notes on the current wording:
   log-mel bands of systole minus diastole, with nothing fitted.
 - **Abstract:** AUROC defined; pairs are RF then CNN. "0.01 with retraining" holds for both models (0.008 and 0.013).
 - **Table 1:** * marks the values whose status is "computed after results"; the logistic regression is labelled exploratory.
-- **Acknowledgements:** the statement that the author reviewed the work is the author's own; it was not checked here.
+- **Acknowledgements:** the text is the author's own wording. What it says about the author's part was not checked here.

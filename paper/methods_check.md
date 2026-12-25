@@ -59,8 +59,8 @@ Draft line = line in the original draft. Verdict on the draft's text; correction
 |---|---|---|---|
 | circor | title, authors, 26(6):2524-2535, 2022 | PubMed 34932490 | verified |
 | springer | title, authors; no volume or pages | PubMed 26340769: 63(4):822-832, 2016 | verified |
-| weka | title without subtitle, authors, 11(1):10-18, 2009 | none (ACM page blocks automated reading) | **subtitle "An Update" not verified** |
-| cinc2016 | title, authors, 37(12):2181-2213, 2016 | PubMed 27869105, IOP page | verified; **surnames "Juan" / "Roig" may be "Abad Juan" / "Millet Roig"** |
+| weka | title without subtitle, authors, 11(1):10-18, 2009 | none (ACM page blocks automated reading) | subtitle "An Update" kept by the author's decision (2026-12-25); not verified here |
+| cinc2016 | title, authors, 37(12):2181-2213, 2016 | PubMed 27869105, IOP page | verified; names kept as in the DOI record (Crossref, all 24 compared on 2026-12-25), by the author's decision |
 
 The IEEE and ACM DOI pages could not be read automatically, so circor, springer and weka were checked against records, not the pages.
 
