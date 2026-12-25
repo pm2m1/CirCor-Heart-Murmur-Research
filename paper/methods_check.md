@@ -63,3 +63,13 @@ Draft line = line in the original draft. Verdict on the draft's text; correction
 | cinc2016 | title, authors, 37(12):2181-2213, 2016 | PubMed 27869105, IOP page | verified; **surnames "Juan" / "Roig" may be "Abad Juan" / "Millet Roig"** |
 
 The IEEE and ACM DOI pages could not be read automatically, so circor, springer and weka were checked against records, not the pages.
+
+## Sentences added on 2026-12-25
+
+| statement | source |
+|---|---|
+| systole/diastole-only exchange | `src/ec418/features/phase_shift_p6.py:24-25, 61-69` |
+| the mixed version exchanges all phases, p = 0.5 | `src/ec418/features/convention_mix_p7.py:36-38`, 7C:179 |
+| expert-label test: 838 patients with an eligible recording in every repeat | 7D1:114-117 |
+| 97.5 % CIs for the phase-free comparisons in the replacement-segmenter experiment | 7D1:131 |
+| fixed threshold for the RF and CNN only | `docs/PROTOCOL_V5_PREREG.md:105-110`, 7C:166-167 |
