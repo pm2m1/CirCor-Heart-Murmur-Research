@@ -1,0 +1,6 @@
+\section{Introduction}
+Most murmurs are confined to one part of the heartbeat, so many classifiers first divide a recording into S1, systole, S2 and diastole, and then measure the sound within each phase. The phase labels usually come from an automatic segmenter \cite{springer}. If that segmenter is later updated or replaced, the classifier receives inputs that were measured in a different way.
+
+In clinical prediction, a constant measurement error need not reduce discrimination \cite{pajouheshnia}, but a difference in how predictors are measured between development and use can make a model unreliable \cite{luijken}. In heart sounds, simulated segmentation errors have been shown to reduce the performance of random forests and support vector machines \cite{oliveira}. To our knowledge, the difference between errors that a classifier was trained with and errors that appear only in use has not been measured for heart sounds.
+
+We asked three questions. How much does a murmur classifier lose when the phase labels change, with and without retraining? How large a timing error can it tolerate? And does replacing the segmenter with a real one, trained on other data, cause a loss?

@@ -17,17 +17,10 @@ National Institute of Technology Warangal, Warangal, India}
 \maketitle
 
 \begin{abstract}
-Aims: Many murmur classifiers measure sound energy within cardiac phases found by an automatic segmenter. We measured what happens when the segmenter's labels differ between training and use.
-
-Methods: We used 3,007 recordings from 874 patients (179 with murmur) in the CirCor DigiScope dataset, with repeated cross-validation grouped by subject. A random forest (RF) and a convolutional network that averages features within each phase (CNN) were compared with matched phase-free models. With the audio unchanged, we (1) exchanged S1 with S2 and systole with diastole, or shifted the labels in time, and (2) replaced the segmenter with one of the same design trained on the PhysioNet/CinC 2016 dataset. Analyses were fixed in advance; the influence of single patients was checked afterwards.
-
-Results: With the original labels, AUROC was 0.80 (RF) and 0.91 (CNN), against 0.73 and 0.78 without phase information. After the simulated exchange, models that were not retrained lost 0.19 and 0.75, and the CNN ranked patients in reverse; after retraining, estimated losses were 0.008 and 0.013. The replacement segmenter caused smaller losses: 0.045 (97.5\% CI 0.008--0.079) for the RF and 0.027 (0.002--0.051) for the CNN. At heart rates up to 125 bpm, the upper limit of its search, set from its training data, no loss was shown (0.025 and 0.009). Above that limit, losses were 0.175 and 0.155, but this group had only 24 patients with murmur and a few of them drove the result.
-
-Conclusion: In this dataset, phase-based classifiers depended on the labelling used in training. A change of convention could reverse predictions, whereas a real change of segmenter caused a modest loss, seen mainly outside that segmenter's heart-rate range. Segmenter and classifier should be validated together, including at the heart rates expected in use.
+\input{abstract}
 \end{abstract}
 
-\section{Introduction}
-[PLACEHOLDER: Introduction]
+\input{introduction}
 
 \input{methods}
 
@@ -49,8 +42,7 @@ Conclusion: In this dataset, phase-based classifiers depended on the labelling u
 \label{fig:real}
 \end{figure}
 
-\section{Discussion}
-[PLACEHOLDER: Discussion]
+\input{discussion}
 
 \bibliography{refs}
 

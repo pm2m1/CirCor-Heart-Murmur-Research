@@ -1,4 +1,4 @@
-"""Every number in paper/results.tex and in the abstract of paper/main.tex equals paper_numbers.csv, rounded once from full precision."""
+"""Every number in paper/results.tex, abstract.tex and discussion.tex equals paper_numbers.csv, rounded once from full precision."""
 import csv
 import os
 import re
@@ -33,34 +33,37 @@ RESULTS = [
      ["auc_linear_correct"] + est("diff_linear_minus_cnn_ref", "-1")),
     (r"by {} ({} to {}) for the RF and {} ({} to {}) for the CNN. The CNN's AUROC was {}",
      est("dep_minuspf_RF_r2_swfull", "-1") + est("dep_minuspf_CNN_r2_swfull", "-1") + ["auc_cnn_R2_SWfull"]),
-    (r"which was {} for the RF and {} for the CNN", ["loss_rf_retrained_F050", "x_cnn_loss_R1_F050"]),
+    (r"did the same ({})", ["dep_auc_linear_r2_swfull"]),
+    (r"{} remained for the RF and {} for the CNN", ["loss_rf_retrained_F050", "x_cnn_loss_R1_F050"]),
     (r"cost the RF {} ({} to {}) and the CNN {} ({} to {})", est("e5_loss_rf_G05") + est("e5_loss_cnn_G05")),
     (r"the RF lost {} ({} to {}) more", est("e5_primary_95")),
+    (r"({} at 30\%, {} to {})", est("dep_auc_RF_r2_g_f_0_3")),
     (r"different labels to {}\% of frames", ["p7d_agree_column_disagreement_mean|v|0|100"]),
     (r"differed in only {}\%", ["p7d_agree_column_disagreement_median|v|0|100"]),
     (r"In {}\% of heartbeat onsets there was no match within 150\,ms", ["p7d_agree_unmatched_150ms|v|0|100"]),
     (r"in only {}\% of recordings", ["p7d_agree_share_rows_majority_swapped|v|1|100"]),
     (r"by {} (97.5\% CI {} to {}) for the RF and {} ({} to {}) for the CNN", est("p7d_loss_RF") + est("p7d_loss_CNN")),
-    (r"In these {} patients the loss was {} for the RF and {} for the CNN",
-     ["p7d_hr_above_patients|v|0", "p7d_hr_above_loss_RF", "p7d_hr_above_loss_CNN"]),
-    (r"In the {} patients up to 125\,bpm it was {} and {}", ["p7d_hr_within_patients|v|0", "p7d_hr_within_loss_RF", "p7d_hr_within_loss_CNN"]),
+    (r"larger in the {} patients", ["p7d_hr_above_patients|v|0"]),
+    (r"{} (95\% CI {} to {}) for the RF and {} ({} to {}) for the CNN.", est("p7d_hr_above_loss_RF") + est("p7d_hr_above_loss_CNN")),
+    (r"In the {} patients up to 125\,bpm they were {} ({} to {}) and {} ({} to {})",
+     ["p7d_hr_within_patients|v|0"] + est("p7d_hr_within_loss_RF") + est("p7d_hr_within_loss_CNN")),
     (r"only {} patients with a murmur", ["p7d_hr_above_present|v|0"]),
-    (r"the CNN reached {}", ["p7d_auc_CNN_RETcs"]),
+    (r"AUROC was {} for the RF and {} for the CNN. With", ["p7d_auc_RF_RETcs", "p7d_auc_CNN_RETcs"]),
     (r"in the {} patients who had them", ["p7d_expert_set_patients_every_repeat|v|0"]),
 ]
 # numbers that are settings or words, or that are checked in test_statements
-RESULTS_OTHER = [r"A shift of 5\%", r"At 10\%", r"From 30\%", r"was 0\,ms", r"exceed 0.03", r"above 125\,bpm", "by 7 to 10 percentage points"]
+RESULTS_OTHER = [r"a shift of 5\%", r"At 10\%", r"From 30\%", r"was 0\,ms", r"exceed 0.03", r"above 125\,bpm", "by 7 to 10 percentage points"]
 ABSTRACT = [
-    (r"{} recordings from {} patients ({} with murmur)", ["flow_08|v|0", "flow_04|v|0", "flow_05|v|0"]),
-    (r"AUROC was {} (RF) and {} (CNN), against {} and {}", [f"{i}|v|2" for i in ("auc_rf_correct", "auc_cnn_correct", "auc_rf_pf", "auc_cnn_pf")]),
-    (r"not retrained lost {} and {}", ["p7a_F_L_R2_1.0|v|2", "loss_cnn_deployed_sw_full_loss|v|2"]),
-    (r"estimated losses were {} and {}", ["p7a_F_L_R1_1.0", "loss_cnn_retrained_sw_full_loss"]),
-    (r"{} (97.5\% CI {}--{}) for the RF and {} ({}--{}) for the CNN", est("p7d_loss_RF") + est("p7d_loss_CNN")),
-    (r"no loss was shown ({} and {})", ["p7d_hr_within_loss_RF", "p7d_hr_within_loss_CNN"]),
-    (r"losses were {} and {}, but this group had only {} patients",
+    (r"In {} patients of the CirCor DigiScope dataset ({} with a murmur)", ["flow_04|v|0", "flow_05|v|0"]),
+    (r"AUROC was {} (RF) and {} (CNN)", ["auc_rf_correct|v|2", "auc_cnn_correct|v|2"]),
+    (r"cost {} and {} without retraining, but {} with retraining",
+     ["p7a_F_L_R2_1.0|v|2", "loss_cnn_deployed_sw_full_loss|v|2", "p7a_F_L_R1_1.0|v|2"]),
+    (r"cost {} (97.5\% CI {} to {}) and {} ({} to {})", est("p7d_loss_RF") + est("p7d_loss_CNN")),
+    (r"losses were {} and {}, but this estimate rests on {} patients",
      ["p7d_hr_above_loss_RF", "p7d_hr_above_loss_CNN", "p7d_hr_above_present|v|0"]),
 ]
-ABSTRACT_OTHER = ["S1 with S2", "(1)", "(2)", "CinC 2016", "125 bpm"]
+ABSTRACT_OTHER = ["S1 with S2", r"125\,bpm"]
+DISCUSSION = [(r"above 125\,bpm rests on {} patients", ["p7d_hr_above_present|v|0"])]
 
 
 def check(text, claims, other):
@@ -81,9 +84,10 @@ def test_results_numbers():
     check(open(os.path.join(ROOT, "paper/results.tex")).read(), RESULTS, RESULTS_OTHER)
 
 
-def test_abstract_numbers():
-    t = open(os.path.join(ROOT, "paper/main.tex")).read()
-    check(t.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0], ABSTRACT, ABSTRACT_OTHER)
+def test_abstract_and_discussion_numbers():
+    check(open(os.path.join(ROOT, "paper/abstract.tex")).read(), ABSTRACT, ABSTRACT_OTHER)
+    assert fmt("loss_cnn_retrained_sw_full_loss|v|2") == fmt("p7a_F_L_R1_1.0|v|2")  # "0.01 with retraining" holds for both models
+    check(open(os.path.join(ROOT, "paper/discussion.tex")).read(), DISCUSSION, ["CinC 2016"])
 
 
 def test_statements():
@@ -98,11 +102,13 @@ def test_statements():
     # from 30 %: CNN and linear below 0.5, RF above 0.5
     for s in ("0_3", "0_4", "0_5"):
         assert f(f"dep_auc_CNN_r2_g_f_{s}_e5", "h") < 0.5 and f(f"dep_auc_linear_r2_g_f_{s}", "h") < 0.5 < f(f"dep_auc_RF_r2_g_f_{s}", "l")
-    # both CIs up to 125 bpm include 0; about half of the loss from three patients; no expert-label loss shown
+    # both CIs up to 125 bpm include 0; no expert-label loss shown
     for m in ("RF", "CNN"):
         assert f(f"p7d_hr_within_loss_{m}", "l") < 0 < f(f"p7d_hr_within_loss_{m}", "h")
-        assert 45 < f(f"p7d_audit_top3_share_{m}") < 60
         assert f(f"p7d_expert_loss_{m}", "l") < 0
         assert 0 < f(f"p7d_loss_{m}", "l") < 0.03 < f(f"p7d_loss_{m}_95", "h")
+    # leaving out one (RF) or two (CNN) patients above 125 bpm makes the CI include 0
+    assert f("p7d_audit_above_drop1_RF", "l") < 0 < f("p7d_audit_above_drop1_RF", "h")
+    assert f("p7d_audit_above_drop2_CNN", "l") < 0 < f("p7d_audit_above_drop2_CNN", "h")
     # above phase-free after the replacement: shown for the CNN, not for the RF
     assert f("p7d_below_pf_CNN", "h") < 0 < f("p7d_below_pf_RF", "h")

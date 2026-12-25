@@ -29,4 +29,6 @@ def test_rounding_and_missing():
 def test_methods_and_references():
     t, b = open("paper/methods.tex").read(), open("paper/refs.bib").read()
     assert "chk{" not in t and "CHECK" not in t
-    assert set(re.findall(r"\\cite\{(\w+)\}", t)) == set(re.findall(r"@article\{(\w+),", b))
+    paper = "".join(open(f"paper/{n}.tex").read() for n in ("abstract", "introduction", "methods", "results", "discussion"))
+    cited = {k.strip() for c in re.findall(r"\\cite\{([^}]*)\}", paper) for k in c.split(",")}
+    assert cited == set(re.findall(r"@\w+\{(\w+),", b))
