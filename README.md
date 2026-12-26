@@ -1,3 +1,50 @@
+# EMBC 2027 paper: phase labels and murmur classifiers
+
+The paper source is in [`paper_embc/`](paper_embc/) (IEEE conference template; author Parth Mishra). AI use is listed in
+[`paper_embc/AI_USE.md`](paper_embc/AI_USE.md).
+
+**Question.** Murmur classifiers that use cardiac-phase features can be fed different phase labels after training, for
+example when the segmenter is updated or replaced. On CirCor (874 patients, 816 individuals), with the selected audio
+windows kept fixed, the study changes the phase labels and measures the loss in patient-level AUROC for a random forest (RF)
+and a CNN, with and without retraining, against phase-free versions of both models. The label changes are consistent and
+mixed phase exchanges, timing shifts, and a replacement LR-HSMM segmenter trained on PhysioNet/CinC 2016.
+
+**Which phase each part of the paper comes from.** Each protocol was locked and tagged before its results; amendments are
+dated, each with a new lock and tag.
+
+| paper | phase | protocol and amendments | results | tags |
+|---|---|---|---|---|
+| segmenter (LR-HSMM) and window selector | Phase 2 (E1b, E4) | [PROTOCOL_V2_LOCKED](docs/PROTOCOL_V2_LOCKED.md) ([amendments](docs/PROTOCOL_V2_LOCKED.md#amendments)) | [E1b_RESULTS](docs/E1b_RESULTS.md), [E4_RESULTS](docs/E4_RESULTS.md) | [`protocol-v2-lock`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-v2-lock), [`e1b-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/e1b-prereg), [`e4-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/e4-prereg) |
+| RF with original labels | Phase 6 | [PROTOCOL_V5_PREREG](docs/PROTOCOL_V5_PREREG.md) ([amendments](docs/PROTOCOL_V5_PREREG.md#amendments)) | [P6_RESULTS](docs/P6_RESULTS.md) | [`protocol-v5-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-v5-prereg), [`protocol-v5-prereg-a1`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-v5-prereg-a1), [`phase6-results`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase6-results) |
+| exchanges with half of the recordings (RF) | Phase 7A | [PROTOCOL_PHASE7A](docs/PROTOCOL_PHASE7A.md) ([amendments](docs/PROTOCOL_PHASE7A.md#amendments)) | [P7A_RESULTS](docs/P7A_RESULTS.md) | [`protocol-phase7a-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7a-prereg), [`protocol-phase7a-prereg-a1`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7a-prereg-a1), [`phase7a-results`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7a-results) |
+| CNN; RF and CNN exchanges and the 5 % shift; gains over phase-free | Phase 7C | [PROTOCOL_PHASE7C](docs/PROTOCOL_PHASE7C.md) ([amendments A1–A3](docs/PROTOCOL_PHASE7C.md#amendments)) | [P7C_RESULTS](docs/P7C_RESULTS.md), [P7C_ADDENDUM](docs/P7C_ADDENDUM.md) | [`protocol-phase7c-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7c-prereg), [`protocol-phase7c-prereg-a1`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7c-prereg-a1), [`protocol-phase7c-prereg-a2`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7c-prereg-a2), [`protocol-phase7c-prereg-a3`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7c-prereg-a3), [`phase7c-results`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7c-results), [`phase7c-closed`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7c-closed) |
+| shift curves, falling below phase-free, Linear model and systole–diastole contrast (exploratory) | Phase 7E (E3, E5, E6) | [PROTOCOL_PHASE7E](docs/PROTOCOL_PHASE7E.md), [PROTOCOL_PHASE7E_A1](docs/PROTOCOL_PHASE7E_A1.md) | [P7E_RESULTS](docs/P7E_RESULTS.md), [P7E_ADDENDUM](docs/P7E_ADDENDUM.md) | [`protocol-phase7e-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7e-prereg), [`protocol-phase7e-prereg-a1`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7e-prereg-a1), [`phase7e-results`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7e-results), [`phase7e-closed`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7e-closed) |
+| replacement segmenter | Phase 7D-1 | [PROTOCOL_PHASE7D1](docs/PROTOCOL_PHASE7D1.md), [PROTOCOL_PHASE7D1_A1](docs/PROTOCOL_PHASE7D1_A1.md) | [P7D1_RESULTS](docs/P7D1_RESULTS.md), [P7D1_ADDENDUM](docs/P7D1_ADDENDUM.md), [P7D1_AUDIT](docs/P7D1_AUDIT.md) (post hoc) | [`protocol-phase7d1-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7d1-prereg), [`protocol-phase7d1-prereg-a1`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7d1-prereg-a1), [`phase7d1-results`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7d1-results), [`phase7d1-closed`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7d1-closed) |
+| CinC 2016 comparison (Discussion) | Phase 7B | [PROTOCOL_PHASE7B](docs/PROTOCOL_PHASE7B.md) ([amendments](docs/PROTOCOL_PHASE7B.md#amendments)) | [P7B_RESULTS](docs/P7B_RESULTS.md), [P7B_DIAGNOSTICS](docs/P7B_DIAGNOSTICS.md) (post hoc) | [`protocol-phase7b-prereg`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7b-prereg), [`protocol-phase7b-prereg-a1`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/protocol-phase7b-prereg-a1), [`phase7b-results`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7b-results), [`phase7b-closed`](https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/phase7b-closed) |
+| values marked * | computed after the results | none | [`results/paper/paper_extra.csv`](results/paper/paper_extra.csv) ([`scripts/paper_extra.py`](scripts/paper_extra.py)) | none |
+
+Phase 5 ([PROTOCOL_V4_PREREG](docs/PROTOCOL_V4_PREREG.md), [P5_RESULTS](docs/P5_RESULTS.md)) first asked whether correct
+phase timing matters; the paper reports none of its numbers. Every number in the paper is listed with its source in
+[`paper_embc/NUMBERS.md`](paper_embc/NUMBERS.md).
+
+**Rebuild the numbers, figures and PDF** (`.venv`, see Setup below; LaTeX with pdflatex and bibtex):
+```bash
+.venv/bin/python scripts/paper_extra.py          # results/paper/paper_extra.csv (the values marked *)
+.venv/bin/python scripts/paper_numbers.py        # results/paper/paper_numbers.csv, read from the committed outputs
+.venv/bin/python scripts/paper_figures.py        # results/paper/fig_shift_curves.pdf, fig_real_segmenter.pdf
+.venv/bin/python scripts/paper_embc_design.py    # paper_embc/fig_design.pdf
+.venv/bin/python scripts/paper_embc_table.py     # paper_embc/table_swaps.tex
+.venv/bin/python scripts/paper_embc_numbers.py   # paper_embc/NUMBERS.md
+sh paper_embc/get_ieee_template.sh               # once: IEEEtran.cls and IEEEtran.bst (not committed)
+sh paper_embc/build.sh                           # paper_embc/main.pdf
+.venv/bin/python scripts/check_paper_embc.py --final
+```
+
+**Earlier course project.** Phases 1 to 3, described below, are the earlier EC418 course project; the sections below are
+kept as they were.
+
+---
+
 # EC418 — Patient-level, leakage-audited wavelet murmur detection on CirCor (WEKA + Python)
 
 NIT Warangal · EC418 Biomedical Instrumentation & Signal Processing · Assignment-2 validation phase.
