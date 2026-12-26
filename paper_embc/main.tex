@@ -30,8 +30,7 @@ Warangal, India\\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_design}
-\caption{\placeholder{caption}}
-% PARTH WRITES HERE
+\caption{Experimental design. Grey boxes indicate modified phase labels used during training or testing, while white boxes indicate the original labels. Loss is defined as the patient-level AUROC with the original labels minus that obtained with the modified labels.}
 \label{fig:design}
 \end{figure}
 
@@ -42,16 +41,14 @@ Warangal, India\\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_shift_curves}
-\caption{\placeholder{caption}}
-% PARTH WRITES HERE
+\caption{Effect of cardiac phase timing errors. Patient-level AUROC at increasing boundary shifts without classifier retraining, with shaded regions representing 95\% confidence intervals. Dashed lines indicate the respective phase-free RF and CNN performances, and the dotted line indicates chance-level performance.}
 \label{fig:shift}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_real_segmenter}
-\caption{\placeholder{caption}}
-% PARTH WRITES HERE
+\caption{AUROC losses without retraining after segmenter replacement and, on the right, with expert-reviewed labels. Error bars show 95\% confidence intervals (97.5\% intervals for all patients are given in the text), and the dashed line indicates the practical equivalence margin of 0.03. Here, n denotes the number of patients with murmurs, and results above 125\,bpm should be interpreted cautiously because this group contained only 24 such patients.}
 \label{fig:real}
 \end{figure}
 

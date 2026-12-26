@@ -11,3 +11,5 @@
 - Discussion: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
 - Introduction, paragraph 3: written by Parth; Claude (chat) checked it against the three papers.
 - Literature search: Parth used Claude and ChatGPT to find sources.
+- Introduction, paragraphs 1, 2 and 4: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
+- Figure and table captions: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.

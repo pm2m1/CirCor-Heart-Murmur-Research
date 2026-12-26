@@ -36,9 +36,12 @@ def test_table_values_equal_paper_table():
     assert _numbers(E.OUT) == _numbers("paper/table_swaps.tex") and len(_numbers(E.OUT)) == 9 * 2 * 3 + 8   # 9 model rows x 2 cells x (estimate, low, high) + 8 marks *
 
 
-def test_table_caption_is_left_to_the_author():
+def test_table_caption_is_the_authors_text():
     t = open(E.OUT).read()
-    assert r"\caption{\placeholder{caption}}" in t and r"\vspace" not in t
+    caption = (r"\caption{Phase exchange experiments. Values represent AUROC loss relative to the original labels, with 95\% "
+               r"confidence intervals in parentheses. ``All phases exchanged'' is the full exchange. An asterisk (*) indicates "
+               r"analyses conducted after the results were known.}")
+    assert caption in t and r"\vspace" not in t and "placeholder" not in t and "PARTH" not in t
 
 
 HEADING = re.compile(r"\\(sub)?section\*?\{[A-Za-z ]+\}")

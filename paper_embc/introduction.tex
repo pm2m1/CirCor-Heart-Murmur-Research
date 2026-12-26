@@ -1,7 +1,8 @@
 \section{Introduction}
-% PARTH: paragraph 1, the problem
-% PARTH: paragraph 2, what can go wrong
+Doctors listen to heart sounds to identify murmurs that may indicate abnormal blood flow or underlying heart disease. Automated murmur detection could support cardiac screening, particularly where access to trained specialists is limited. Many heart sound classifiers use cardiac phase information because the timing of a murmur within systole or diastole is important for its identification. These phases are commonly identified using automatic segmentation algorithms, such as the method of Springer et al. \cite{springer}.
+
+In practice, a segmentation algorithm may be updated or replaced after the classifier has been trained. If the classifier is used without retraining, it may receive features extracted from different portions of the cardiac cycle than those encountered during training. Since the feature dimensions and phase names remain the same, the system may continue to operate normally, allowing changes in classification performance to go unnoticed.
 
 Oliveira et al. \cite{oliveira} examined mixed phase exchanges with retraining, Zhou and Deng \cite{zhou} studied timing errors and segmenter replacement using a fixed classifier, and Sareshwala et al. \cite{sareshwala} compared retrained and fixed classifiers after removing phase-specific information. We extend these studies by evaluating the same phase-label changes with and without retraining, examining both consistent and mixed phase exchanges, and comparing their effects against phase-free models.
 
-% PARTH: paragraph 4, the three questions
+We investigate three questions. First, how do classifiers respond to consistent and mixed phase exchanges, with and without retraining? Second, how sensitive are they to small errors in phase timing? Third, how does murmur detection performance change when the original segmenter is replaced by one trained on a different dataset?
