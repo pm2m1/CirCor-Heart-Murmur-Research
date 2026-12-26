@@ -18,11 +18,11 @@ We tested three types of phase exchange. The first exchanged systole and diastol
 As shown in Fig.~\ref{fig:design}, retrained models were trained and tested using the modified labels, whereas models that were not retrained were trained using the original labels and tested using the modified labels. For the systole-diastole exchange, the CNN and Linear models receive the same phase-specific features in a different order. Consequently, a near-zero performance loss after retraining is expected and serves as a consistency check.
 
 \subsection{Evaluation}
-We used five repeats of five-fold cross-validation, stratified by murmur status and grouped by individual. Classification thresholds and early stopping were determined using the inner folds only, and the CNN was trained with five random seeds.
-% PARTH: one sentence on score averaging and the two thresholds goes here
+We performed five-fold cross-validation five times, keeping all visits from each individual together and balancing murmur status across folds. Classification thresholds and early stopping were determined using the inner folds only, and the CNN was trained with five random seeds.
+Two thresholds were selected using the inner folds, one targeting at least 80\% specificity and the other maximizing the Challenge weighted accuracy, and both remained fixed during test-time label changes, while no threshold was selected for the Linear model.
 
 Our primary performance metric was the patient-level area under the receiver operating characteristic curve (AUROC). We defined loss as the AUROC obtained with the original labels minus that obtained with the modified labels.
-% PARTH: score averaging
+Patient scores were averaged across the five repeats before calculating AUROC, with the CNN's AUROC calculated separately for each training seed and then averaged across the five seeds. AUROCs for random label changes were averaged across their five seeds in the same way.
 Uncertainty was estimated using 2,000 bootstrap resamples of individuals, with the same resamples used for all conditions compared on the same patients, to allow paired comparisons. We report 95\% confidence intervals (CIs), using 97.5\% intervals for the two main replacement-segmenter comparisons to account for multiple testing.
 
 Two results were considered practically equivalent when the entire 90\% CI lay within $\pm$0.03 AUROC, or the entire 95\% CI for the replacement-segmenter comparisons. This margin was a methodological choice, not a clinical one.
@@ -30,4 +30,4 @@ Two results were considered practically equivalent when the entire 90\% CI lay w
 Heart rate was estimated from the median cardiac cycle identified by the original segmenter. We examined patients above 125\,bpm separately because this exceeded the maximum heart rate supported by the replacement segmenter. This cutoff was specified before analysing the results.
 
 The experimental protocols and decision rules were recorded in a version-controlled repository (\url{https://github.com/pm2m1/CirCor-Heart-Murmur-Research}) before computing the results of each respective experiment, and dated amendments are kept with them. However, later experiments were designed using findings from earlier experiments on the same dataset. The approximate performance of the Linear model was also known before its formal evaluation, so we treated its results as exploratory.
-% PARTH: values marked *
+Analyses conducted after the results were known are marked with an asterisk (*).

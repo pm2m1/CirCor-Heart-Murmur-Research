@@ -7,3 +7,4 @@
 - Evaluation: written by Parth; Claude (chat) supplied the questions and facts and made small wording corrections.
 - Results, Original labels: written by Parth; Claude (chat) supplied the questions and facts and made small wording corrections.
 - Results, Exchanged labels: written by Parth; Claude (chat) supplied the questions and facts and made small wording corrections.
+- Evaluation (sentences on cross-validation, thresholds, score averaging and the asterisk); Results, Shifted labels; Results, Replacement segmenter: written by Parth; Claude (chat) supplied the questions and numbers, made small wording corrections, and wrote the sentence on random label changes (Evaluation).
