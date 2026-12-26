@@ -13,3 +13,4 @@
 - Literature search: Parth used Claude and ChatGPT to find sources.
 - Introduction, paragraphs 1, 2 and 4: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
 - Figure and table captions: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
+- Title, abstract, Fig. 2 caption addition, CNN training sentence (Segmenter and models), replacement-segmenter sentence (Label changes), window-selector sentence (Discussion), Conclusion and acknowledgement: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
