@@ -22,7 +22,7 @@ We performed five-fold cross-validation five times, keeping all visits from each
 Two thresholds were selected using the inner folds, one targeting at least 80\% specificity and the other maximizing the Challenge weighted accuracy, and both remained fixed during test-time label changes, while no threshold was selected for the Linear model.
 
 Our primary performance metric was the patient-level area under the receiver operating characteristic curve (AUROC). We defined loss as the AUROC obtained with the original labels minus that obtained with the modified labels.
-Patient scores were averaged across the five repeats before calculating AUROC, with the CNN's AUROC calculated separately for each training seed and then averaged across the five seeds. AUROCs for random label changes were averaged across their five seeds in the same way.
+Patient scores were averaged across the five repeats before calculating AUROC, with AUROC values then averaged across the five CNN training seeds and, where applicable, across the random label seeds.
 Uncertainty was estimated using 2,000 bootstrap resamples of individuals, with the same resamples used for all conditions compared on the same patients, to allow paired comparisons. We report 95\% confidence intervals (CIs), using 97.5\% intervals for the two main replacement-segmenter comparisons to account for multiple testing.
 
 Two results were considered practically equivalent when the entire 90\% CI lay within $\pm$0.03 AUROC, or the entire 95\% CI for the replacement-segmenter comparisons. This margin was a methodological choice, not a clinical one.
