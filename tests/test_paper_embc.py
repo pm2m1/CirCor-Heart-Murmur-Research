@@ -1,5 +1,5 @@
 """paper_embc/: the IEEEtran label-exchange table is its generator's output and holds exactly the values of paper/table_swaps.tex;
-the skeleton holds no paper text."""
+every section or subsection that still holds the author's mark holds nothing else."""
 import os
 import re
 import sys
@@ -41,11 +41,33 @@ def test_table_caption_is_left_to_the_author():
     assert r"\caption{\placeholder{caption}}" in t and r"\vspace" not in t
 
 
-def test_skeleton_has_no_paper_text():
+HEADING = re.compile(r"\\(sub)?section\*?\{[A-Za-z ]+\}")
+
+
+def _blocks(path):
+    """The file split at each \\section or \\subsection heading: [(heading or None, [body lines])]."""
+    blocks = [(None, [])]
+    for ln in open(path):
+        s = ln.strip()
+        if HEADING.fullmatch(s):
+            blocks.append((s, []))
+        elif s:
+            blocks[-1][1].append(s)
+    return blocks
+
+
+def test_unwritten_parts_hold_only_the_mark():
     for n in ["abstract", "introduction", "methods", "results", "discussion", "acknowledgment"]:
-        for ln in open(f"paper_embc/{n}.tex"):
-            s = ln.strip()
-            assert s == "" or s == "% PARTH WRITES HERE" or re.fullmatch(r"\\(sub)?section\*?\{[A-Za-z ]+\}", s), (n, s)
+        for heading, body in _blocks(f"paper_embc/{n}.tex"):
+            if "% PARTH WRITES HERE" in body:
+                assert body == ["% PARTH WRITES HERE"], (n, heading, body)
+
+
+def test_blocks_split_at_headings(tmp_path):
+    f = tmp_path / "m.tex"
+    f.write_text("\\section{Methods}\n\n\\subsection{Data}\nText.\n\\subsection{Evaluation}\n% PARTH WRITES HERE\n")
+    assert _blocks(str(f)) == [(None, []), ("\\section{Methods}", []), ("\\subsection{Data}", ["Text."]),
+                               ("\\subsection{Evaluation}", ["% PARTH WRITES HERE"])]
 
 
 def test_number_sheet_is_current():

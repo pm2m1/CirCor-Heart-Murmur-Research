@@ -1,13 +1,17 @@
 """Check the EMBC 2027 paper in paper_embc/ (build it first with paper_embc/build.sh).
 
-Errors (exit status 1):
+Two modes: draft (the default) and --final.
+Errors in both modes (exit status 1):
 - more than 5 pages; technical text, a table or a figure on page 5 (or anywhere at or after the acknowledgement page); the page
   with the acknowledgement not starting with it, or anything other than the acknowledgement and references from there on;
-- more than 20 references; a cited key missing from refs.bib, or a refs.bib entry never cited;
+- more than 20 references; a cited key missing from refs.bib;
 - a page that is not US letter, or a font that is not embedded;
-- a PDF older than its sources;
-- with --final only: a placeholder or "PARTH WRITES HERE" mark left, or an empty acknowledgement.
-Reports (no error):
+- a PDF older than its sources.
+Errors with --final only (reports in draft mode):
+- the acknowledgement not starting on the page right after the technical part;
+- a refs.bib entry never cited;
+- a placeholder or "PARTH WRITES HERE" mark left, or an empty acknowledgement.
+Reports (no error in either mode):
 - every number in the author's text without a match in results/paper/paper_numbers.csv at its printed rounding (value or CI
   bound; with % also value x 100), with file and line; a match among the settings of paper_embc/NUMBERS.md is noted;
 - every run of 8 or more words that also occurs in paper/*.tex, with file and line.
@@ -56,6 +60,7 @@ def clean_line(line):
         return ""
     s = re.sub(r"\\(?:begin|end)\{[^}]*\}(?:\[[^\]]*\]|\{[^}]*\})*", " ", s)      # environment names and their options
     s = re.sub(r"\\(?:" + DROP_ARG + r")\*?(?:\[[^\]]*\])*\{[^}]*\}", " ", s)
+    s = re.sub(r"-{2,}", " ", s)                           # en and em dashes (0--21, 25--900): ranges, not minus signs
     s = s.replace("$-$", "-").replace("\\textminus", "-").replace("\u2212", "-").replace("{,}", ",").replace("\\%", "%")
     s = re.sub(r"\\[A-Za-z]+\*?", " ", s)                  # remaining command names; their arguments stay
     return re.sub(r"[{}$~\\]", " ", s)
@@ -112,9 +117,6 @@ def page_errors(labels, n_pages, ack_page_text):
     for k, p in sorted(labels.items()):
         if re.match(r"(fig|tab):", k) and (p > LAST_TECH_PAGE or p >= a):
             errs.append(f"{k} is on page {p}, with or after the acknowledgement (page {a}) or after page {LAST_TECH_PAGE}")
-    if a != t + 1:
-        errs.append(f"the acknowledgement starts on page {a}, not right after the technical part (page {t}): "
-                    "something (e.g. a float flushed by \\clearpage) sits between them")
     if a > MAX_PAGES:
         errs.append(f"the acknowledgement starts on page {a}")
     if e != n_pages:
@@ -122,6 +124,15 @@ def page_errors(labels, n_pages, ack_page_text):
     if not re.sub(r"\s", "", ack_page_text).upper().startswith("ACKNOWLEDG"):
         errs.append(f"page {a} does not start with the acknowledgement: {ack_page_text.strip()[:60]!r}")
     return errs
+
+
+def ack_gap(labels):
+    """The acknowledgement not on the page right after the technical part (an error with --final, a report in draft mode)."""
+    t, a = labels.get("embc:techend"), labels.get("embc:ackstart")
+    if t is None or a is None or a == t + 1:
+        return []
+    return [f"the acknowledgement starts on page {a}, not right after the technical part (page {t}): "
+            "something (e.g. a float flushed by \\clearpage) sits between them"]
 
 
 def size_errors(pdfinfo_pages):
@@ -257,6 +268,11 @@ def check(final=False, root="."):
     labels = aux_pages(open(aux).read())
     a = labels.get("embc:ackstart", n_pages)
     errors += page_errors(labels, n_pages, run("pdftotext", "-f", str(a), "-l", str(a), "-layout", pdf, "-"))
+    final_only = "(errors only with --final)"
+    if final:
+        errors += ack_gap(labels)
+    else:
+        reports[f"acknowledgement not right after the technical part {final_only}"] = ack_gap(labels)
     errors += size_errors(run("pdfinfo", "-f", "1", "-l", str(n_pages), pdf))
     errors += font_errors(run("pdffonts", pdf))
 
@@ -267,7 +283,11 @@ def check(final=False, root="."):
     if len(keys) > MAX_REFS or n_items > MAX_REFS:
         errors.append(f"{max(len(keys), n_items)} references (maximum {MAX_REFS})")
     errors += [f"cited but not in refs.bib: {k}" for k in sorted(cited - set(keys))]
-    errors += [f"in refs.bib but never cited: {k}" for k in keys if k not in cited]
+    uncited = [f"in refs.bib but never cited: {k}" for k in keys if k not in cited]
+    if final:
+        errors += uncited
+    else:
+        reports[f"refs.bib entries never cited {final_only}"] = uncited
     if len(keys) != len(set(keys)):
         errors.append("duplicate keys in refs.bib")
 
@@ -276,7 +296,7 @@ def check(final=False, root="."):
         errors += [f"placeholder left: {p}" for p in left]
         if ack_is_empty(texts["acknowledgment.tex"]):
             errors.append("the acknowledgement is empty")
-    reports["placeholders and marks left (errors only with --final)"] = left
+    reports[f"placeholders and marks left {final_only}"] = left
 
     with open(os.path.join(root, NUMBERS_CSV), newline="") as fh:
         vals = [r[c] for r in csv.DictReader(fh) for c in ("value", "CI_low", "CI_high") if r[c]]
@@ -290,13 +310,15 @@ def check(final=False, root="."):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--final", action="store_true", help="also fail on placeholders, marks and an empty acknowledgement")
+    ap.add_argument("--final", action="store_true", help="also fail on a gap before the acknowledgement page, uncited references, placeholders, marks "
+                    "and an empty acknowledgement")
     args = ap.parse_args()
     try:
         errors, reports, info = check(final=args.final)
     except CheckError as e:
         print(f"ERROR: {e}")
         return 1
+    print(f"mode: {'final' if args.final else 'draft'}")
     print(f"pages: {info['pages']}; references in the PDF: {info['references']}; label pages: "
           + ", ".join(f"{k}={v}" for k, v in sorted(info["labels"].items())))
     for title, items in reports.items():

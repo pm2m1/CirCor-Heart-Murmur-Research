@@ -22,13 +22,19 @@ def test_pages_good():
     ({}, 6, "ACKNOWLEDGMENT", "6 pages"),
     ({"embc:techend": 5, "embc:ackstart": 6, "embc:end": 6}, 6, "ACKNOWLEDGMENT", "technical text runs to page 5"),
     ({"fig:a": 5}, 5, "ACKNOWLEDGMENT", "fig:a is on page 5"),
-    ({"embc:techend": 3}, 5, "ACKNOWLEDGMENT", "not right after the technical part"),
     ({"embc:end": 4}, 5, "ACKNOWLEDGMENT", "references end on page 4"),
     ({}, 5, "III. RESULTS\nACKNOWLEDGMENT", "does not start with the acknowledgement"),
 ])
 def test_pages_bad(change, pages, text, what):
     errs = C.page_errors({**GOOD, **change}, pages, text)
     assert any(what in e for e in errs), errs
+
+
+def test_ack_gap_is_separate_from_page_errors():
+    gap = {**GOOD, "embc:techend": 3}
+    assert C.page_errors(gap, 5, "ACKNOWLEDGMENT") == []                   # not an error in draft mode
+    assert len(C.ack_gap(gap)) == 1 and "not right after the technical part (page 3)" in C.ack_gap(gap)[0]
+    assert C.ack_gap(GOOD) == [] and C.ack_gap({}) == []
 
 
 def test_missing_labels():
@@ -74,6 +80,11 @@ def test_numbers():
     assert C.numbers_in("S1 and 1D but 5-fold") == [("5", "5", False)]
 
 
+def test_ranges_are_not_minus_signs():
+    line = r"aged 0--21 years, 25--900\,Hz, 2\% to 50\%, pages 10---18, CI $-$0.009 to 0.02"
+    assert [n for _, n, _ in C.numbers_in(C.clean_line(line))] == ["0", "21", "25", "900", "2", "50", "10", "18", "-0.009", "0.02"]
+
+
 def test_overlaps():
     old = ["The quick brown fox jumps over the lazy dog near the river bank today."]
     new = [("intro.tex", "Here: the quick brown fox jumps over the lazy\n\\emph{dog} near the river, said nobody at all.\n")]
@@ -91,6 +102,8 @@ def test_clean_line():
                     reason="IEEEtran not downloaded or no LaTeX")
 def test_built_paper_pages_size_fonts(tmp_path):
     subprocess.run(["sh", "paper_embc/build.sh"], cwd=ROOT, check=True, capture_output=True)
-    errors, reports, info = C.check(root=ROOT)
-    assert [e for e in errors if not e.startswith("in refs.bib but never cited")] == []
-    assert info["pages"] <= C.MAX_PAGES and info["labels"]["embc:ackstart"] == info["labels"]["embc:techend"] + 1
+    errors, reports, info = C.check(root=ROOT)                            # draft mode
+    assert errors == [] and info["pages"] <= C.MAX_PAGES
+    final_errors, _, _ = C.check(final=True, root=ROOT)
+    final_only = ("in refs.bib but never cited", "placeholder left", "the acknowledgement is empty", "the acknowledgement starts on page")
+    assert all(e.startswith(final_only) for e in final_errors), final_errors
