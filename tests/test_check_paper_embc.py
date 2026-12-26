@@ -65,6 +65,8 @@ def test_references():
 def test_placeholders_and_ack():
     t = "\\newcommand{\\placeholder}[1]{[PLACEHOLDER: #1]}\n\\title{\\placeholder{title}}\n% PARTH WRITES HERE\nText.\n"
     assert C.placeholders("main.tex", t) == ["main.tex:2: \\title{\\placeholder{title}}", "main.tex:3: % PARTH WRITES HERE"]
+    note = "Text.\n% PARTH: one sentence goes here\n%PARTH: another\n50\\% PARTH: not a comment\n% Parth wrote this\n"
+    assert C.placeholders("methods.tex", note) == ["methods.tex:2: % PARTH: one sentence goes here", "methods.tex:3: %PARTH: another"]
     assert C.ack_is_empty("\\section*{Acknowledgment}\n% PARTH WRITES HERE\n")
     assert not C.ack_is_empty("\\section*{Acknowledgment}\nClaude wrote code.\n")
 

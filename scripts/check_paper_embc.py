@@ -10,7 +10,7 @@ Errors in both modes (exit status 1):
 Errors with --final only (reports in draft mode):
 - the acknowledgement not starting on the page right after the technical part;
 - a refs.bib entry never cited;
-- a placeholder or "PARTH WRITES HERE" mark left, or an empty acknowledgement.
+- a placeholder, a "PARTH WRITES HERE" mark or a "% PARTH:" note left, or an empty acknowledgement.
 Reports (no error in either mode):
 - every number in the author's text without a match in results/paper/paper_numbers.csv at its printed rounding (value or CI
   bound; with % also value x 100), with file and line; a match among the settings of paper_embc/NUMBERS.md is noted;
@@ -32,6 +32,7 @@ TEXT_FILES = ["main.tex", "abstract.tex", "introduction.tex", "methods.tex", "re
 NUMBERS_CSV = "results/paper/paper_numbers.csv"
 MAX_PAGES, LAST_TECH_PAGE, MAX_REFS, NGRAM = 5, 4, 20, 8
 MARK = "PARTH WRITES HERE"
+NOTE = re.compile(r"(?<!\\)%\s*PARTH:")                     # "% PARTH: ..." comment: a note the author still has to resolve
 
 
 class CheckError(Exception):
@@ -81,7 +82,7 @@ def bib_keys(bib):
 def placeholders(name, text):
     out = []
     for n, line in enumerate(text.splitlines(), 1):
-        if MARK in line or re.search(r"\\placeholder\{", strip_comment(line)) and not re.match(r"\s*\\newcommand", line):
+        if MARK in line or NOTE.search(line) or re.search(r"\\placeholder\{", strip_comment(line)) and not re.match(r"\s*\\newcommand", line):
             out.append(f"{name}:{n}: {line.strip()}")
     return out
 
