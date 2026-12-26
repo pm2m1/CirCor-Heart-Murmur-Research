@@ -46,3 +46,14 @@ def test_skeleton_has_no_paper_text():
         for ln in open(f"paper_embc/{n}.tex"):
             s = ln.strip()
             assert s == "" or s == "% PARTH WRITES HERE" or re.fullmatch(r"\\(sub)?section\*?\{[A-Za-z ]+\}", s), (n, s)
+
+
+def test_number_sheet_is_current():
+    import paper_embc_numbers as N
+    t = open(N.OUT).read()
+    assert t == N.build()
+    assert "flipped" not in t.split("## Data", 1)[1]                    # rows with the score turned round are left out
+    assert t.rstrip().endswith("## Missing\n\n(none)")
+    for i, v in [("p7d_loss_CNN", "| 0.027 | 0.002 to 0.051 | 97.5 |"), ("p7d_hr_above_loss_CNN", "| 0.155 | 0.028 to 0.274 | 95 |"),
+                 ("auc_cnn_correct", "| 0.907 |"), ("set_cincseg_recordings", "| 787 |"), ("p7d_audit_cnn_lo975_10000_min", "| 0.0016 |")]:
+        assert f"| `{i}` {v}" in t, i
