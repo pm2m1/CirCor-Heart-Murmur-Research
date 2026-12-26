@@ -14,3 +14,4 @@
 - Introduction, paragraphs 1, 2 and 4: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
 - Figure and table captions: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
 - Title, abstract, Fig. 2 caption addition, CNN training sentence (Segmenter and models), replacement-segmenter sentence (Label changes), window-selector sentence (Discussion), Conclusion and acknowledgement: written by Parth, as he confirmed on 2026-12-26; Claude (chat) supplied the questions and facts and made small wording corrections.
+- Segmenter and models: Claude (chat) rewrote the window-selection sentence a second time, after the audit (`docs/EMBC_AUDIT.md`, C1), so that it describes the selector the models used (the top-scoring windows of every recording).
