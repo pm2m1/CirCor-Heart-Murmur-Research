@@ -20,3 +20,12 @@ paper/*.bbl
 paper/*.blg
 paper/*.log
 paper/*.out
+# IEEEtran (downloaded by paper_embc/get_ieee_template.sh) and LaTeX output
+paper_embc/IEEEtran.cls
+paper_embc/IEEEtran.bst
+paper_embc/main.pdf
+paper_embc/*.aux
+paper_embc/*.bbl
+paper_embc/*.blg
+paper_embc/*.log
+paper_embc/*.out

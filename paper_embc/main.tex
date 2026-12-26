@@ -1,0 +1,71 @@
+% EMBC 2027 paper. Template: IEEEtran V1.8b, conference mode, US letter (get_ieee_template.sh). Build: build.sh.
+% Check: .venv/bin/python scripts/check_paper_embc.py [--final]. Every sentence of the paper is written by the author.
+% Pages 1-4: everything except the acknowledgement and the references; \clearpage puts those two alone on page 5.
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{url}
+\graphicspath{{../results/paper/}{./}}
+\newcommand{\placeholder}[1]{[PLACEHOLDER: #1]}
+
+\begin{document}
+
+\title{\placeholder{title}}
+% PARTH WRITES HERE
+
+\author{\IEEEauthorblockN{Parth Mishra}
+\IEEEauthorblockA{National Institute of Technology Warangal\\
+Warangal, India\\
+\placeholder{email}}}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\input{introduction}
+
+\input{methods}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_design}
+\caption{\placeholder{caption}}
+% PARTH WRITES HERE
+\label{fig:design}
+\end{figure}
+
+\input{table_swaps}
+
+\input{results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_shift_curves}
+\caption{\placeholder{caption}}
+% PARTH WRITES HERE
+\label{fig:shift}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_real_segmenter}
+\caption{\placeholder{caption}}
+% PARTH WRITES HERE
+\label{fig:real}
+\end{figure}
+
+\input{discussion}
+
+% end of the technical part (must be on page 4 or earlier); scripts/check_paper_embc.py reads the page of each label
+\label{embc:techend}
+\clearpage
+\label{embc:ackstart}
+
+\input{acknowledgment}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\label{embc:end}
+
+\end{document}
