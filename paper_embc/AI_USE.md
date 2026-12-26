@@ -5,3 +5,5 @@
 - Label changes: written by Parth; Claude (chat) supplied the questions and facts and made small wording corrections.
 - Segmenter and models: Claude rewrote two sentences (the window selection sentence and the 34-feature sentence) to match the code.
 - Evaluation: written by Parth; Claude (chat) supplied the questions and facts and made small wording corrections.
+- Results, Original labels: written by Parth; Claude (chat) supplied the questions and facts and made small wording corrections.
+- Results, Exchanged labels: written by Parth; Claude (chat) supplied the questions and facts and made small wording corrections.
