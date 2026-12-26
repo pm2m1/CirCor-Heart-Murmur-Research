@@ -18,4 +18,13 @@ We tested three types of phase exchange. The first exchanged systole and diastol
 As shown in Fig.~\ref{fig:design}, retrained models were trained and tested using the modified labels, whereas models that were not retrained were trained using the original labels and tested using the modified labels. For the systole-diastole exchange, the CNN and Linear models receive the same phase-specific features in a different order. Consequently, a near-zero performance loss after retraining is expected and serves as a consistency check.
 
 \subsection{Evaluation}
-% PARTH WRITES HERE
+We used five repeats of five-fold cross-validation, stratified by murmur status and grouped by individual. Classification thresholds and early stopping were determined using the inner folds only, and the CNN was trained with five random seeds.
+% PARTH: one sentence on score averaging and the two thresholds goes here
+
+Our primary performance metric was the patient-level area under the receiver operating characteristic curve (AUROC). We defined loss as the AUROC obtained with the original labels minus that obtained with the modified labels. Uncertainty was estimated using 2,000 bootstrap resamples of individuals, with the same resamples used across all conditions to allow paired comparisons. We report 95\% confidence intervals (CIs), using 97.5\% intervals for the two main replacement-segmenter comparisons to account for multiple testing.
+
+Two results were considered practically equivalent when the entire 90\% CI lay within $\pm$0.03 AUROC, or the entire 95\% CI for the replacement-segmenter comparisons. This margin was a methodological choice, not a clinical one.
+
+Heart rate was estimated from the median cardiac cycle identified by the original segmenter. We examined patients above 125\,bpm separately because this exceeded the maximum heart rate supported by the replacement segmenter. This cutoff was specified before analysing the results.
+
+The experimental protocols and decision rules were recorded in a version-controlled repository (\url{https://github.com/pm2m1/CirCor-Heart-Murmur-Research}) before computing the results of each respective experiment, and dated amendments are kept with them. However, later experiments were designed using findings from earlier experiments on the same dataset. The approximate performance of the Linear model was also known before its formal evaluation, so we treated its results as exploratory.
