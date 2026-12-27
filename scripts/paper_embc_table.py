@@ -26,7 +26,7 @@ def build():
          r"\begin{table}[t]", r"\centering",
          r"\caption{" + CAPTION + "}", r"\label{tab:swaps}",
          r"\setlength{\tabcolsep}{0pt}",
-         r"\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{}}", r"\hline",
+         r"\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{\hspace{5pt}}}", r"\hline",
          r"Model & Retrained & Not retrained \\", r"\hline"]
     for name, rows in T.GROUPS:
         L.append(rf"\multicolumn{{3}}{{@{{}}l}}{{\textit{{{name}}}}} \\")
