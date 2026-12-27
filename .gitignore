@@ -38,3 +38,6 @@ report/EC418_slides.pptx
 
 # Java dependencies obtained separately for local WEKA execution
 tools/*.jar
+
+# Python packaging output
+*.egg-info/
