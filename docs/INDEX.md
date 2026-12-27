@@ -58,4 +58,4 @@ The study ran in phases on 2026-10-27/29. Each phase was pre-registered before i
 ## Research artifacts, attribution and citation
 - [`../report/`](../report/) — **tracked research-number registry, LaTeX tables and figures**, used to reproduce reported numbers. The PDF, PPTX and their LaTeX report sources are not distributed in this repository.
 - Coursework deliverables are kept **locally** in an ignored `submission/` directory and are not required for reproducing the experiments. This path intentionally has no GitHub link.
-- Third-party components: [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md); unresolved licensing actions: [`LICENSING_DECISION_REQUIRED.md`](LICENSING_DECISION_REQUIRED.md); repository citation: [`../CITATION.cff`](../CITATION.cff).
+- Third-party components: [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md); licence of the project's own code: GPL-3.0-or-later ([`../LICENSE`](../LICENSE); decision record, resolved 2026-12-27, with the documentation licence still open: [`LICENSING_DECISION_REQUIRED.md`](LICENSING_DECISION_REQUIRED.md)); repository citation: [`../CITATION.cff`](../CITATION.cff).

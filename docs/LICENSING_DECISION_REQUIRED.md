@@ -1,5 +1,13 @@
 # LICENSING_DECISION_REQUIRED — what the owner must decide
 
+> **Resolved on 2026-12-27 (Decision 1).** The owner, Parth Mishra, chose option A: the project's own code is licensed under
+> the GNU General Public License, version 3 or (at the user's option) any later version (GPL-3.0-or-later), with the text in
+> [`../LICENSE`](../LICENSE). Third-party and derived material keeps its own licence ([`../THIRD_PARTY.md`](../THIRD_PARTY.md),
+> [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)); the datasets, data derived from them and the literature material in
+> `references/` are not covered. `README.md` ("Licence") and `CITATION.cff` (`license:`) state the same. Decision 2
+> (documentation, report and slides) and the compliance actions of Decision 3 were not part of this decision and remain
+> open. The text below is the original decision record, unchanged.
+
 The repository is public but has **no licence for the project's own code**, so by default all rights are reserved by
 the author. No licence has been added on the owner's behalf. Third-party components and their obligations are listed in
 [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
