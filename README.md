@@ -48,7 +48,98 @@ Confidence intervals and the source of every number: [`results/summary/numbers.c
 
 ## Architecture
 
-![System architecture: signal, label changes, models and evaluation](docs/assets/architecture.svg)
+**Click any box to open its code.** If a box doesn't open (for example in the GitHub mobile app), use the table below.
+
+```mermaid
+flowchart TB
+    accTitle: System architecture
+    accDescr: Heart sounds are preprocessed, segmented into cardiac phases and reduced to selected windows. Only the phase labels are changed while the audio stays the same. Three models are tested with and without retraining using subject-grouped cross-validation.
+
+    subgraph S["1 · Signal"]
+        direction LR
+        data["Heart sounds ↗<br/>3,007 recordings"] --> prep["Preprocessing ↗<br/>2 kHz, 25–900 Hz"]
+        prep --> seg["Segmenter ↗<br/>S1, systole,<br/>S2, diastole"]
+        seg --> sel["Window selector ↗<br/>top ~55% of<br/>1-second windows"]
+    end
+
+    subgraph L["2 · Change only the phase labels"]
+        direction TB
+        shift["Shift ↗<br/>2–50% of<br/>a heartbeat"]
+        swap["Swap ↗<br/>all or half of<br/>the recordings"]
+        repl["Replace ↗<br/>segmenter from<br/>another dataset"]
+        expert["Expert labels ↗<br/>human-reviewed<br/>annotations"]
+    end
+
+    subgraph M["3 · Models"]
+        direction TB
+        rf["Random forest ↗<br/>34 phase features<br/>WEKA"]
+        cnn["CNN ↗<br/>pooled by phase<br/>PyTorch"]
+        lin["Linear ↗<br/>exploratory<br/>baseline"]
+    end
+
+    subgraph E["4 · Evaluation"]
+        direction LR
+        cv["5×5 cross-validation ↗<br/>no child in both<br/>train and test"] --> modes["Retrained or not ↗<br/>old or new model,<br/>new labels"]
+        modes --> stat["AUROC loss ↗<br/>paired bootstrap<br/>by individual"]
+    end
+
+    S -- "phase labels" --> L
+    S -- "same audio" --> M
+    L -- "changed labels" --> M
+    M -- "patient scores" --> E
+
+    click data href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/data/circor.py" "Open data/circor.py"
+    click prep href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/preprocessing/signal.py" "Open preprocessing/signal.py"
+    click seg href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/segmentation/lr_hsmm.py" "Open segmentation/lr_hsmm.py"
+    click sel href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/segmentation/spans.py" "Open segmentation/spans.py"
+    click shift href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/features/phase_shift_p6.py" "Open features/phase_shift_p6.py"
+    click swap href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/features/convention_mix_p7.py" "Open features/convention_mix_p7.py"
+    click repl href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/scripts/p7d_00_seg_train.py" "Open scripts/p7d_00_seg_train.py"
+    click expert href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/scripts/p7d_00_agreement.py" "Open scripts/p7d_00_agreement.py"
+    click rf href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/weka/WekaBatchRunner.java" "Open weka/WekaBatchRunner.java"
+    click cnn href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/deep/model.py" "Open deep/model.py"
+    click lin href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/scripts/p7e_e6.py" "Open scripts/p7e_e6.py"
+    click cv href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/evaluation/splits.py" "Open evaluation/splits.py"
+    click modes href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/weka/cross.py" "Open weka/cross.py"
+    click stat href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/src/ec418/evaluation/metrics.py" "Open evaluation/metrics.py"
+
+    classDef signal fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef labels fill:#ffedd5,stroke:#ea580c,color:#0f172a
+    classDef model fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+    classDef evalu fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    class data,prep,seg,sel signal
+    class shift,swap,repl,expert labels
+    class rf,cnn,lin model
+    class cv,modes,stat evalu
+    style S fill:transparent,stroke:#2563eb
+    style L fill:transparent,stroke:#ea580c
+    style M fill:transparent,stroke:#7c3aed
+    style E fill:transparent,stroke:#16a34a
+```
+
+**One experiment, from locked settings to final numbers** (the main CNN run):
+
+```mermaid
+flowchart LR
+    accTitle: One experiment from protocol to numbers
+    accDescr: The locked protocol, the build script, the training run, saved predictions, bootstrap analysis and the number registry.
+
+    lock["Locked protocol ↗"] --> build["Build frames<br/>and labels ↗"]
+    build --> run["Train and score<br/>2,250 CNN fits ↗"]
+    run --> pred["Saved<br/>predictions ↗"]
+    pred --> ana["Bootstrap<br/>analysis ↗"]
+    ana --> num["Number<br/>registry ↗"]
+
+    click lock href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/configs/protocol_phase7c.json" "Open configs/protocol_phase7c.json"
+    click build href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/scripts/p7c_build.py" "Open scripts/p7c_build.py"
+    click run href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/scripts/p7c_run.py" "Open scripts/p7c_run.py"
+    click pred href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/tree/main/results/predictions" "Open results/predictions"
+    click ana href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/scripts/p7c_analyze.py" "Open scripts/p7c_analyze.py"
+    click num href "https://github.com/pm2m1/CirCor-Heart-Murmur-Research/blob/main/results/summary/numbers.csv" "Open results/summary/numbers.csv"
+
+    classDef step fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    class lock,build,run,pred,ana,num step
+```
 
 | Module in [`src/ec418/`](src/ec418) | What it does |
 |---|---|
