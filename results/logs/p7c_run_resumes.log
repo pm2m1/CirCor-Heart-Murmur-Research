@@ -1,0 +1,282 @@
+2026-12-02T22:14:51 INTERRUPTION: run process ended after job 4/750 (no exit line; process terminated with the previous Claude Code session). Completed fits on disk: 17 (REF 13, R1_SW_full 4), each with checkpoint + meta JSON; no partial checkpoint. Restarting the same script; completed fits/jobs are reused only after checksum verification (lines below).
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v0.pt state_sha256=befba6f3d2827e904a2cc00111206b8b1cc70d16dacc4a5beb26d71220c0526e
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v0.pt state_sha256=354352879d8abd3719f3491bd1e7658d507f92eb9b3462f996eedf6d5648db06
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v0.pt state_sha256=3ed09f96755db7612d27e6dffa2752923141457dcd7441d294cdb0444e84bbd5
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v0.pt state_sha256=3b6b915ab500e4edecdd2cf1519f5f97bb13941ebb4080b38ec196e1a961bc95
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v1.pt state_sha256=94d75d6378f3d323f9f03b69fe2c2c18be60d06db6560150a82cec7e6ae7f8a1
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v1.pt state_sha256=cb931790467ab69ef1b7c03d7fb3dfd58d2987ef5daa17d2e5f656e627d6d9e0
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v1.pt state_sha256=1e22ada6204d45b75e6b8f139358b5b0e69314ff92ab74e5a723702c6ccb25ca
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v1.pt state_sha256=a50f75c919d4e1929a4c3d7802ec023518f9aaa03929a8549b711d57af2fb67a
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v2.pt state_sha256=1b14e6845c38a1181eb2e32c85c353ebb6bb814ab381c023b3df23cc4b5400f8
+2026-12-02T22:14:57 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j2_r0_k0.csv.gz
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v2.pt state_sha256=5f07ed730371696912445cd7b3edb4c58121d33e4c2b7e0f880f1000ac223df8
+2026-12-02T22:14:57 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j3_r0_k0.csv.gz
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v2.pt state_sha256=b13434ff1df9761353555cab279bf1e0009c0ffcdb895dfecf8e9ed836b52668
+2026-12-02T22:14:57 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v2.pt state_sha256=8b1d656483a20b5fb4996d932908be82c5822dddea484403ccf0b19934adfac4
+2026-12-02T22:14:57 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j1_r0_k0.csv.gz
+2026-12-02T22:14:57 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j4_r0_k0.csv.gz
+2026-12-02T22:15:00 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v0.pt state_sha256=f2581b90d7151db9f0e51a5a644120637341875a5ccbdacc03f2adcdeca978f3
+2026-12-02T22:15:00 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v0.pt state_sha256=b4d0bfeaf3f88b562a4ac04c594ed55456325f2ba613f5da87936f549b898611
+2026-12-02T22:15:00 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v0.pt state_sha256=658b682a1a431c827e18c04214dedb8f15d61bc52f7a34c38cb7e6749e09a4c5
+2026-12-02T22:15:00 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v0.pt state_sha256=ea93c035e6d06bd11d3f422ad5bbc27a1ca3b3cf4b36bc772215b32f10fddf25
+2026-12-02T22:15:01 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v1.pt state_sha256=8ce8d26ab1a151342ffdedd0ca1c42554c4f01e4d3c716f3b213c141b0c7efca
+2026-12-24T04:00:35 INTERRUPTION 2: run process ended at 2026-12-02T22:44 after 13 logged jobs (14 job results on disk); no exit line; terminated with the Claude Code session that started it (tmux server gone; no reboot). Completed fits on disk: 46 (REF 15, R1_SW_full 15, R1_SW_sd 13, R1_F050 3), each with checkpoint + meta JSON; no partial checkpoint. Restarting the same script under launchd (one-shot, no auto-restart); completed fits/jobs reused only after checksum verification (lines below).
+2026-12-24T04:01:46 launch attempt under launchd failed before reading any file (macOS privacy protection: 'Operation not permitted' on ~/Desktop for launchd agents); nothing was fitted or written. Relaunching the same script from a Terminal window (open -a Terminal).
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v0.pt state_sha256=354352879d8abd3719f3491bd1e7658d507f92eb9b3462f996eedf6d5648db06
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v0.pt state_sha256=3b6b915ab500e4edecdd2cf1519f5f97bb13941ebb4080b38ec196e1a961bc95
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v0.pt state_sha256=befba6f3d2827e904a2cc00111206b8b1cc70d16dacc4a5beb26d71220c0526e
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v0.pt state_sha256=3ed09f96755db7612d27e6dffa2752923141457dcd7441d294cdb0444e84bbd5
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v1.pt state_sha256=cb931790467ab69ef1b7c03d7fb3dfd58d2987ef5daa17d2e5f656e627d6d9e0
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v1.pt state_sha256=1e22ada6204d45b75e6b8f139358b5b0e69314ff92ab74e5a723702c6ccb25ca
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v1.pt state_sha256=a50f75c919d4e1929a4c3d7802ec023518f9aaa03929a8549b711d57af2fb67a
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v1.pt state_sha256=94d75d6378f3d323f9f03b69fe2c2c18be60d06db6560150a82cec7e6ae7f8a1
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v2.pt state_sha256=5f07ed730371696912445cd7b3edb4c58121d33e4c2b7e0f880f1000ac223df8
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j3_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v2.pt state_sha256=8b1d656483a20b5fb4996d932908be82c5822dddea484403ccf0b19934adfac4
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v2.pt state_sha256=b13434ff1df9761353555cab279bf1e0009c0ffcdb895dfecf8e9ed836b52668
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j1_r0_k0.csv.gz
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j4_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v2.pt state_sha256=1b14e6845c38a1181eb2e32c85c353ebb6bb814ab381c023b3df23cc4b5400f8
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j2_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v0.pt state_sha256=ea93c035e6d06bd11d3f422ad5bbc27a1ca3b3cf4b36bc772215b32f10fddf25
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v0.pt state_sha256=658b682a1a431c827e18c04214dedb8f15d61bc52f7a34c38cb7e6749e09a4c5
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v0.pt state_sha256=b4d0bfeaf3f88b562a4ac04c594ed55456325f2ba613f5da87936f549b898611
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v0.pt state_sha256=f2581b90d7151db9f0e51a5a644120637341875a5ccbdacc03f2adcdeca978f3
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v1.pt state_sha256=8fe7079a91a7637862272539d5526327e2ea0f1daac9a133a8d47299b5ac1163
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v1.pt state_sha256=8ce8d26ab1a151342ffdedd0ca1c42554c4f01e4d3c716f3b213c141b0c7efca
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v1.pt state_sha256=4c1c186da16e075597596cde6a39a238c7c6ba61ebbe6779ecfa8a8f304bf9d9
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v1.pt state_sha256=097def0caa48ace2caa5e2dbae54db8d135a786bb64bd9a939404aa314f90aa9
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v2.pt state_sha256=65b3cd2a053b9eb4c92e8dae675c3cf6cc8e46945e82977be92dc3c393df6dc7
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v2.pt state_sha256=d0c27ecb811c7801de556a8fb4900813beb8c41e05cb668a22f2aeb8ba1faaf0
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j1_r0_k0.csv.gz
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j5_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v2.pt state_sha256=f607c0b3de3e81322bcbbc115bfe85d7eb25da0c0e29dc280ac1780d9f3cd947
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j2_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v2.pt state_sha256=647b3fe628b4217e8771bff26ab4192815d955a57ef640de3b0b1b6b87512757
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j3_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v0.pt state_sha256=f3872618d861bbe5706e19f6384fee0cbe21f4f44cf41e8459c0c637317b3906
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v0.pt state_sha256=faad7b95554698a0412522f31da173108abcb1acff48d5f9a787f473067c708c
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v0.pt state_sha256=9f55777803946d04b6a5fa5944cc782deb0c31a519a17de8f8f7a069334f477c
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v0.pt state_sha256=ab8ebd68dcba855ed2ff9b1f30ddd940769e6dce82b85c3267836ea264c2be5a
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v1.pt state_sha256=a8f03f38ec8c822af8f46a9b070e136bac30d99109205c50baa05ab0f7fc5c63
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v1.pt state_sha256=03221bedb099182c06bf1b6a4075f2d2247dbe648177863a042c6b56645f19c6
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v1.pt state_sha256=6a74ff9643aa2749bbe3901aa3f90603355d5b6678138102773b9277e44a1813
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v1.pt state_sha256=0c16d4b46ba17075faa28acf977b1f74ebe9e0dd1e705d1de9c88b88d82a13da
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v2.pt state_sha256=5f874f44f09498f9113eb033167ff549c3821c1fdd4d3c6f06b12dfb6cbb2b8b
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v2.pt state_sha256=c004f4a90caf500d5db90e9d349f238311920cceb33b24193ffe5c95bf48007d
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j4_r0_k0.csv.gz
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j5_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v2.pt state_sha256=e7ac43adf9d98f2934b9c6a3446a3f90ab9bfbe330f42d2d6d157f80a803f3f2
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j2_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v2.pt state_sha256=b50ed29256cb1f36c5969cc5853b3baa2eadc61624ae2e39263c2342f9c1e8d0
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j1_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v0.pt state_sha256=678f10eae4222d9a05c65a37829ca59c9863f43d66cae969b5614957bd60d738
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v0.pt state_sha256=3c2af57ed9523d8bf973e8c53de62f41469cadeffccb5f4e1066e588e7e7d992
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v1.pt state_sha256=2f5ace2d96befc88f534ba7553e46b64c4bc2432c0db9d00f2feb3958e7366bf
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v1.pt state_sha256=08288c6d1e4b6f4cae673860ac792c49efb9761827c19f26d59d9f7e7a2b83b7
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v2.pt state_sha256=0c37817da4009e5f268d69e4118be7df427cc1ac1757390751497a21d0c12005
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j3_r0_k0.csv.gz
+2026-12-24T04:01:55 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v2.pt state_sha256=8480169d432c8f31822f74782c32919260650abbeb3e16b52d3bf3a7494d5df1
+2026-12-24T04:01:55 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j1_r0_k0.csv.gz
+2026-12-24T04:01:59 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v0.pt state_sha256=e414e9df943d3706532d4a284bf0ea71df516ec8beff2079a1d6ffcc5bd5d7f8
+2026-12-24T04:01:59 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v0.pt state_sha256=1f4848a03a58dc1d9f796745dc4cd82e4c2ea8ec31e022cfe9bbde328b52fca3
+2026-12-24T04:02:01 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v1.pt state_sha256=2e25d931ffb49c8835ded75deb0efa6f9cdcc2a18e26b03b12cd75c291875467
+2026-12-24T04:02:01 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v1.pt state_sha256=6dbfef3437ec2a7c3d2f81c8ad780ab55336c76a0b41227c3a9bffcd725bebe2
+2026-12-24T04:21:19 INTERRUPTION 3: run process ended at about 2026-12-24T04:15 (KeyboardInterrupt in the parent and all 4 workers) because the researcher closed all Terminal windows, before amendment P7C-A2 (memory-mapped log-mel cache, 8 workers). Not restarted; completed fits and job files are verified by checksum below before any further run.
+2026-12-24T04:22:16 VERIFIED after interruption 3 (scripts/p7c_verify_state.py -> results/tables/p7c/state_verify_20261224T042149.csv): 61/61 completed fits (checksums and settings hash equal their meta JSON) and 19/19 job files consistent; no partial or unverifiable file; nothing moved aside.
+2026-12-24T04:28:08 RESUME 3: restarted by the researcher from Terminal under P7C-A2 (8 workers, memory-mapped cache)
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v0.pt state_sha256=befba6f3d2827e904a2cc00111206b8b1cc70d16dacc4a5beb26d71220c0526e
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v0.pt state_sha256=ea93c035e6d06bd11d3f422ad5bbc27a1ca3b3cf4b36bc772215b32f10fddf25
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v0.pt state_sha256=354352879d8abd3719f3491bd1e7658d507f92eb9b3462f996eedf6d5648db06
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v0.pt state_sha256=3b6b915ab500e4edecdd2cf1519f5f97bb13941ebb4080b38ec196e1a961bc95
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v0.pt state_sha256=3ed09f96755db7612d27e6dffa2752923141457dcd7441d294cdb0444e84bbd5
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v1.pt state_sha256=8fe7079a91a7637862272539d5526327e2ea0f1daac9a133a8d47299b5ac1163
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v1.pt state_sha256=1e22ada6204d45b75e6b8f139358b5b0e69314ff92ab74e5a723702c6ccb25ca
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v1.pt state_sha256=a50f75c919d4e1929a4c3d7802ec023518f9aaa03929a8549b711d57af2fb67a
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v1.pt state_sha256=cb931790467ab69ef1b7c03d7fb3dfd58d2987ef5daa17d2e5f656e627d6d9e0
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v1.pt state_sha256=94d75d6378f3d323f9f03b69fe2c2c18be60d06db6560150a82cec7e6ae7f8a1
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v0.pt state_sha256=b4d0bfeaf3f88b562a4ac04c594ed55456325f2ba613f5da87936f549b898611
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v0.pt state_sha256=658b682a1a431c827e18c04214dedb8f15d61bc52f7a34c38cb7e6749e09a4c5
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v0.pt state_sha256=f2581b90d7151db9f0e51a5a644120637341875a5ccbdacc03f2adcdeca978f3
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v2.pt state_sha256=d0c27ecb811c7801de556a8fb4900813beb8c41e05cb668a22f2aeb8ba1faaf0
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j5_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v2.pt state_sha256=8b1d656483a20b5fb4996d932908be82c5822dddea484403ccf0b19934adfac4
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j4_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v2.pt state_sha256=b13434ff1df9761353555cab279bf1e0009c0ffcdb895dfecf8e9ed836b52668
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v2.pt state_sha256=5f07ed730371696912445cd7b3edb4c58121d33e4c2b7e0f880f1000ac223df8
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v1.pt state_sha256=8ce8d26ab1a151342ffdedd0ca1c42554c4f01e4d3c716f3b213c141b0c7efca
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j3_r0_k0.csv.gz
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j1_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v2.pt state_sha256=1b14e6845c38a1181eb2e32c85c353ebb6bb814ab381c023b3df23cc4b5400f8
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v1.pt state_sha256=4c1c186da16e075597596cde6a39a238c7c6ba61ebbe6779ecfa8a8f304bf9d9
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j2_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v1.pt state_sha256=097def0caa48ace2caa5e2dbae54db8d135a786bb64bd9a939404aa314f90aa9
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v2.pt state_sha256=65b3cd2a053b9eb4c92e8dae675c3cf6cc8e46945e82977be92dc3c393df6dc7
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j1_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v2.pt state_sha256=f607c0b3de3e81322bcbbc115bfe85d7eb25da0c0e29dc280ac1780d9f3cd947
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j2_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v2.pt state_sha256=647b3fe628b4217e8771bff26ab4192815d955a57ef640de3b0b1b6b87512757
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j3_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v0.pt state_sha256=faad7b95554698a0412522f31da173108abcb1acff48d5f9a787f473067c708c
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v0.pt state_sha256=9f55777803946d04b6a5fa5944cc782deb0c31a519a17de8f8f7a069334f477c
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v0.pt state_sha256=f3872618d861bbe5706e19f6384fee0cbe21f4f44cf41e8459c0c637317b3906
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v0.pt state_sha256=678f10eae4222d9a05c65a37829ca59c9863f43d66cae969b5614957bd60d738
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v0.pt state_sha256=ab8ebd68dcba855ed2ff9b1f30ddd940769e6dce82b85c3267836ea264c2be5a
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v1.pt state_sha256=03221bedb099182c06bf1b6a4075f2d2247dbe648177863a042c6b56645f19c6
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v0.pt state_sha256=e414e9df943d3706532d4a284bf0ea71df516ec8beff2079a1d6ffcc5bd5d7f8
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v1.pt state_sha256=2f5ace2d96befc88f534ba7553e46b64c4bc2432c0db9d00f2feb3958e7366bf
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v1.pt state_sha256=a8f03f38ec8c822af8f46a9b070e136bac30d99109205c50baa05ab0f7fc5c63
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v0.pt state_sha256=1f4848a03a58dc1d9f796745dc4cd82e4c2ea8ec31e022cfe9bbde328b52fca3
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v1.pt state_sha256=0c16d4b46ba17075faa28acf977b1f74ebe9e0dd1e705d1de9c88b88d82a13da
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v1.pt state_sha256=6a74ff9643aa2749bbe3901aa3f90603355d5b6678138102773b9277e44a1813
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v0.pt state_sha256=3c2af57ed9523d8bf973e8c53de62f41469cadeffccb5f4e1066e588e7e7d992
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v2.pt state_sha256=5f874f44f09498f9113eb033167ff549c3821c1fdd4d3c6f06b12dfb6cbb2b8b
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j4_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v1.pt state_sha256=2e25d931ffb49c8835ded75deb0efa6f9cdcc2a18e26b03b12cd75c291875467
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v2.pt state_sha256=0c37817da4009e5f268d69e4118be7df427cc1ac1757390751497a21d0c12005
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v2.pt state_sha256=b50ed29256cb1f36c5969cc5853b3baa2eadc61624ae2e39263c2342f9c1e8d0
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j3_r0_k0.csv.gz
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j1_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v2.pt state_sha256=c004f4a90caf500d5db90e9d349f238311920cceb33b24193ffe5c95bf48007d
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v1.pt state_sha256=6dbfef3437ec2a7c3d2f81c8ad780ab55336c76a0b41227c3a9bffcd725bebe2
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v2.pt state_sha256=e7ac43adf9d98f2934b9c6a3446a3f90ab9bfbe330f42d2d6d157f80a803f3f2
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j5_r0_k0.csv.gz
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j2_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v1.pt state_sha256=08288c6d1e4b6f4cae673860ac792c49efb9761827c19f26d59d9f7e7a2b83b7
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v2.pt state_sha256=477ebb703bef1b7db8121bde14d4c579d0a6e63af8e400c45396662fbc7eb5c5
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j5_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v2.pt state_sha256=c93635781fd202d60ea7ea263290eab4f0edb7e982454cfe5914ab70dc0cce86
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j4_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j2_r0_k0_v0.pt state_sha256=19664c7137eafc781316d95f98cd58f4f9770c23a78ac6d43300df6a4268dc12
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v2.pt state_sha256=8480169d432c8f31822f74782c32919260650abbeb3e16b52d3bf3a7494d5df1
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j1_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j4_r0_k0_v0.pt state_sha256=9fca850d033c05126c1bf6a405a5dd6343eb01f27493cc5f89245cd76da0344b
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j3_r0_k0_v0.pt state_sha256=809bbbf3adbc93f23fca20d5f936e0c2ca75342bb75f46f595820e0c2fee3da8
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j2_r0_k0_v1.pt state_sha256=5b8e5fd95a0812a2ce44cadea36c65351a56d473c3134d0808c8e5dcc98ccbb7
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j3_r0_k0_v1.pt state_sha256=97308fb4d83d9567f563fbc4629076319912618a2a0a25ae4f158488aacc59ea
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j4_r0_k0_v1.pt state_sha256=5e15b37bd35aef781f1e979da7d140ec2aeca34709cad271d51f6bbe0616c69d
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j2_r0_k0_v2.pt state_sha256=1d86b883ed4c3985c5e2e8b8bcfca450d8a857d8ebd0a433b802e58a5862d1a7
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j2_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j4_r0_k0_v2.pt state_sha256=af03d9a17b61f2ce5ab68a130eff02f3551a6ead7fe9a73070edd52ac82c764c
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j4_r0_k0.csv.gz
+2026-12-24T04:28:12 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j3_r0_k0_v2.pt state_sha256=7b0a2582231f70d8086df9984465578135f9a8416d93277ed3a13168140b1733
+2026-12-24T04:28:12 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j3_r0_k0.csv.gz
+2026-12-24T04:28:16 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j1_r0_k0_v0.pt state_sha256=c59e4b0498a54c05e17419274e69e9cdab4839f6046073a4f09e80b47dd92939
+2026-12-24T04:28:16 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j5_r0_k0_v0.pt state_sha256=72dcef46550f45012ee5e924ea47f11def13a2a5781065032db0dc1fd2d48e77
+2026-12-24T04:28:17 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j5_r0_k0_v1.pt state_sha256=a966b2599f7e58acf298d409c999b8c8098a1fd6fe5a2c6bc5fa6daaa5d71184
+2026-12-24T04:28:17 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j1_r0_k0_v1.pt state_sha256=e9aaff684661c28690a0179d642881525d2760c1009bb196bdd88fedb5f5bc1c
+2026-12-24T05:01:35 INTERRUPTION 4: run under P7C-A2 (8 workers, started 2026-12-24T04:28:08) ran out of memory with only Terminal open; the researcher rebooted the Mac (boot ~04:48). Last logged job 27/750 (PF j2 r0 k0). The A2 start command is withdrawn. Not restarted; fits and jobs verified below.
+2026-12-24T05:01:51 VERIFIED after interruption 4 (results/tables/p7c/state_verify_20261224T050137.csv): 85/85 fits and 27/27 job files verified; nothing partial; nothing moved aside.
+2026-12-24T05:33:11 RESUME 4: restarted by the researcher from Terminal under P7C-A3 (fresh process per task, memory guard, 8 slots)
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v2.pt state_sha256=b13434ff1df9761353555cab279bf1e0009c0ffcdb895dfecf8e9ed836b52668
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v0.pt state_sha256=befba6f3d2827e904a2cc00111206b8b1cc70d16dacc4a5beb26d71220c0526e
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j1_r0_k0_v1.pt state_sha256=1e22ada6204d45b75e6b8f139358b5b0e69314ff92ab74e5a723702c6ccb25ca
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v1.pt state_sha256=cb931790467ab69ef1b7c03d7fb3dfd58d2987ef5daa17d2e5f656e627d6d9e0
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v0.pt state_sha256=3b6b915ab500e4edecdd2cf1519f5f97bb13941ebb4080b38ec196e1a961bc95
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v1.pt state_sha256=94d75d6378f3d323f9f03b69fe2c2c18be60d06db6560150a82cec7e6ae7f8a1
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j2_r0_k0_v2.pt state_sha256=1b14e6845c38a1181eb2e32c85c353ebb6bb814ab381c023b3df23cc4b5400f8
+2026-12-24T05:33:17 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v0.pt state_sha256=354352879d8abd3719f3491bd1e7658d507f92eb9b3462f996eedf6d5648db06
+2026-12-24T05:33:24 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j2_r0_k0.csv.gz
+2026-12-24T05:33:24 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j1_r0_k0.csv.gz
+2026-12-24T05:33:28 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j3_r0_k0_v2.pt state_sha256=5f07ed730371696912445cd7b3edb4c58121d33e4c2b7e0f880f1000ac223df8
+2026-12-24T05:33:28 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v0.pt state_sha256=ea93c035e6d06bd11d3f422ad5bbc27a1ca3b3cf4b36bc772215b32f10fddf25
+2026-12-24T05:33:28 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v1.pt state_sha256=a50f75c919d4e1929a4c3d7802ec023518f9aaa03929a8549b711d57af2fb67a
+2026-12-24T05:33:28 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v0.pt state_sha256=3ed09f96755db7612d27e6dffa2752923141457dcd7441d294cdb0444e84bbd5
+2026-12-24T05:33:28 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j4_r0_k0_v2.pt state_sha256=8b1d656483a20b5fb4996d932908be82c5822dddea484403ccf0b19934adfac4
+2026-12-24T05:33:28 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v1.pt state_sha256=8fe7079a91a7637862272539d5526327e2ea0f1daac9a133a8d47299b5ac1163
+2026-12-24T05:33:32 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v0.pt state_sha256=658b682a1a431c827e18c04214dedb8f15d61bc52f7a34c38cb7e6749e09a4c5
+2026-12-24T05:33:33 fit reused (checksums verified) data/interim/p7c/checkpoints/REF/j5_r0_k0_v2.pt state_sha256=d0c27ecb811c7801de556a8fb4900813beb8c41e05cb668a22f2aeb8ba1faaf0
+2026-12-24T05:33:34 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j3_r0_k0.csv.gz
+2026-12-24T05:33:34 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j4_r0_k0.csv.gz
+2026-12-24T05:33:38 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v1.pt state_sha256=8ce8d26ab1a151342ffdedd0ca1c42554c4f01e4d3c716f3b213c141b0c7efca
+2026-12-24T05:33:38 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v0.pt state_sha256=b4d0bfeaf3f88b562a4ac04c594ed55456325f2ba613f5da87936f549b898611
+2026-12-24T05:33:38 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v1.pt state_sha256=4c1c186da16e075597596cde6a39a238c7c6ba61ebbe6779ecfa8a8f304bf9d9
+2026-12-24T05:33:38 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j1_r0_k0_v2.pt state_sha256=65b3cd2a053b9eb4c92e8dae675c3cf6cc8e46945e82977be92dc3c393df6dc7
+2026-12-24T05:33:40 job result reused (fit checksums verified) data/interim/p7c/jobs/REF_j5_r0_k0.csv.gz
+2026-12-24T05:33:43 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j2_r0_k0_v2.pt state_sha256=f607c0b3de3e81322bcbbc115bfe85d7eb25da0c0e29dc280ac1780d9f3cd947
+2026-12-24T05:33:43 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v0.pt state_sha256=f2581b90d7151db9f0e51a5a644120637341875a5ccbdacc03f2adcdeca978f3
+2026-12-24T05:33:43 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v1.pt state_sha256=097def0caa48ace2caa5e2dbae54db8d135a786bb64bd9a939404aa314f90aa9
+2026-12-24T05:33:45 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j1_r0_k0.csv.gz
+2026-12-24T05:33:48 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v1.pt state_sha256=03221bedb099182c06bf1b6a4075f2d2247dbe648177863a042c6b56645f19c6
+2026-12-24T05:33:48 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j3_r0_k0_v2.pt state_sha256=647b3fe628b4217e8771bff26ab4192815d955a57ef640de3b0b1b6b87512757
+2026-12-24T05:33:48 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v0.pt state_sha256=faad7b95554698a0412522f31da173108abcb1acff48d5f9a787f473067c708c
+2026-12-24T05:33:48 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j4_r0_k0_v2.pt state_sha256=5f874f44f09498f9113eb033167ff549c3821c1fdd4d3c6f06b12dfb6cbb2b8b
+2026-12-24T05:33:50 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j2_r0_k0.csv.gz
+2026-12-24T05:33:53 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v2.pt state_sha256=c004f4a90caf500d5db90e9d349f238311920cceb33b24193ffe5c95bf48007d
+2026-12-24T05:33:53 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v0.pt state_sha256=f3872618d861bbe5706e19f6384fee0cbe21f4f44cf41e8459c0c637317b3906
+2026-12-24T05:33:53 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_full/j5_r0_k0_v1.pt state_sha256=a8f03f38ec8c822af8f46a9b070e136bac30d99109205c50baa05ab0f7fc5c63
+2026-12-24T05:33:56 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j3_r0_k0.csv.gz
+2026-12-24T05:33:56 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j4_r0_k0.csv.gz
+2026-12-24T05:33:59 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v1.pt state_sha256=0c16d4b46ba17075faa28acf977b1f74ebe9e0dd1e705d1de9c88b88d82a13da
+2026-12-24T05:33:59 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v2.pt state_sha256=b50ed29256cb1f36c5969cc5853b3baa2eadc61624ae2e39263c2342f9c1e8d0
+2026-12-24T05:33:59 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j1_r0_k0_v0.pt state_sha256=9f55777803946d04b6a5fa5944cc782deb0c31a519a17de8f8f7a069334f477c
+2026-12-24T05:34:01 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_full_j5_r0_k0.csv.gz
+2026-12-24T05:34:04 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v0.pt state_sha256=ab8ebd68dcba855ed2ff9b1f30ddd940769e6dce82b85c3267836ea264c2be5a
+2026-12-24T05:34:04 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v1.pt state_sha256=6a74ff9643aa2749bbe3901aa3f90603355d5b6678138102773b9277e44a1813
+2026-12-24T05:34:04 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j2_r0_k0_v2.pt state_sha256=e7ac43adf9d98f2934b9c6a3446a3f90ab9bfbe330f42d2d6d157f80a803f3f2
+2026-12-24T05:34:04 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v0.pt state_sha256=678f10eae4222d9a05c65a37829ca59c9863f43d66cae969b5614957bd60d738
+2026-12-24T05:34:06 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j1_r0_k0.csv.gz
+2026-12-24T05:34:09 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v2.pt state_sha256=0c37817da4009e5f268d69e4118be7df427cc1ac1757390751497a21d0c12005
+2026-12-24T05:34:09 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v0.pt state_sha256=e414e9df943d3706532d4a284bf0ea71df516ec8beff2079a1d6ffcc5bd5d7f8
+2026-12-24T05:34:09 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j3_r0_k0_v1.pt state_sha256=2f5ace2d96befc88f534ba7553e46b64c4bc2432c0db9d00f2feb3958e7366bf
+2026-12-24T05:34:11 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j2_r0_k0.csv.gz
+2026-12-24T05:34:14 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v1.pt state_sha256=2e25d931ffb49c8835ded75deb0efa6f9cdcc2a18e26b03b12cd75c291875467
+2026-12-24T05:34:15 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v1.pt state_sha256=6dbfef3437ec2a7c3d2f81c8ad780ab55336c76a0b41227c3a9bffcd725bebe2
+2026-12-24T05:34:15 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j4_r0_k0_v2.pt state_sha256=c93635781fd202d60ea7ea263290eab4f0edb7e982454cfe5914ab70dc0cce86
+2026-12-24T05:34:15 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v0.pt state_sha256=1f4848a03a58dc1d9f796745dc4cd82e4c2ea8ec31e022cfe9bbde328b52fca3
+2026-12-24T05:34:16 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j3_r0_k0.csv.gz
+2026-12-24T05:34:20 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v1.pt state_sha256=08288c6d1e4b6f4cae673860ac792c49efb9761827c19f26d59d9f7e7a2b83b7
+2026-12-24T05:34:20 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v0.pt state_sha256=3c2af57ed9523d8bf973e8c53de62f41469cadeffccb5f4e1066e588e7e7d992
+2026-12-24T05:34:20 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_SW_sd/j5_r0_k0_v2.pt state_sha256=477ebb703bef1b7db8121bde14d4c579d0a6e63af8e400c45396662fbc7eb5c5
+2026-12-24T05:34:22 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j4_r0_k0.csv.gz
+2026-12-24T05:34:25 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j2_r0_k0_v0.pt state_sha256=19664c7137eafc781316d95f98cd58f4f9770c23a78ac6d43300df6a4268dc12
+2026-12-24T05:34:25 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j2_r0_k0_v2.pt state_sha256=1d86b883ed4c3985c5e2e8b8bcfca450d8a857d8ebd0a433b802e58a5862d1a7
+2026-12-24T05:34:25 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j1_r0_k0_v2.pt state_sha256=8480169d432c8f31822f74782c32919260650abbeb3e16b52d3bf3a7494d5df1
+2026-12-24T05:34:25 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j2_r0_k0_v1.pt state_sha256=5b8e5fd95a0812a2ce44cadea36c65351a56d473c3134d0808c8e5dcc98ccbb7
+2026-12-24T05:34:27 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_SW_sd_j5_r0_k0.csv.gz
+2026-12-24T05:34:30 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j3_r0_k0_v0.pt state_sha256=809bbbf3adbc93f23fca20d5f936e0c2ca75342bb75f46f595820e0c2fee3da8
+2026-12-24T05:34:30 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j3_r0_k0_v2.pt state_sha256=7b0a2582231f70d8086df9984465578135f9a8416d93277ed3a13168140b1733
+2026-12-24T05:34:30 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j3_r0_k0_v1.pt state_sha256=97308fb4d83d9567f563fbc4629076319912618a2a0a25ae4f158488aacc59ea
+2026-12-24T05:34:32 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j1_r0_k0.csv.gz
+2026-12-24T05:34:32 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j2_r0_k0.csv.gz
+2026-12-24T05:34:35 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j4_r0_k0_v2.pt state_sha256=af03d9a17b61f2ce5ab68a130eff02f3551a6ead7fe9a73070edd52ac82c764c
+2026-12-24T05:34:35 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j4_r0_k0_v0.pt state_sha256=9fca850d033c05126c1bf6a405a5dd6343eb01f27493cc5f89245cd76da0344b
+2026-12-24T05:34:35 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j4_r0_k0_v1.pt state_sha256=5e15b37bd35aef781f1e979da7d140ec2aeca34709cad271d51f6bbe0616c69d
+2026-12-24T05:34:37 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j3_r0_k0.csv.gz
+2026-12-24T05:34:41 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j5_r0_k0_v2.pt state_sha256=4c370fef330afdb6d45ed58ae09b0b51ba25a86ef8402026fd90c74c6b180a48
+2026-12-24T05:34:41 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j5_r0_k0_v0.pt state_sha256=72dcef46550f45012ee5e924ea47f11def13a2a5781065032db0dc1fd2d48e77
+2026-12-24T05:34:41 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_F050/j5_r0_k0_v1.pt state_sha256=a966b2599f7e58acf298d409c999b8c8098a1fd6fe5a2c6bc5fa6daaa5d71184
+2026-12-24T05:34:41 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j1_r0_k0_v0.pt state_sha256=c59e4b0498a54c05e17419274e69e9cdab4839f6046073a4f09e80b47dd92939
+2026-12-24T05:34:43 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j4_r0_k0.csv.gz
+2026-12-24T05:34:46 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j1_r0_k0_v2.pt state_sha256=35747695e18ef07b8eff46f4522962f34b4a437d374915f3d0afed60a3e31fd5
+2026-12-24T05:34:46 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j1_r0_k0_v1.pt state_sha256=e9aaff684661c28690a0179d642881525d2760c1009bb196bdd88fedb5f5bc1c
+2026-12-24T05:34:46 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j2_r0_k0_v0.pt state_sha256=0b1e482de8f79e1812deab71f7f2bc70de085f751daafe9848030d1187f0482e
+2026-12-24T05:34:48 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_F050_j5_r0_k0.csv.gz
+2026-12-24T05:34:51 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j2_r0_k0_v1.pt state_sha256=53bfa51394e9f6624e945516c1ff8cf69411164ec67bb2abeb459c4bdc2e9ed7
+2026-12-24T05:34:51 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j3_r0_k0_v1.pt state_sha256=21a326f771f19b503603504da0de429ed95ed125407869720a54c833064d99ad
+2026-12-24T05:34:51 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j3_r0_k0_v0.pt state_sha256=417d924d99ec4808cc6c7601dea31c2a263639d612ba534105ca048a909f82c2
+2026-12-24T05:34:51 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j2_r0_k0_v2.pt state_sha256=2e4677844570f0315ded97525b2a481050194aafbe286594ad85c87961238488
+2026-12-24T05:34:53 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_G005_j1_r0_k0.csv.gz
+2026-12-24T05:34:56 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j4_r0_k0_v0.pt state_sha256=69582909da66b4ac49060a133d5b596cc84cf7905c2c138978888e7db9ed94c3
+2026-12-24T05:34:56 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j3_r0_k0_v2.pt state_sha256=2814c789de6095b6b20d8d6e591ca7c5d735e521c40bda9aec5cfdedfba36ffc
+2026-12-24T05:34:56 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j4_r0_k0_v1.pt state_sha256=d8a5e592d4d0012510a3bcf87d2811d02e5c50bb535843925e35736e3ed8fe7b
+2026-12-24T05:34:58 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_G005_j2_r0_k0.csv.gz
+2026-12-24T05:35:02 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j4_r0_k0_v2.pt state_sha256=87ab45b526dd2eb2a58bcac48606d7fb883128349ec8b723185ec8312cec8a66
+2026-12-24T05:35:02 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j5_r0_k0_v2.pt state_sha256=6170bd4d27b1fe987a6fd68a57751a84c8e2348e1ab1dfed234760564dd6853d
+2026-12-24T05:35:02 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j5_r0_k0_v1.pt state_sha256=0a3359d7a7c276483ea70294d7bf3d688cdde7118f05ab4354e8136c69a8b09a
+2026-12-24T05:35:02 fit reused (checksums verified) data/interim/p7c/checkpoints/R1_G005/j5_r0_k0_v0.pt state_sha256=d72a44517c78a475f27e300af5b014af79b1d8367cbebebd1503e16d65fc9658
+2026-12-24T05:35:03 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_G005_j3_r0_k0.csv.gz
+2026-12-24T05:35:07 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j1_r0_k0_v0.pt state_sha256=1d385baa990303dd7d268e1be011ddb4982a6e2e1194a43d1e17ca3011fb00f4
+2026-12-24T05:35:07 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j1_r0_k0_v2.pt state_sha256=f6cb276115e8685227e091e4604761d6701cf750a2bf40e3ff40e0a59299525f
+2026-12-24T05:35:07 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j1_r0_k0_v1.pt state_sha256=e69a4a507fd1e0df72630e79a49184be0e3dd907d7bbfce9eaf80111ec21d1cb
+2026-12-24T05:35:09 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_G005_j5_r0_k0.csv.gz
+2026-12-24T05:35:09 job result reused (fit checksums verified) data/interim/p7c/jobs/R1_G005_j4_r0_k0.csv.gz
+2026-12-24T05:35:12 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j2_r0_k0_v0.pt state_sha256=3b6f2f97ec3755f36545515be9badd316434f46c7830aa3c6dd5aec61b9c8dcf
+2026-12-24T05:35:12 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j2_r0_k0_v1.pt state_sha256=e6745dcfcea4e55c950a2866f6d83ba41174d7f5bf4934f149854f8fe9850b2c
+2026-12-24T05:35:12 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j2_r0_k0_v2.pt state_sha256=a2ed16895589cb02cc3d27bf1689962169ca10827ac02d2fd2c427473a6605d4
+2026-12-24T05:35:14 job result reused (fit checksums verified) data/interim/p7c/jobs/PF_j1_r0_k0.csv.gz
+2026-12-24T05:35:17 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j3_r0_k0_v1.pt state_sha256=f3ebd71ab5ffd8d21224c8d3bf251413ea461d36ab4e5fbe6343a068435d4dc4
+2026-12-24T05:35:17 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j3_r0_k0_v0.pt state_sha256=4fa6d54bb1fd26579a6f0f6f1790cf9894a6803f4760ca4e2db3972449d608e0
+2026-12-24T05:35:17 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j4_r0_k0_v0.pt state_sha256=6acfe64e8063dca67c4de5a7cc9e4c7c5cfdfc1f067c261ee52b183bdbffca69
+2026-12-24T05:35:19 job result reused (fit checksums verified) data/interim/p7c/jobs/PF_j2_r0_k0.csv.gz
+2026-12-24T05:35:23 fit reused (checksums verified) data/interim/p7c/checkpoints/PF/j5_r0_k0_v0.pt state_sha256=7e0bc0c628a2b1b282ba976511e005521f88164fae9c49343ab9cd8533cf945d

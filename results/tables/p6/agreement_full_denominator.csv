@@ -1,0 +1,33 @@
+status,quantity,denominator,value,note
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_median_matched_only,2961,0.019138888888888858,pre-registered summary: recordings with >= 1 matched onset only
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_median_matched_only,2961,10.25000000000098,"as above, ms"
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_p25_matched_only,2961,0.016362903225805848,pre-registered summary: recordings with >= 1 matched onset only
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_p25_matched_only,2961,10.249999999999204,"as above, ms"
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_p75_matched_only,2961,0.04570795454545468,pre-registered summary: recordings with >= 1 matched onset only
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_p75_matched_only,2961,28.80700000000047,"as above, ms"
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_p90_matched_only,2961,0.1442307692307683,pre-registered summary: recordings with >= 1 matched onset only
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_p90_matched_only,2961,69.75000000000087,"as above, ms"
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_median_full,3007,0.019482692307691243,failures counted as above every level (+inf)
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_median_full,3007,10.25000000000098,failures counted as +inf
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_p25_full,3007,0.016426282051280775,failures counted as above every level (+inf)
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_p25_full,3007,10.249999999999204,failures counted as +inf
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_p75_full,3007,0.0480279166666675,failures counted as above every level (+inf)
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_p75_full,3007,29.749999999999943,failures counted as +inf
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_frac_T_p90_full,3007,0.16563018867924326,failures counted as above every level (+inf)
+"post-audit, full denominator (descriptive; not pre-registered)",pooled_ms_p90_full,3007,70.25000000000095,failures counted as +inf
+"post-audit, full denominator (descriptive; not pre-registered)",failures_no_matched_onset,3007,46.0,recordings without any reference onset matched within 150 ms
+"post-audit, full denominator (descriptive; not pre-registered)",failure_rate,3007,0.015297638842700367,
+"post-audit, full denominator (descriptive; not pre-registered)",failures_with_reference_onsets_all_unmatched,3007,45.0,
+"post-audit, full denominator (descriptive; not pre-registered)",failures_without_reference_onsets,3007,1.0,
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.02_full,3007,0.5473894246757566,f = 0.02 (11.2 ms at median T_r); failures count as above
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.02_matched_only,2961,0.5558932792975346,pre-registered denominator
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.05_full,3007,0.7575656800798137,f = 0.05 (28 ms at median T_r); failures count as above
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.05_matched_only,2961,0.7693346842283012,pre-registered denominator
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.1_full,3007,0.8483538410375789,f = 0.1 (56 ms at median T_r); failures count as above
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.1_matched_only,2961,0.8615332657885849,pre-registered denominator
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.2_full,3007,0.9231792484203525,f = 0.2 (112 ms at median T_r); failures count as above
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.2_matched_only,2961,0.9375211077338736,pre-registered denominator
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.4_full,3007,0.9847023611572996,f = 0.4 (224 ms at median T_r); failures count as above
+"post-audit, full denominator (descriptive; not pre-registered)",share_below_f_0.4_matched_only,2961,1.0,pre-registered denominator
+"post-audit, full denominator (descriptive; not pre-registered)",share_recordings_with_any_unmatched_reference_onset,3006,0.3206919494344644,recordings with >= 1 reference onset
+"post-audit, full denominator (descriptive; not pre-registered)",share_reference_onsets_unmatched,122659,0.06804229612176849,denominator = reference onsets

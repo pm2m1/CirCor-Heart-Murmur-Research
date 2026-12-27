@@ -1,0 +1,74 @@
+G-FROZEN (CNN): PASS - 1831 frozen files equal the manifests
+2026-12-25T02:57:22 8 inference tasks done, 21 s
+2026-12-25T02:57:44 16 inference tasks done, 43 s
+2026-12-25T02:58:05 24 inference tasks done, 64 s
+2026-12-25T02:58:21 25 inference tasks done, 80 s
+2026-12-25T02:58:26 32 inference tasks done, 85 s
+2026-12-25T02:58:37 33 inference tasks done, 96 s
+2026-12-25T02:58:42 38 inference tasks done, 101 s
+2026-12-25T02:58:48 40 inference tasks done, 107 s
+2026-12-25T02:58:53 41 inference tasks done, 112 s
+2026-12-25T02:58:58 45 inference tasks done, 117 s
+2026-12-25T02:59:04 48 inference tasks done, 123 s
+2026-12-25T02:59:09 49 inference tasks done, 128 s
+2026-12-25T02:59:14 53 inference tasks done, 133 s
+2026-12-25T02:59:20 56 inference tasks done, 139 s
+2026-12-25T02:59:25 57 inference tasks done, 144 s
+2026-12-25T02:59:30 61 inference tasks done, 149 s
+2026-12-25T02:59:36 64 inference tasks done, 155 s
+2026-12-25T02:59:41 65 inference tasks done, 160 s
+2026-12-25T02:59:47 69 inference tasks done, 165 s
+2026-12-25T02:59:52 72 inference tasks done, 171 s
+2026-12-25T02:59:57 73 inference tasks done, 176 s
+2026-12-25T03:00:03 75 inference tasks done, 181 s
+2026-12-25T03:00:08 79 inference tasks done, 187 s
+2026-12-25T03:00:13 81 inference tasks done, 192 s
+2026-12-25T03:00:19 83 inference tasks done, 197 s
+2026-12-25T03:00:24 87 inference tasks done, 203 s
+2026-12-25T03:00:29 89 inference tasks done, 208 s
+2026-12-25T03:00:35 91 inference tasks done, 213 s
+2026-12-25T03:00:40 94 inference tasks done, 219 s
+2026-12-25T03:00:45 96 inference tasks done, 224 s
+2026-12-25T03:00:51 99 inference tasks done, 230 s
+2026-12-25T03:00:56 101 inference tasks done, 235 s
+2026-12-25T03:01:01 104 inference tasks done, 240 s
+2026-12-25T03:01:07 106 inference tasks done, 246 s
+2026-12-25T03:01:12 109 inference tasks done, 251 s
+2026-12-25T03:01:17 111 inference tasks done, 256 s
+2026-12-25T03:01:23 114 inference tasks done, 262 s
+2026-12-25T03:01:28 115 inference tasks done, 267 s
+2026-12-25T03:01:33 119 inference tasks done, 272 s
+2026-12-25T03:01:39 121 inference tasks done, 278 s
+2026-12-25T03:01:44 123 inference tasks done, 283 s
+2026-12-25T03:01:49 127 inference tasks done, 288 s
+2026-12-25T03:01:55 131 inference tasks done, 294 s
+2026-12-25T03:02:00 135 inference tasks done, 299 s
+2026-12-25T03:02:11 139 inference tasks done, 310 s
+2026-12-25T03:02:16 143 inference tasks done, 315 s
+2026-12-25T03:02:21 147 inference tasks done, 320 s
+2026-12-25T03:02:32 152 inference tasks done, 331 s
+2026-12-25T03:02:37 155 inference tasks done, 336 s
+2026-12-25T03:02:43 158 inference tasks done, 342 s
+2026-12-25T03:02:48 160 inference tasks done, 347 s
+2026-12-25T03:02:53 166 inference tasks done, 352 s
+2026-12-25T03:02:59 168 inference tasks done, 357 s
+2026-12-25T03:03:09 175 inference tasks done, 368 s
+2026-12-25T03:03:15 176 inference tasks done, 373 s
+2026-12-25T03:03:25 184 inference tasks done, 384 s
+2026-12-25T03:03:41 192 inference tasks done, 400 s
+2026-12-25T03:03:57 200 inference tasks done, 416 s
+2026-12-25T03:04:13 208 inference tasks done, 432 s
+2026-12-25T03:04:29 216 inference tasks done, 447 s
+2026-12-25T03:04:44 224 inference tasks done, 463 s
+2026-12-25T03:05:00 232 inference tasks done, 479 s
+2026-12-25T03:05:16 240 inference tasks done, 495 s
+2026-12-25T03:05:32 248 inference tasks done, 511 s
+2026-12-25T03:05:42 250 inference tasks done, 521 s
+G-ZERO (CNN REF): PASS - 21850 scores, max |diff| 0 (tolerance 1e-6), input SHA-256 identical
+G-LABELS (CNN REF, full support): PASS - encoder-input hashes equal the committed ones
+G-ZERO (CNN PF): PASS - 21850 scores, max |diff| 0 (tolerance 1e-6), input SHA-256 identical
+G-LABELS (CNN PF, full support): PASS - encoder-input hashes equal the committed ones
+G-LABELS, G-KEYS (CNN cs arms): PASS - same patients, recordings and encoder input in REFcs, DEPcs, PFcs
+G-LABELS, G-KEYS (CNN es arms): PASS - same patients, recordings and encoder input in REFes, DEPes
+G-PF (CNN): PASS - PF inputs and scores on cs identical from either segmenter's labels
+inference saved 196650

@@ -1,0 +1,13 @@
+gate,passed,detail
+G-LOCK,True,configs/protocol_phase7e_lock_a1.sha256 and the original lock verified
+G-FROZEN,True,973 frozen inputs equal the manifests
+run gates (gate_weka.csv),True,"3 rows, all passed"
+run gates (gate_e5.csv),True,"2 rows, all passed"
+run gates (gate_codepath_bytes.csv),True,"200 rows, all passed"
+run gates (gate_codepath_retrain.csv),True,"12 rows, all passed"
+G1 (build),True,max |diff| 0 over 25 folds
+G-LABELS (build),True,9684283 explicit checks passed in scripts/p7e_build.py
+G-KEYS,True,"362 model x regime x arm x seed blocks: 874 patients x 5 repeats, keys / subject / y equal the folds file (0 bad: [])"
+G-BOOT,True,"2000 resamples, all finite"
+G-FLOOR,True,"Arm A AUROC 0.7995 [0.7567, 0.8413] (recorded; >= 0.65)"
+G-RF-REPRO,True,Arm A AUROC equals results/tables/p6/auroc.csv (0.7994855512)

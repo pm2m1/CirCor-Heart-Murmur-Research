@@ -1,0 +1,18 @@
+gate,detail,passed,value
+build,build log ends with 'exit 0' (rc 0) and reports G-LOCK/G-DATA/G-VAL/G-GROUP/G-SUPPORT/G-A1-SFULL pass,True,exit 0
+build,feature-hash manifest (78 files),True,78/78
+G-KEYS,"loso: identical keys, folds, labels in every set x classifier block; expected set lists",True,284 blocks; bad []
+G-R2,"loso stft: deployed H->H == retrained H->H (RF, SMO)",True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-IDENT,"loso stft: identical-label stratum H->S score == H->H score (RF, SMO; 5166 rows)",True,0.0
+G-A1-KEYS,loso stft: H->S_full keys/folds/labels == H->H; trained on H; H thresholds,True,5742
+G-A1-IDENT,"loso stft: identical-label, nothing added: H->S_full == H->H (RF, SMO; 4992 rows)",True,0.0
+G-R2,"loso wpd: deployed H->H == retrained H->H (RF, SMO)",True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-IDENT,"loso wpd: identical-label stratum H->S score == H->H score (RF, SMO; 5166 rows)",True,0.0
+G-A1-KEYS,loso wpd: H->S_full keys/folds/labels == H->H; trained on H; H thresholds,True,5742
+G-A1-IDENT,"loso wpd: identical-label, nothing added: H->S_full == H->H (RF, SMO; 4992 rows)",True,0.0
+G-KEYS,"trainingb: identical keys, folds, labels in every set x classifier block; expected set lists",True,24 blocks; bad []
+G-R2,"trainingb stft: deployed H->H == retrained H->H (RF, SMO)",True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-IDENT,"trainingb stft: identical-label stratum H->S score == H->H score (RF, SMO; 3350 rows)",True,0.0
+G-R2,"trainingb wpd: deployed H->H == retrained H->H (RF, SMO)",True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"
+G-IDENT,"trainingb wpd: identical-label stratum H->S score == H->H score (RF, SMO; 3350 rows)",True,0.0
+G-REPRO,"H, LOSO, stft, RF and SMO trained twice: identical predictions and thresholds",True,"{""score"": 0.0, ""thr_spec80"": 0.0, ""thr_wacc"": 0.0}"

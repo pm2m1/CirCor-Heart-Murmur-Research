@@ -1,0 +1,13 @@
+$ java -Xmx2g -cp /Users/kiyo/Desktop/ec418-circor-research/tools/weka.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/mtj.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/arpack_combined.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/core.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/build WekaBatchRunner experiments/p7e_gate_r1/jobs_1.tsv
+WEKA version 3.9.7
+Dec 24, 2026 9:13:19 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeSystemARPACK
+Dec 24, 2026 9:13:19 PM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeRefARPACK
+job P6G05k101_stft|RF|0|0|outer ok train=699 test=175 fit_s=1.100 predict_s=0.0298 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P6G05k101_stft|SMO|0|0|outer ok train=699 test=175 fit_s=0.125 predict_s=0.0081 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job P6G05k303_stft|RF|2|2|outer ok train=699 test=175 fit_s=0.603 predict_s=0.0121 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P6G05k303_stft|SMO|2|2|outer ok train=699 test=175 fit_s=0.036 predict_s=0.0012 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+job P6G05k505_stft|RF|4|4|outer ok train=699 test=175 fit_s=0.461 predict_s=0.0071 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job P6G05k505_stft|SMO|4|4|outer ok train=699 test=175 fit_s=0.043 predict_s=0.0009 spec=weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -M -V 5 -W 1 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+completed 6/6 jobs

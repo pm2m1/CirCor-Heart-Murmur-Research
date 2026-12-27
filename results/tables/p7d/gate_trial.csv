@@ -1,0 +1,3 @@
+model,patients,max_abs_diff,identical
+contrast,175,0.0,True
+linear,175,0.0,True

@@ -1,0 +1,3 @@
+check,passed,value
+build log ends with 'exit 0',True,exit 0
+feature-hash manifest: files and hashes,True,2700/2700 match; expected 2700 files

@@ -1,0 +1,135 @@
+{
+ "concurrency": [
+  {
+   "epochs_per_sec_total": 0.8545240310515785,
+   "max_sec_per_epoch": 1.1702421039808542,
+   "mean_sec_per_epoch": 1.1702421039808542,
+   "wall_sec": 7.5123726250603795,
+   "workers": 1
+  },
+  {
+   "epochs_per_sec_total": 1.32171311620917,
+   "max_sec_per_epoch": 1.5136190727353096,
+   "mean_sec_per_epoch": 1.513187677017413,
+   "wall_sec": 9.122932291124016,
+   "workers": 2
+  },
+  {
+   "epochs_per_sec_total": 1.8004090604547656,
+   "max_sec_per_epoch": 1.689607614534907,
+   "mean_sec_per_epoch": 1.6662879930421088,
+   "wall_sec": 9.973214624915272,
+   "workers": 3
+  },
+  {
+   "epochs_per_sec_total": 1.9806382271385816,
+   "max_sec_per_epoch": 2.0306916979607195,
+   "mean_sec_per_epoch": 2.019551044300897,
+   "wall_sec": 11.81589808408171,
+   "workers": 4
+  }
+ ],
+ "estimate": {
+  "concurrency_gain": 2.317826246151563,
+  "fit_upper_bound_sec": {
+   "pf": 12.22622362192114,
+   "pp": 15.146632832256728
+  },
+  "fits_per_arm": 375,
+  "hours_all_6_arms": 9.38108909754446,
+  "hours_core_4_arms": 6.1890984458030935,
+  "hours_deployed_scoring": 0.10932643506364803,
+  "hours_per_arm_upper_bound": {
+   "F050_R1": 1.5959953258706838,
+   "G005_R1": 1.5959953258706838,
+   "PF": 1.2917860331273934,
+   "REF": 1.5959953258706838,
+   "SW_full_R1": 1.5959953258706838,
+   "SW_sd_R1": 1.5959953258706838
+  },
+  "max_epochs": 30,
+  "sec_per_epoch_pf": 0.4075407873973713,
+  "sec_per_epoch_pf_single": 0.7470205519348383,
+  "sec_per_epoch_pp": 0.5048877610752243,
+  "sec_per_epoch_pp_single": 0.9254571459023282,
+  "sec_score_175": 0.08746114805091841,
+  "workers": 4
+ },
+ "param_counts": {
+  "pf": {
+   "encoder": 49376,
+   "head": 6205,
+   "total": 55581
+  },
+  "pp": {
+   "encoder": 49376,
+   "head": 6209,
+   "total": 55585
+  }
+ },
+ "reproducibility": {
+  "cpu_rerun_max_abs_score_diff_1epoch": 0.0,
+  "mps_deterministic_algorithms_error": "",
+  "mps_deterministic_algorithms_ok": true,
+  "mps_deterministic_vs_default_max_abs_score_diff": 0.0,
+  "mps_rerun_max_abs_param_diff": 0.0,
+  "mps_rerun_max_abs_score_diff": 0.0,
+  "mps_vs_cpu_max_abs_score_diff_1epoch": 8.255243301391602e-06
+ },
+ "sizes": {
+  "mean_recs_per_patient": 3.440503432494279,
+  "median_selected_windows": 12.0,
+  "test_patients": 175,
+  "train_active_frames": 2545625,
+  "train_patients": 466,
+  "train_recordings": 1623,
+  "val_patients": 233
+ },
+ "timing": [
+  {
+   "device": "mps",
+   "epochs": 4,
+   "kind": "pp",
+   "mps_driver_bytes": 2221277184,
+   "rss_peak_bytes": 3207757824,
+   "sec_per_epoch": 1.1816528543131426,
+   "sec_score_test": 0.1706908750347793
+  },
+  {
+   "device": "mps",
+   "epochs": 4,
+   "kind": "pf",
+   "mps_driver_bytes": 2221277184,
+   "rss_peak_bytes": 3457679360,
+   "sec_per_epoch": 0.7470205519348383,
+   "sec_score_test": 0.14994095917791128
+  },
+  {
+   "device": "mps",
+   "epochs": 4,
+   "kind": "pp",
+   "mps_driver_bytes": 2221277184,
+   "rss_peak_bytes": 3463938048,
+   "sec_per_epoch": 0.6692614374915138,
+   "sec_score_test": NaN
+  },
+  {
+   "device": "cpu",
+   "epochs": 1,
+   "kind": "pp",
+   "mps_driver_bytes": 2221277184,
+   "rss_peak_bytes": 4215455744,
+   "sec_per_epoch": 2.4446820421144366,
+   "sec_score_test": 0.3009537081234157
+  }
+ ],
+ "versions": {
+  "chip": "Apple M5 Pro",
+  "machine": "arm64",
+  "mps_available": true,
+  "numpy": "2.5.4",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "python": "3.12.14",
+  "torch": "2.15.0"
+ }
+}

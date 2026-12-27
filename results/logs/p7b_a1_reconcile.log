@@ -1,0 +1,64 @@
+== P7B-A1 reconciliation (outcome-blind) ==
+                                                                                 definition  numerator  denominator    share
+                                a: common support, eligible recordings (registered stratum)        288       2871.0 0.100313
+                                a: common support, recordings with non-empty common support        290       2873.0 0.100940
+                           a: common support, all annotated (empty support = no difference)        290       3153.0 0.091976
+                                       b1: full H timeline incl. noisy spans, all annotated        657       3153.0 0.208373
+                                    b2: union H/S timeline incl. noisy spans, all annotated        657       3153.0 0.208373
+                       c: common support, empty support counted as different, all annotated        570       3153.0 0.180780
+                         d1: annotation rows differ (noise markers included), all annotated        657       3153.0 0.208373
+                                   d2: state rows outside noisy spans differ, all annotated        372       3153.0 0.117983
+                                                       b1 restricted to eligible recordings        375       2871.0 0.130617
+                                                       d1 restricted to eligible recordings        375       2871.0 0.130617
+                                           recordings with >= 1 H noisy span, all annotated        399       3153.0 0.126546
+                                                                d1 among SQI = 1 recordings        379       2874.0 0.131872
+                                                                d1 among SQI = 0 recordings        278        279.0 0.996416
+                           d1 but not d2 (rows differ only by noise marking), all annotated        285       3153.0 0.090390
+                                recordings needed for 22.8 % of 3,153 (reference, not data)        719       3153.0 0.228037
+                                       beats (H S1 rows outside noisy spans), all annotated      84426          NaN      NaN
+                                                         beat differs (rows), all annotated       4244      84426.0 0.050269
+                                                  beat differs (columns, b2), all annotated       4242      84426.0 0.050245
+             S S1 rows inside H noisy spans (beats replaced by a noise mark), all annotated       7331          NaN      NaN
+                             beat differs (rows) + S beats inside noisy spans, over H beats      11575      84426.0 0.137102
+beat differs (rows) + S beats inside noisy spans, over H beats + S beats inside noisy spans      11575      91757.0 0.126148
+                                                   beat differs (rows), eligible recordings       4232      84414.0 0.050134
+                                            beat differs (columns, b2), eligible recordings       4230      84414.0 0.050110
+
+== differing columns (b2) by region and recording ==
+                 region recording  differing_cols  share_of_all_differing
+H_noisy_span_S_labelled  excluded          622544                0.653477
+H_noisy_span_S_labelled  eligible          148350                0.155721
+        H_only_labelled  excluded               0                0.000000
+        H_only_labelled  eligible               0                0.000000
+        S_only_labelled  excluded             110                0.000115
+        S_only_labelled  eligible            7359                0.007725
+         common_support  excluded             530                0.000556
+         common_support  eligible          173771                0.182405
+total differing columns: 952664
+
+== label-difference / identical strata by source and class (eligible) ==
+    source          stratum  normal  abnormal  within_source_pairs  share_of_stratum_pairs
+training-a        identical      90       206                18540                0.071821
+training-a label_difference      26        70                 1820                0.533724
+training-b        identical     270        65                17550                0.067986
+training-b label_difference      25         8                  200                0.058651
+training-c        identical       5         5                   25                0.000097
+training-c label_difference       2        15                   30                0.008798
+training-d        identical      25        13                  325                0.001259
+training-d label_difference       1        13                   13                0.003812
+training-e        identical    1681       131               220211                0.853061
+training-e label_difference      99        13                 1287                0.377419
+training-f        identical      71        21                 1491                0.005776
+training-f label_difference       6        10                   60                0.017595
+       all        identical    2142       441               258142                1.000000
+       all label_difference     159       129                 3410                1.000000
+
+== S_full (all S-labelled columns) within eligible recordings ==
+    source  eligible  sfull_differs  cols_common  sfull_cols  added  added_in_noise  added_H_unlabelled  recs_with_noise  share_cols_added
+training-a       392             12      1589693     1605587  15894           15357                 537               12          0.009899
+training-b       368              8       365054      367020   1966            1651                 315                8          0.005357
+training-c        27              0       174299      174299      0               0                   0                0          0.000000
+training-d        52             18        90779       98919   8140            7008                1132               18          0.082290
+training-e      1924             56      5468187     5561632  93445           89116                4329               56          0.016802
+training-f       108             23       410366      446630  36264           35218                1046               23          0.081195
+       all      2871            117      8098378     8254087 155709          148350                7359              117          0.018864

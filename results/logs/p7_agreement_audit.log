@@ -1,0 +1,70 @@
+== class contrasts (subject-clustered bootstrap, 2000, seed 2) ==
+                 metric            group  n_recordings     value   ci95_lo   ci95_hi
+           failure_rate          Present           616  0.011364  0.003284  0.022072
+           failure_rate           Absent          2391  0.016311  0.011059  0.022026
+           failure_rate Present - Absent          3007 -0.004948 -0.014690  0.006825
+    share_any_unmatched          Present           616  0.269481  0.222587  0.319634
+    share_any_unmatched           Absent          2391  0.333891  0.309908  0.357512
+    share_any_unmatched Present - Absent          3007 -0.064411 -0.116611 -0.009567
+ share_onsets_unmatched          Present           616  0.055772  0.040741  0.072618
+ share_onsets_unmatched           Absent          2391  0.071380  0.063099  0.080132
+ share_onsets_unmatched Present - Absent          3007 -0.015609 -0.033315  0.003498
+median_err_frac_matched          Present           616  0.020398  0.019712  0.022384
+median_err_frac_matched           Absent          2391  0.018981  0.018609  0.019449
+median_err_frac_matched Present - Absent          3007  0.001416  0.000461  0.003407
+         eligible_share          Present           616  0.992208  0.982873  0.998742
+         eligible_share           Absent          2391  0.993894  0.990588  0.996776
+         eligible_share Present - Absent          3007 -0.001686 -0.011074  0.005979
+
+failures: 46 of 3007 | by class: {'Absent': 39, 'Present': 7}
+failed recordings with zero reference onsets: 1
+patients with >= 1 failed recording: {'sum': {0: 35, 1: 6}, 'size': {0: 695, 1: 179}}
+
+tertile cut points: {'duration_s': [19.95, 27.79], 'hr_bpm': [96.2, 115.4], 'ref_annotated_frac': [0.366, 0.748]}
+
+medians by failure status:
+        ref_annotated_frac  duration_s      hr_bpm
+fail                                             
+False            0.542769      21.504  105.633803
+True             0.327353      19.864  115.384615
+
+== strata ==
+         variable      level  murmur  n_recordings  failures  failure_rate  share_any_unmatched  share_onsets_unmatched  median_err_frac_matched  eligible_share
+         location         AV  Absent           603        11      0.018242             0.436153                0.103327                 0.020570        0.994362
+         location         AV Present           152         2      0.013158             0.375000                0.102109                 0.020437        0.994737
+         location         MV  Absent           637         7      0.010989             0.355346                0.080386                 0.019712        0.996860
+         location         MV Present           172         3      0.017442             0.255814                0.055649                 0.020678        0.994186
+         location         PV  Absent           586        14      0.023891             0.315700                0.066727                 0.018304        0.990102
+         location         PV Present           147         2      0.013605             0.238095                0.047453                 0.021354        0.986395
+         location        Phc  Absent             2         0      0.000000             0.500000                0.055556                 0.014222        1.000000
+         location        Phc Present             2         0      0.000000             0.000000                0.000000                 0.040513        1.000000
+         location         TV  Absent           563         7      0.012433             0.218472                0.043311                 0.018304        0.993961
+         location         TV Present           143         0      0.000000             0.209790                0.025561                 0.019712        0.993007
+              age Adolescent  Absent           190         0      0.000000             0.284211                0.033094                 0.017083        1.000000
+              age Adolescent Present            60         0      0.000000             0.166667                0.034469                 0.014236        1.000000
+              age      Child  Absent          1810        34      0.018785             0.309945                0.066173                 0.018842        0.994254
+              age      Child Present           480         6      0.012500             0.254167                0.043353                 0.020540        0.990000
+              age     Infant  Absent           168         4      0.023810             0.648810                0.298618                 0.055293        0.975000
+              age     Infant Present            54         1      0.018519             0.462963                0.213378                 0.034389        1.000000
+              age    Neonate  Absent             6         0      0.000000             0.666667                0.289617                 0.020479        1.000000
+              age    Neonate Present             2         0      0.000000             0.500000                0.227273                 0.020887        1.000000
+              age    missing  Absent           217         1      0.004608             0.324074                0.049434                 0.017486        1.000000
+              age    missing Present            20         0      0.000000             0.400000                0.066667                 0.020012        1.000000
+ duration_tertile      short  Absent           795        24      0.030189             0.301887                0.093669                 0.019123        0.981635
+ duration_tertile      short Present           225         0      0.000000             0.222222                0.048643                 0.022384        0.978667
+ duration_tertile     middle  Absent           761         9      0.011827             0.346912                0.083549                 0.019101        1.000000
+ duration_tertile     middle Present           225         5      0.022222             0.271111                0.063690                 0.019712        1.000000
+ duration_tertile       long  Absent           835         6      0.007186             0.352518                0.049471                 0.018750        1.000000
+ duration_tertile       long Present           166         2      0.012048             0.331325                0.053190                 0.019714        1.000000
+       hr_tertile        low  Absent           802         2      0.002494             0.342893                0.086310                 0.015361        1.000000
+       hr_tertile        low Present           226         0      0.000000             0.358407                0.100313                 0.016021        1.000000
+       hr_tertile     middle  Absent           809        21      0.025958             0.168317                0.037666                 0.018304        1.000000
+       hr_tertile     middle Present           247         2      0.008097             0.145749                0.019802                 0.019531        0.999190
+       hr_tertile       high  Absent           780        16      0.020513             0.496154                0.101642                 0.068666        0.981282
+       hr_tertile       high Present           143         5      0.034965             0.342657                0.066136                 0.041342        0.967832
+ref_annot_tertile        low  Absent           816        20      0.024510             0.498160                0.189543                 0.034019        0.992892
+ref_annot_tertile        low Present           187         5      0.026738             0.438503                0.180811                 0.048372        0.994652
+ref_annot_tertile     middle  Absent           811        13      0.016030             0.272503                0.074400                 0.018750        0.989149
+ref_annot_tertile     middle Present           191         2      0.010471             0.219895                0.059072                 0.020678        0.981152
+ref_annot_tertile       high  Absent           764         6      0.007853             0.223822                0.031885                 0.017413        1.000000
+ref_annot_tertile       high Present           238         0      0.000000             0.176471                0.024251                 0.018304        0.999160

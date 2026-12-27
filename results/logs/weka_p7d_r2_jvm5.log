@@ -1,0 +1,22 @@
+$ java -Xmx2g -cp /Users/kiyo/Desktop/ec418-circor-research/tools/weka.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/mtj.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/arpack_combined.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/core.jar:/Users/kiyo/Desktop/ec418-circor-research/tools/build WekaBatchRunner experiments/p7d_r2/jobs_5.tsv
+WEKA version 3.9.7
+Dec 25, 2026 2:56:24 AM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeSystemARPACK
+Dec 25, 2026 2:56:24 AM com.github.fommil.netlib.ARPACK <clinit>
+WARNING: Failed to load implementation from: com.github.fommil.netlib.NativeRefARPACK
+job REFcs|RF|0|1|outer ok train=700 test=174 fit_s=0.775 predict_s=0.0157 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPes|RF|0|2|outer ok train=699 test=175 fit_s=0.509 predict_s=0.0225 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPcs|RF|0|4|outer ok train=699 test=175 fit_s=0.455 predict_s=0.0169 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPall|RF|1|0|outer ok train=700 test=174 fit_s=0.497 predict_s=0.0160 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job REFes|RF|1|2|outer ok train=699 test=175 fit_s=0.412 predict_s=0.0214 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job REFcs|RF|1|4|outer ok train=699 test=175 fit_s=0.460 predict_s=0.0090 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPes|RF|2|0|outer ok train=700 test=174 fit_s=0.486 predict_s=0.0103 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPcs|RF|2|2|outer ok train=699 test=175 fit_s=0.500 predict_s=0.0208 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPall|RF|2|3|outer ok train=699 test=175 fit_s=0.485 predict_s=0.0159 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job REFes|RF|3|0|outer ok train=700 test=174 fit_s=0.488 predict_s=0.0221 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job REFcs|RF|3|2|outer ok train=699 test=175 fit_s=0.483 predict_s=0.0139 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPes|RF|3|3|outer ok train=699 test=175 fit_s=0.479 predict_s=0.0141 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPcs|RF|4|0|outer ok train=700 test=174 fit_s=0.412 predict_s=0.0122 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job DEPall|RF|4|1|outer ok train=699 test=175 fit_s=0.475 predict_s=0.0126 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+job REFes|RF|4|3|outer ok train=699 test=175 fit_s=0.477 predict_s=0.0162 spec=weka.classifiers.trees.RandomForest -I 300 -K 0 -S 1 -num-slots 1
+completed 15/15 jobs

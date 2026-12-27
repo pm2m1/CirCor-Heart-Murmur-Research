@@ -1,0 +1,7 @@
+source,all_recordings,without_annotation,recordings,normal,abnormal,unsure_sqi0,abnormal_by_sqi0,with_noise_spans,dur_median_s,dur_min_s,dur_max_s
+training-a,409,0,409,117.0,292.0,17,16.0,29,35.5965,9.265,36.502
+training-b,490,0,490,386.0,104.0,122,31.0,130,8.0,5.3055,8.0
+training-c,31,0,31,7.0,24.0,4,4.0,4,44.42,9.649,121.9985
+training-d,55,0,55,27.0,28.0,3,2.0,21,12.329,6.6075,48.54
+training-e,2141,87,2054,1871.0,183.0,128,37.0,186,21.1655,8.057,101.673
+training-f,114,0,114,80.0,34.0,5,3.0,29,31.728,29.376,59.616

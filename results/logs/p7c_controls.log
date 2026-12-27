@@ -1,0 +1,25 @@
+positive: 400 patients, 800 recordings, 200 fold groups, G-TWIN pass; outer fold sizes [80, 80, 80, 80, 80]
+negative: 400 patients, 800 recordings, 400 fold groups, G-TWIN pass; outer fold sizes [80, 80, 80, 80, 80]
+ control                                                     quantity    value       criterion passed
+positive                              phase-pooled clean AUROC (pp:A) 1.000000         >= 0.95   True
+positive                                      phase-free AUROC (pf:A) 0.500005         <= 0.60   True
+positive         collapse: pp clean - pp deployed full swap (pp:F100) 1.000000         >= 0.30   True
+positive phase-pooled deployed full swap AUROC (pp:F100), descriptive 0.000000                   None
+negative                              phase-pooled clean AUROC (pp:A) 0.498723 in [0.40, 0.60]   True
+negative                                      phase-free AUROC (pf:A) 0.513180 in [0.40, 0.60]   True
+negative              phase-pooled deployed full swap AUROC (pp:F100) 0.477855 in [0.40, 0.60]   True
+ control   model     mean      std      min      max
+negative    pf:A 0.513180 0.023812 0.486462 0.542412
+negative    pp:A 0.498723 0.041788 0.457987 0.553575
+negative pp:F100 0.477855 0.040234 0.439675 0.531175
+positive    pf:A 0.500005 0.000021 0.499987 0.500038
+positive    pp:A 1.000000 0.000000 1.000000 1.000000
+positive pp:F100 0.000000 0.000000 0.000000 0.000000
+ control kind  best_epoch_median  epochs_run_median  at_cap  fits
+negative   pf                3.0               10.0       1    75
+negative   pp                4.0               11.0       2    75
+positive   pf                6.0               13.0       2    75
+positive   pp                9.0               16.0       0    75
+fits 300; wall 396 s
+POSITIVE CONTROL: PASS; NEGATIVE CONTROL: PASS
+exit 0

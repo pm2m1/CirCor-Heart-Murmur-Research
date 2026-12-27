@@ -1,0 +1,9 @@
+region,recording,differing_cols,share_of_all_differing
+H_noisy_span_S_labelled,excluded,622544,0.653477
+H_noisy_span_S_labelled,eligible,148350,0.155721
+H_only_labelled,excluded,0,0
+H_only_labelled,eligible,0,0
+S_only_labelled,excluded,110,0.000115466
+S_only_labelled,eligible,7359,0.00772465
+common_support,excluded,530,0.000556335
+common_support,eligible,173771,0.182405

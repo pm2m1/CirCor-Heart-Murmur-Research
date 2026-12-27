@@ -1,0 +1,26 @@
+D3 label-permutation null: LOSO outer fold 4 (train a,b,c,d,f; test training-e), H stft, WEKA RF; training labels permuted (default_rng(1000+i).permutation), test labels unchanged
+n_train 947 (abnormal 426), n_test 1924 (abnormal 144)
+   run  test_auroc
+  orig    0.409621
+perm00    0.353076
+perm01    0.635130
+perm02    0.469452
+perm03    0.337217
+perm04    0.776797
+perm05    0.359276
+perm06    0.539199
+perm07    0.545071
+perm08    0.611088
+perm09    0.638031
+perm10    0.553024
+perm11    0.385419
+perm12    0.805019
+perm13    0.445870
+perm14    0.545995
+perm15    0.613159
+perm16    0.792948
+perm17    0.575064
+perm18    0.673894
+perm19    0.407672
+unpermuted test AUROC 0.4096; permuted: mean 0.5531, sd 0.1450, min 0.3372, max 0.8050; share of permutations below the unpermuted value 0.25
+sampling SD of a fixed, label-independent score's AUROC on this test set (Hanley-McNeil at A = 0.5, n1 144, n0 1780): 0.0250; observed SD across permutations / this value = 5.8

@@ -1,0 +1,16 @@
+status,metric,group,n_recordings,value,ci95_lo,ci95_hi
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",failure_rate,Present,616,0.0113636,0.00328407,0.0220716
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",failure_rate,Absent,2391,0.0163112,0.0110591,0.0220255
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",failure_rate,Present - Absent,3007,-0.00494753,-0.0146903,0.00682467
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",share_any_unmatched,Present,616,0.269481,0.222587,0.319634
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",share_any_unmatched,Absent,2391,0.333891,0.309908,0.357512
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",share_any_unmatched,Present - Absent,3007,-0.0644107,-0.116611,-0.00956725
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",share_onsets_unmatched,Present,616,0.0557716,0.0407411,0.0726175
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",share_onsets_unmatched,Absent,2391,0.0713804,0.0630994,0.0801318
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",share_onsets_unmatched,Present - Absent,3007,-0.0156088,-0.0333151,0.00349776
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",median_err_frac_matched,Present,616,0.020398,0.0197115,0.0223842
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",median_err_frac_matched,Absent,2391,0.0189815,0.0186086,0.0194489
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",median_err_frac_matched,Present - Absent,3007,0.00141648,0.000460726,0.00340717
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",eligible_share,Present,616,0.992208,0.982873,0.998742
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",eligible_share,Absent,2391,0.993894,0.990588,0.996776
+"descriptive (Phase-7A Part 1; agreement and eligibility only, no model output)",eligible_share,Present - Absent,3007,-0.00168598,-0.0110743,0.00597869

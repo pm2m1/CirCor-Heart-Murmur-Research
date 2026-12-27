@@ -1,0 +1,4 @@
+r0 f0: 19775 rows, C(A) = 1.0, 44 s
+   model  patients  max_abs_diff  identical
+contrast       175           0.0       True
+  linear       175           0.0       True

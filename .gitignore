@@ -9,6 +9,26 @@ tools/build/
 .DS_Store
 .venv-scat/
 data/external/
+.venv-deep/
+# CinC template (downloaded by paper/get_cinc_template.sh) and LaTeX output
+paper/cinc.cls
+paper/cinc.bst
+paper/balance.sty
+paper/main.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+# IEEEtran (downloaded by paper_embc/get_ieee_template.sh) and LaTeX output
+paper_embc/IEEEtran.cls
+paper_embc/IEEEtran.bst
+paper_embc/main.pdf
+paper_embc/*.aux
+paper_embc/*.bbl
+paper_embc/*.blg
+paper_embc/*.log
+paper_embc/*.out
 
 # Coursework submission artifacts (maintained locally)
 submission/

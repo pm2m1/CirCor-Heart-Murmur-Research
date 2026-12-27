@@ -1,0 +1,23 @@
+item,value,source
+Phase-6 R1 WEKA jobs per set and classifier,100.0,"run_p6_r1.log, protocol_v5.json"
+Phase-6 R2 WEKA jobs per set and classifier,25.0,"run_p6_r2.log, protocol_v5.json"
+R1 jobs per second (slower of Phase 6 / 7A),22.1,"run_p6_r1.log, run_p7_r1.log"
+R2 jobs per second (slower of Phase 6 / 7A),11.28,"run_p6_r2.log, run_p7_r2.log"
+"new R1 sets (E2 10, E3 10, E1 2), RF stft",22.0,registered design
+"new R2 sets (E2 10, E3 10), RF stft",20.0,registered design
+"fold-level units, E2: 2 levels x 2 regimes x 5 seeds x 25 folds",500.0,prompt
+"fold-level units, E3: 2 levels x 2 regimes x 5 seeds x 25 folds",500.0,prompt
+new R1 WEKA jobs,2200.0,derived
+new R2 WEKA jobs,500.0,derived
+R1 WEKA estimate (s),100.0,derived
+R2 WEKA estimate (s),44.0,derived
+"Phase-6 build, sum of fold seconds (33 arms x 2 representations)",3305.0,p6_build_folds.csv
+"Phase-7A build, sum of fold seconds",3605.0,p7_build_folds.csv
+"Phase-6/7A build, max fold seconds",161.0,p6/p7_build_folds.csv
+"7E build wall estimate at NPROC=10, upper bound (s)",360.0,derived (fewer arms than 6/7A)
+"7C REF scoring task seconds, median (11 variants each)",44.3,task_memory.csv
+"7C REF scoring task seconds, max",52.9,task_memory.csv
+7C REF scoring tasks,125.0,task_memory.csv
+"E5 scoring wall estimate, 125 tasks x max seconds / 8 slots (s)",827.0,derived
+total estimate excluding E6 and the analysis (s),1331.0,derived
+total estimate excluding E6 and the analysis (h),0.37,derived

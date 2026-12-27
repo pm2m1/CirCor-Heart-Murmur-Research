@@ -1,0 +1,9 @@
+{
+ "recordings": 3007,
+ "decode_failed": 0,
+ "failures": {},
+ "recordings_without_any_label": 0,
+ "labelled_share_of_columns": 0.9996897315073587,
+ "model_sha256": "feae97700a5543dc180c90776931b8cee8aefede51629fba1444b9fac4a6b576",
+ "label_array_sha256": "141a6089943f12a6e354c47c20a7dfdcbc41ca07fc12be58550e28d15b494fb5"
+}

@@ -1,0 +1,3 @@
+id,description,available_only_in
+p7b_label_difference_stratum_size,"size of the 7B label-difference stratum (288 recordings: 159 normal, 129 abnormal) as one committed value",docs/P7B_RESULTS.md section 3.2 (results/tables/p7b/a1_stratum_classes.csv holds per-source counts only)
+e4_cnn,E4 sensitivity / specificity for the CNN or the E6 baselines,not computed (audit m5)

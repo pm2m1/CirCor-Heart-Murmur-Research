@@ -1,0 +1,5 @@
+phase,jobs,test_arffs,test_rows_checked,output_rows_checked,committed_rows_checked,mismatches_total,rows_with_duplicate_feature_vector
+Phase 5,4800,2400,524400,1048800,209760,0,48
+Phase 6,16500,8250,1730520,3461040,1153680,0,132
+Phase 7A,25500,12750,2674440,5348880,1782960,0,204
+Phase 7B,7476,3738,1495998,2991996,865266,0,0

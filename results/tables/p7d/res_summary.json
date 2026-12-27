@@ -1,0 +1,13 @@
+{
+ "labels": {
+  "RF": "loss shown",
+  "CNN": "loss shown"
+ },
+ "meanings": [
+  "A real segmenter change harms both models. The deployment warning does not rest on simulation alone."
+ ],
+ "disagreement_tertile_bounds": [
+  0.12145757575757576,
+  0.29971139765821847
+ ]
+}

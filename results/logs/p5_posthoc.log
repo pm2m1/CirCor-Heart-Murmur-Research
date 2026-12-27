@@ -1,0 +1,37 @@
+*** post-hoc (not pre-registered) ***
+clf  rep         arm  n_patients  auroc  ci95_lo  ci95_hi
+ RF stft      W_stft         874 0.7508   0.7030   0.7954
+ RF stft W_stft+SC_q         874 0.7540   0.7074   0.7983
+ RF stft           C         874 0.6491   0.6051   0.6923
+ RF stft        Bbar         874 0.6417   0.6060   0.6749
+ RF stft        Sbar         874 0.6471   0.6109   0.6845
+ RF stft           A         874 0.7995   0.7567   0.8413
+ RF stft        B101         874 0.6775   0.6332   0.7207
+ RF stft        B202         874 0.5980   0.5460   0.6489
+ RF stft        B303         874 0.6578   0.6109   0.7038
+ RF stft        B404         874 0.6284   0.5805   0.6742
+ RF stft        B505         874 0.6470   0.5985   0.6926
+ RF stft        S101         874 0.6612   0.6148   0.7055
+ RF stft        S202         874 0.6524   0.6046   0.7003
+ RF stft        S303         874 0.6534   0.6091   0.6995
+ RF stft        S404         874 0.6387   0.5908   0.6849
+ RF stft        S505         874 0.6296   0.5815   0.6785
+clf  rep             contrast  n_patients   delta  ci95_lo  ci95_hi  share_resamples_gt0
+ RF stft           A - W_stft         874  0.0487   0.0005   0.0976               0.9775
+ RF stft           C - W_stft         874 -0.1017  -0.1567  -0.0433               0.0010
+ RF stft    A - (W_stft+SC_q)         874  0.0455  -0.0010   0.0929               0.9685
+ RF stft    C - (W_stft+SC_q)         874 -0.1049  -0.1582  -0.0479               0.0010
+ RF stft        Bbar - W_stft         874 -0.1090  -0.1529  -0.0619               0.0000
+ RF stft        Sbar - W_stft         874 -0.1037  -0.1491  -0.0520               0.0000
+ RF stft W_stft+SC_q - W_stft         874  0.0032  -0.0019   0.0080               0.8875
+   arm                                               group  n_features  median_auroc  max_auroc            best_feature  median_auroc_B101  max_auroc_B101  median_auroc_Bbar  median_loss_B101  median_loss_Bbar  n_reversed_B101  median_dirfree_B101  median_dirfree_Bbar  median_dirfree_loss_B101
+     A        cross-phase: systole / S1 (sysrel, 16 bands)          32         0.547      0.718     stftA_sysrel02__med              0.518           0.553              0.505             0.050             0.054             11.0                0.525                0.519                     0.017
+     A cross-phase: systole / diastole (sdratio, 16 bands)          32         0.676      0.785    stftA_sdratio02__med              0.450           0.553              0.441             0.231             0.233             30.0                0.555                0.559                     0.108
+     A            systole only (systolic spectral entropy)           2         0.616      0.633  stftA_sys_entropy__max              0.493           0.501              0.511             0.122             0.105              1.0                0.507                0.514                     0.108
+     A          diastole only (diastolic spectral entropy)           2         0.591      0.605  stftA_dia_entropy__med              0.486           0.492              0.488             0.105             0.103              2.0                0.514                0.517                     0.077
+     C            C: pooled band share (poolrel, 16 bands)          32         0.564      0.646    stftC_poolrel02__med                NaN             NaN                NaN               NaN               NaN              NaN                  NaN                  NaN                       NaN
+     C                          C: pooled spectral entropy           2         0.511      0.521 stftC_pool_entropy__max                NaN             NaN                NaN               NaN               NaN              NaN                  NaN                  NaN                       NaN
+W_stft          W: whole-signal band share (rel, 16 bands)          32         0.569      0.592        stftW_rel15__med                NaN             NaN                NaN               NaN               NaN              NaN                  NaN                  NaN                       NaN
+W_stft W: within-band burstiness q90/q50 (burst, 16 bands)          32         0.560      0.662      stftW_burst01__max                NaN             NaN                NaN               NaN               NaN              NaN                  NaN                  NaN                       NaN
+W_stft                         W: spectral / frame entropy           4         0.549      0.583      stftW_entropy__med                NaN             NaN                NaN               NaN               NaN              NaN                  NaN                  NaN                       NaN
+patients without A features: 0

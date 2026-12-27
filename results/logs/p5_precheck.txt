@@ -1,0 +1,11 @@
+# Phase-5 precheck 2026-11-29T13:53:47Z on 4966715 (branch phase5-timing from phase4-writeup)
+## MANIFEST_v1
+failures: 0
+files: 52
+## MANIFEST_final
+failures: 0
+files: 311
+## pytest
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+81 passed, 1 warning in 3.20s

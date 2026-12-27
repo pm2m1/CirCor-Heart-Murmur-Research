@@ -1,0 +1,151 @@
+GATE G-A (P5A == E4q):
+ rep  rows_p5  rows_g2  matched  max_abs_score_diff  max_abs_thr_spec80_diff  max_abs_thr_wacc_diff  pass
+stft     8740     8740     8740                 0.0                      0.0                    0.0  True
+ wpd     8740     8740     8740                 0.0                      0.0                    0.0  True
+        set  arm clf  rep  n_patients  auroc_mean_of_repeats     sd  auroc_repeat_averaged  ci_lo  ci_hi
+   P5A_stft    A  RF stft         874                 0.7930 0.0079                 0.7995 0.7567 0.8413
+P5B101_stft B101  RF stft         874                 0.6661 0.0085                 0.6775 0.6332 0.7207
+P5B202_stft B202  RF stft         874                 0.5964 0.0171                 0.5980 0.5460 0.6489
+P5B303_stft B303  RF stft         874                 0.6486 0.0202                 0.6578 0.6109 0.7038
+P5B404_stft B404  RF stft         874                 0.6167 0.0152                 0.6284 0.5805 0.6742
+P5B505_stft B505  RF stft         874                 0.6361 0.0145                 0.6470 0.5985 0.6926
+P5S101_stft S101  RF stft         874                 0.6517 0.0111                 0.6612 0.6148 0.7055
+P5S202_stft S202  RF stft         874                 0.6437 0.0087                 0.6524 0.6046 0.7003
+P5S303_stft S303  RF stft         874                 0.6462 0.0074                 0.6534 0.6091 0.6995
+P5S404_stft S404  RF stft         874                 0.6305 0.0086                 0.6387 0.5908 0.6849
+P5S505_stft S505  RF stft         874                 0.6242 0.0138                 0.6296 0.5815 0.6785
+   P5C_stft    C  RF stft         874                 0.6418 0.0116                 0.6491 0.6051 0.6923
+    P5A_wpd    A  RF  wpd         874                 0.7863 0.0074                 0.7919 0.7474 0.8337
+ P5B101_wpd B101  RF  wpd         874                 0.6502 0.0165                 0.6598 0.6143 0.7059
+ P5B202_wpd B202  RF  wpd         874                 0.6125 0.0158                 0.6167 0.5667 0.6683
+ P5B303_wpd B303  RF  wpd         874                 0.6459 0.0149                 0.6549 0.6086 0.7026
+ P5B404_wpd B404  RF  wpd         874                 0.6482 0.0125                 0.6570 0.6105 0.7024
+ P5B505_wpd B505  RF  wpd         874                 0.6203 0.0174                 0.6314 0.5823 0.6796
+ P5S101_wpd S101  RF  wpd         874                 0.6546 0.0056                 0.6630 0.6167 0.7052
+ P5S202_wpd S202  RF  wpd         874                 0.6510 0.0125                 0.6583 0.6122 0.7055
+ P5S303_wpd S303  RF  wpd         874                 0.6423 0.0116                 0.6497 0.6037 0.6965
+ P5S404_wpd S404  RF  wpd         874                 0.6157 0.0184                 0.6211 0.5730 0.6683
+ P5S505_wpd S505  RF  wpd         874                 0.6215 0.0096                 0.6268 0.5803 0.6745
+    P5C_wpd    C  RF  wpd         874                 0.6367 0.0129                 0.6456 0.6019 0.6907
+   P5A_stft    A SMO stft         874                 0.7967 0.0057                 0.8013 0.7544 0.8448
+P5B101_stft B101 SMO stft         874                 0.5969 0.0185                 0.6318 0.5840 0.6798
+P5B202_stft B202 SMO stft         874                 0.6082 0.0118                 0.6307 0.5847 0.6787
+P5B303_stft B303 SMO stft         874                 0.6081 0.0224                 0.6188 0.5722 0.6644
+P5B404_stft B404 SMO stft         874                 0.5940 0.0279                 0.6254 0.5784 0.6735
+P5B505_stft B505 SMO stft         874                 0.6215 0.0140                 0.6411 0.5933 0.6867
+P5S101_stft S101 SMO stft         874                 0.5966 0.0195                 0.6213 0.5731 0.6703
+P5S202_stft S202 SMO stft         874                 0.6550 0.0105                 0.6704 0.6211 0.7190
+P5S303_stft S303 SMO stft         874                 0.6361 0.0154                 0.6499 0.6030 0.7005
+P5S404_stft S404 SMO stft         874                 0.6330 0.0152                 0.6412 0.5913 0.6923
+P5S505_stft S505 SMO stft         874                 0.5985 0.0091                 0.6173 0.5687 0.6666
+   P5C_stft    C SMO stft         874                 0.5405 0.0343                 0.5696 0.5205 0.6189
+    P5A_wpd    A SMO  wpd         874                 0.7821 0.0064                 0.7851 0.7391 0.8314
+ P5B101_wpd B101 SMO  wpd         874                 0.5377 0.0108                 0.5622 0.5151 0.6096
+ P5B202_wpd B202 SMO  wpd         874                 0.6255 0.0101                 0.6483 0.6019 0.6976
+ P5B303_wpd B303 SMO  wpd         874                 0.6063 0.0089                 0.6299 0.5822 0.6764
+ P5B404_wpd B404 SMO  wpd         874                 0.5958 0.0152                 0.6138 0.5632 0.6631
+ P5B505_wpd B505 SMO  wpd         874                 0.5412 0.0157                 0.5758 0.5259 0.6264
+ P5S101_wpd S101 SMO  wpd         874                 0.6293 0.0206                 0.6488 0.6004 0.7000
+ P5S202_wpd S202 SMO  wpd         874                 0.6628 0.0125                 0.6743 0.6243 0.7226
+ P5S303_wpd S303 SMO  wpd         874                 0.6366 0.0157                 0.6489 0.6028 0.6991
+ P5S404_wpd S404 SMO  wpd         874                 0.6145 0.0072                 0.6290 0.5777 0.6808
+ P5S505_wpd S505 SMO  wpd         874                 0.6103 0.0152                 0.6274 0.5763 0.6817
+    P5C_wpd    C SMO  wpd         874                 0.5312 0.0155                 0.5506 0.5074 0.5936
+                     kind                            contrast  n_patients  delta  ci95_lo  ci95_hi  ci90_lo  ci90_hi                          superiority           equivalence                              overall  n_boot_used folds_A_gt  n_patients_excluded  positives
+                  primary Dbar = mean_k AUROC(A) - AUROC(B_k)         874 0.1578   0.1170   0.1994   0.1235   0.1930 timing effect larger than the margin equivalence not shown timing effect larger than the margin       2000.0        NaN                  NaN        NaN
+                 per_seed                            A - B101         874 0.1220   0.0757   0.1711      NaN      NaN                                  NaN                   NaN                                  NaN          NaN      25/25                  NaN        NaN
+                 per_seed                            A - B202         874 0.2015   0.1496   0.2583      NaN      NaN                                  NaN                   NaN                                  NaN          NaN      25/25                  NaN        NaN
+                 per_seed                            A - B303         874 0.1417   0.0872   0.1960      NaN      NaN                                  NaN                   NaN                                  NaN          NaN      25/25                  NaN        NaN
+                 per_seed                            A - B404         874 0.1710   0.1201   0.2231      NaN      NaN                                  NaN                   NaN                                  NaN          NaN      25/25                  NaN        NaN
+                 per_seed                            A - B505         874 0.1525   0.1011   0.2032      NaN      NaN                                  NaN                   NaN                                  NaN          NaN      25/25                  NaN        NaN
+       leave_one_seed_out               Dbar without seed 101         874 0.1667   0.1258   0.2099   0.1310   0.2031 timing effect larger than the margin equivalence not shown timing effect larger than the margin       2000.0        NaN                  NaN        NaN
+       leave_one_seed_out               Dbar without seed 202         874 0.1468   0.1048   0.1891   0.1117   0.1818 timing effect larger than the margin equivalence not shown timing effect larger than the margin       2000.0        NaN                  NaN        NaN
+       leave_one_seed_out               Dbar without seed 303         874 0.1618   0.1213   0.2028   0.1282   0.1958 timing effect larger than the margin equivalence not shown timing effect larger than the margin       2000.0        NaN                  NaN        NaN
+       leave_one_seed_out               Dbar without seed 404         874 0.1544   0.1127   0.1966   0.1189   0.1899 timing effect larger than the margin equivalence not shown timing effect larger than the margin       2000.0        NaN                  NaN        NaN
+       leave_one_seed_out               Dbar without seed 505         874 0.1591   0.1187   0.2018   0.1248   0.1944 timing effect larger than the margin equivalence not shown timing effect larger than the margin       2000.0        NaN                  NaN        NaN
+       sensitivity_subset                      Dbar on subset         865 0.1569   0.1155   0.1976   0.1224   0.1917 timing effect larger than the margin equivalence not shown timing effect larger than the margin       2000.0        NaN                  9.0      179.0
+strict_subset_descriptive                      Dbar on subset         846 0.1525   0.1139   0.1931   0.1196   0.1863                          descriptive           descriptive                          descriptive       2000.0        NaN                 28.0      174.0
+clf  rep         contrast   delta  ci95_lo  ci95_hi  ci90_lo  ci90_hi  n_boot_used folds_A_gt
+ RF stft             Dbar  0.1578   0.1170   0.1994   0.1235   0.1930         2000        NaN
+ RF stft              A-C  0.1504   0.0986   0.2010   0.1060   0.1936         2000        NaN
+ RF stft           Bbar-C -0.0073  -0.0524   0.0369  -0.0436   0.0314         2000        NaN
+ RF stft           A-Sbar  0.1524   0.1146   0.1893   0.1198   0.1832         2000        NaN
+ RF stft        Sbar-Bbar  0.0053  -0.0198   0.0333  -0.0161   0.0277         2000        NaN
+ RF stft           A-B101  0.1220   0.0757   0.1711   0.0830   0.1627         2000      25/25
+ RF stft           A-S101  0.1383   0.0936   0.1832   0.1001   0.1761         2000        NaN
+ RF stft        S101-B101 -0.0163  -0.0608   0.0287  -0.0531   0.0224         2000        NaN
+ RF stft Dbar_without_101  0.1667   0.1258   0.2099   0.1310   0.2031         2000        NaN
+ RF stft           A-B202  0.2015   0.1496   0.2583   0.1591   0.2476         2000      25/25
+ RF stft           A-S202  0.1471   0.0996   0.1939   0.1067   0.1866         2000        NaN
+ RF stft        S202-B202  0.0545   0.0045   0.1088   0.0114   0.1003         2000        NaN
+ RF stft Dbar_without_202  0.1468   0.1048   0.1891   0.1117   0.1818         2000        NaN
+ RF stft           A-B303  0.1417   0.0872   0.1960   0.0941   0.1881         2000      25/25
+ RF stft           A-S303  0.1461   0.0950   0.1938   0.1023   0.1875         2000        NaN
+ RF stft        S303-B303 -0.0044  -0.0539   0.0507  -0.0470   0.0420         2000        NaN
+ RF stft Dbar_without_303  0.1618   0.1213   0.2028   0.1282   0.1958         2000        NaN
+ RF stft           A-B404  0.1710   0.1201   0.2231   0.1283   0.2162         2000      25/25
+ RF stft           A-S404  0.1608   0.1137   0.2102   0.1203   0.2036         2000        NaN
+ RF stft        S404-B404  0.0103  -0.0395   0.0580  -0.0297   0.0514         2000        NaN
+ RF stft Dbar_without_404  0.1544   0.1127   0.1966   0.1189   0.1899         2000        NaN
+ RF stft           A-B505  0.1525   0.1011   0.2032   0.1097   0.1958         2000      25/25
+ RF stft           A-S505  0.1699   0.1239   0.2174   0.1302   0.2096         2000        NaN
+ RF stft        S505-B505 -0.0173  -0.0690   0.0347  -0.0614   0.0244         2000        NaN
+ RF stft Dbar_without_505  0.1591   0.1187   0.2018   0.1248   0.1944         2000        NaN
+ RF  wpd             Dbar  0.1480   0.1066   0.1883   0.1130   0.1808         2000        NaN
+ RF  wpd              A-C  0.1463   0.0925   0.1948   0.1020   0.1890         2000        NaN
+ RF  wpd           Bbar-C -0.0017  -0.0477   0.0443  -0.0410   0.0368         2000        NaN
+ RF  wpd           A-Sbar  0.1481   0.1097   0.1854   0.1150   0.1802         2000        NaN
+ RF  wpd        Sbar-Bbar -0.0002  -0.0265   0.0268  -0.0222   0.0228         2000        NaN
+ RF  wpd           A-B101  0.1321   0.0811   0.1829   0.0882   0.1743         2000      24/25
+ RF  wpd           A-S101  0.1289   0.0822   0.1737   0.0912   0.1681         2000        NaN
+ RF  wpd        S101-B101  0.0032  -0.0441   0.0511  -0.0371   0.0440         2000        NaN
+ RF  wpd Dbar_without_101  0.1519   0.1104   0.1927   0.1156   0.1857         2000        NaN
+ RF  wpd           A-B202  0.1752   0.1252   0.2279   0.1339   0.2205         2000      25/25
+ RF  wpd           A-S202  0.1336   0.0846   0.1807   0.0931   0.1727         2000        NaN
+ RF  wpd        S202-B202  0.0416  -0.0076   0.0897   0.0023   0.0820         2000        NaN
+ RF  wpd Dbar_without_202  0.1412   0.0988   0.1835   0.1054   0.1746         2000        NaN
+ RF  wpd           A-B303  0.1371   0.0820   0.1886   0.0900   0.1819         2000      25/25
+ RF  wpd           A-S303  0.1422   0.0935   0.1914   0.1006   0.1832         2000        NaN
+ RF  wpd        S303-B303 -0.0051  -0.0555   0.0466  -0.0478   0.0395         2000        NaN
+ RF  wpd Dbar_without_303  0.1507   0.1093   0.1906   0.1156   0.1834         2000        NaN
+ RF  wpd           A-B404  0.1349   0.0841   0.1884   0.0918   0.1781         2000      24/25
+ RF  wpd           A-S404  0.1708   0.1246   0.2185   0.1298   0.2113         2000        NaN
+ RF  wpd        S404-B404 -0.0359  -0.0886   0.0146  -0.0799   0.0066         2000        NaN
+ RF  wpd Dbar_without_404  0.1512   0.1089   0.1929   0.1157   0.1849         2000        NaN
+ RF  wpd           A-B505  0.1605   0.1103   0.2083   0.1183   0.1997         2000      25/25
+ RF  wpd           A-S505  0.1651   0.1186   0.2115   0.1267   0.2042         2000        NaN
+ RF  wpd        S505-B505 -0.0046  -0.0544   0.0459  -0.0472   0.0369         2000        NaN
+ RF  wpd Dbar_without_505  0.1448   0.1029   0.1869   0.1092   0.1783         2000        NaN
+ rep role  rows  rows_with_A_features  B101_below_min  B202_below_min  B303_below_min  B404_below_min  B505_below_min  any_B_below_min  share_any_B_below_min
+stft  all 75175                 74654              62              85              86              80              73              133               0.001782
+stft test 15035                 14938              16              20              22              19              15               31               0.002075
+ wpd  all 75175                 74654              62              85              86              80              73              133               0.001782
+ wpd test 15035                 14938              16              20              22              19              15               31               0.002075
+ seed  murmur     n  residual  chance  residual_B_124  residual_S_124  d_r_median  T_r_median
+  101  Absent 11955    0.0901  0.2925          0.1058          0.1909        35.0        70.0
+  101 Present  3080    0.1048  0.3036          0.1241          0.2140        35.0        72.0
+  202  Absent 11955    0.0905  0.2925          0.1064          0.1859        35.0        70.0
+  202 Present  3080    0.1080  0.3036          0.1278          0.2086        36.0        72.0
+  303  Absent 11955    0.0899  0.2925          0.1058          0.1838        35.0        70.0
+  303 Present  3080    0.1067  0.3036          0.1263          0.2103        37.0        72.0
+  404  Absent 11955    0.0889  0.2925          0.1046          0.1845        35.0        70.0
+  404 Present  3080    0.1034  0.3036          0.1225          0.2094        36.0        72.0
+  505  Absent 11955    0.0886  0.2925          0.1042          0.1784        35.0        70.0
+  505 Present  3080    0.1050  0.3036          0.1243          0.2146        37.0        72.0
+  101     all 15035    0.0931  0.2948          0.1096          0.1956        35.0        70.0
+  202     all 15035    0.0941  0.2948          0.1108          0.1906        35.0        70.0
+  303     all 15035    0.0933  0.2948          0.1100          0.1892        35.0        70.0
+  404     all 15035    0.0919  0.2948          0.1082          0.1896        35.0        70.0
+  505     all 15035    0.0920  0.2948          0.1083          0.1858        35.0        70.0
+ rep  seed  rows  rows_with_A_features  S_support_identical_to_A  n_selected_median  sup_A_median  sup_B_median  share_sup_B_ne_A  jaccard_AB_mean  jaccard_AB_p05  jaccard_AB_median  jaccard_AB_min
+stft   101 75175                 74654                      True             1500.0        1192.0        1189.0            0.9612           0.6288          0.4829             0.6333          0.4227
+stft   202 75175                 74654                      True             1500.0        1192.0        1189.0            0.9616           0.6290          0.4842             0.6329          0.4248
+stft   303 75175                 74654                      True             1500.0        1192.0        1190.0            0.9616           0.6290          0.4834             0.6337          0.4373
+stft   404 75175                 74654                      True             1500.0        1192.0        1189.0            0.9611           0.6288          0.4830             0.6331          0.4373
+stft   505 75175                 74654                      True             1500.0        1192.0        1189.0            0.9583           0.6290          0.4830             0.6325          0.4318
+ wpd   101 75175                 74654                      True             1500.0        1193.0        1190.0            0.9598           0.6288          0.4829             0.6333          0.4222
+ wpd   202 75175                 74654                      True             1500.0        1193.0        1189.0            0.9608           0.6290          0.4843             0.6329          0.4244
+ wpd   303 75175                 74654                      True             1500.0        1193.0        1190.0            0.9597           0.6290          0.4835             0.6338          0.4373
+ wpd   404 75175                 74654                      True             1500.0        1193.0        1190.0            0.9609           0.6288          0.4832             0.6331          0.4373
+ wpd   505 75175                 74654                      True             1500.0        1193.0        1190.0            0.9569           0.6290          0.4829             0.6327          0.4314
+labels change under leave-one-seed-out: False

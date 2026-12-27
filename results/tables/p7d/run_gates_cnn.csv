@@ -1,0 +1,11 @@
+gate,passed,detail
+G-FROZEN (CNN),True,1831 frozen files equal the manifests
+G-ZERO (CNN REF),True,"21850 scores, max |diff| 0 (tolerance 1e-6), input SHA-256 identical"
+"G-LABELS (CNN REF, full support)",True,encoder-input hashes equal the committed ones
+G-ZERO (CNN PF),True,"21850 scores, max |diff| 0 (tolerance 1e-6), input SHA-256 identical"
+"G-LABELS (CNN PF, full support)",True,encoder-input hashes equal the committed ones
+"G-LABELS, G-KEYS (CNN cs arms)",True,"same patients, recordings and encoder input in REFcs, DEPcs, PFcs"
+"G-LABELS, G-KEYS (CNN es arms)",True,"same patients, recordings and encoder input in REFes, DEPes"
+G-PF (CNN),True,PF inputs and scores on cs identical from either segmenter's labels
+G-REPRO (CNN),True,"RET-cs seed 1, repeat 0, fold 0: three fit checksums, scores and thresholds identical in fresh processes"
+"G-LABELS, G-KEYS (CNN RET-cs)",True,"same patients, recordings and encoder input as DEP-cs"

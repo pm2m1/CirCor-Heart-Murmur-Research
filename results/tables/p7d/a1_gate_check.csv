@@ -1,0 +1,11 @@
+gate,checked,ok
+G-LOCK,phase7e-closed is an ancestor; 7E locks verified on import,True
+G-LOCK,original 7D-1 lock holds,True
+G-FROZEN,7E manifests (973 files) and 7D-1 manifest (858 files) hold,True
+G-CINC,"3946 files under the CinC 2016 folder, hashes unchanged",True
+G-ZERO,"committed scores, thresholds and checkpoints present (gate_entries.csv); one-fold trial exact (gate_trial.csv)",True
+G-LABELS,reference hashes of the 25 Arm-A feature files exist (audio check for the RF),True
+G-LABELS,committed encoder-input hashes (frames_sha256) exist for the CNN,True
+G-KEYS,folds file gives 874 patients x 5 repeats,True
+G-PF,the phase-free mask depends only on zero / non-zero labels,True
+G-REPRO,needs no frozen input,True

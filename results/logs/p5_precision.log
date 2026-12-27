@@ -1,0 +1,7 @@
+87 unique RF paired contrasts from 9 tables
+       halfwidth95  halfwidth90_implied
+count      87.0000              87.0000
+min         0.0050               0.0042
+50%         0.0462               0.0388
+max         0.0570               0.0478
+share with implied 90% half-width < 0.03: 0.23

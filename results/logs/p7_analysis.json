@@ -1,0 +1,244 @@
+{
+ "protocol": "PROTOCOL_PHASE7A + P7A-A1",
+ "gates": [
+  {
+   "gate": "G1",
+   "detail": "detector max abs diff vs E4",
+   "passed": true,
+   "value": 0.0
+  },
+  {
+   "gate": "G-F0",
+   "detail": "feature files byte-identical to Phase 6",
+   "passed": true,
+   "value": "50/50"
+  },
+  {
+   "gate": "G-F50",
+   "detail": "feature files byte-identical to Phase 6",
+   "passed": true,
+   "value": "250/250"
+  },
+  {
+   "gate": "G-F100",
+   "detail": "feature files byte-identical to Phase 6",
+   "passed": true,
+   "value": "50/50"
+  },
+  {
+   "gate": "G-D100",
+   "detail": "feature files byte-identical to Phase 6",
+   "passed": true,
+   "value": "50/50"
+  },
+  {
+   "gate": "invariants+G-PF",
+   "detail": "explicit checks in scripts/p7_run.py (any failure aborts the build)",
+   "passed": true,
+   "value": 12553799
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k101_stft vs P6SWhalfk101_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k101_stft vs P6SWhalfk101_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k202_stft vs P6SWhalfk202_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k202_stft vs P6SWhalfk202_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k303_stft vs P6SWhalfk303_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k303_stft vs P6SWhalfk303_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k404_stft vs P6SWhalfk404_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k404_stft vs P6SWhalfk404_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k505_stft vs P6SWhalfk505_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k505_stft vs P6SWhalfk505_stft",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-R2",
+   "detail": "R2 test arm P7A_stft vs P6A_stft R1",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k101_wpd vs P6SWhalfk101_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k101_wpd vs P6SWhalfk101_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k202_wpd vs P6SWhalfk202_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k202_wpd vs P6SWhalfk202_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k303_wpd vs P6SWhalfk303_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k303_wpd vs P6SWhalfk303_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k404_wpd vs P6SWhalfk404_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k404_wpd vs P6SWhalfk404_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R1 P7F050k505_wpd vs P6SWhalfk505_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-HALF",
+   "detail": "R2 P7F050k505_wpd vs P6SWhalfk505_wpd",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-R2",
+   "detail": "R2 test arm P7A_wpd vs P6A_wpd R1",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-KEYS",
+   "detail": "408 set x classifier x regime blocks; expected set lists",
+   "passed": true,
+   "value": 408
+  },
+  {
+   "gate": "G-P6",
+   "detail": "Phase-6 arms reproduce results/tables/p6/auroc.csv (AUROC, 95 % CI)",
+   "passed": true,
+   "value": 1.1102230246251565e-16
+  }
+ ],
+ "primary": {
+  "clf": "RF",
+  "rep": "stft",
+  "kind": "primary",
+  "delta": 0.07122844740966996,
+  "ci95_lo": 0.04994383589459159,
+  "ci95_hi": 0.09122998781730605,
+  "ci90_lo": 0.054001296227930685,
+  "ci90_hi": 0.0883515492479972,
+  "share_boot_gt0": 1.0,
+  "n_patients": 874,
+  "n_boot": 2000,
+  "superiority": "deployed loss exceeds retrained loss by more than the margin",
+  "equivalence": "equivalence not shown",
+  "overall": "deployed loss exceeds retrained loss by more than the margin",
+  "note": NaN
+ },
+ "replication": {
+  "clf": "RF",
+  "rep": "stft",
+  "kind": "replication",
+  "delta": 0.06070495558860167,
+  "ci95_lo": 0.03947880814617117,
+  "ci95_hi": 0.08257849176966839,
+  "ci90_lo": 0.04335668180567039,
+  "ci90_hi": 0.07938439817348669,
+  "share_boot_gt0": 1.0,
+  "n_patients": 874,
+  "n_boot": 2000,
+  "superiority": "deployed loss exceeds retrained loss by more than the margin",
+  "equivalence": "equivalence not shown",
+  "overall": "deployed loss exceeds retrained loss by more than the margin",
+  "note": NaN
+ },
+ "secondary_trapezoid": {
+  "clf": "RF",
+  "rep": "stft",
+  "kind": "secondary",
+  "delta": 0.06509600699328799,
+  "ci95_lo": 0.04602916018217472,
+  "ci95_hi": 0.08362407997463299,
+  "ci90_lo": 0.0494299636634748,
+  "ci90_hi": 0.0806621374193514,
+  "share_boot_gt0": 1.0,
+  "n_patients": 874,
+  "n_boot": 2000,
+  "superiority": "deployed loss exceeds retrained loss by more than the margin",
+  "equivalence": "equivalence not shown",
+  "overall": "deployed loss exceeds retrained loss by more than the margin",
+  "note": "secondary (P7A-A1); labels for information only"
+ },
+ "coverage": {
+  "outer_test_rows": 15035,
+  "rows_with_features": 14938,
+  "recordings_ever_eligible": 2993,
+  "recordings": 3007,
+  "patients": 874,
+  "patients_without_eligible_outer_test_recording_any_repeat": 4
+ }
+}

@@ -1,0 +1,6 @@
+check,estimate,lo95,hi95,holds,detail
+(i) R1 loss increases from f = 0.02 to f = 0.2,-0.002676683468,-0.0414972524,0.03611422084,False,
+(ii) R1 consistent swaps within +/-0.03 (90 % CI),,,,False,"SWsd -0.0487 [90 % -0.0686, -0.0287]; SWfull -0.0084 [90 % -0.0485, +0.0284]"
+(iii) R1 SW_half exceeds the R1 consistent swaps,0.001790950382,,,True,"SWhalf - SWsd: +0.0422 [+0.0112, +0.0724]; SWhalf - SWfull: +0.0018 [-0.0291, +0.0360]"
+(iv) R2 consistent swaps exceed their R1 losses,-0.01282284699,,,False,"SWsd R2 - R1: -0.0128 [-0.0489, +0.0226]; SWfull R2 - R1: -0.0083 [-0.0501, +0.0363]"
+(v) R2 >= R1 for f >= 0.1,-0.02236627762,,,False,"f=0.1: R2 - R1 -0.0224 [-0.0452, +0.0010]; f=0.2: R2 - R1 +0.0415 [+0.0116, +0.0716]; f=0.4: R2 - R1 -0.0218 [-0.0485, +0.0038]"

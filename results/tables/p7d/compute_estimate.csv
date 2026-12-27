@@ -1,0 +1,13 @@
+item,value
+"measured 7C-A3 fit seconds, mean",75.71817777777778
+"measured 7C-A3 score seconds, mean",22.82026666666667
+"measured 7E-E5 inference task seconds, mean (10 variants, 3 fits)",33.6032
+CNN RET-cs fits (5 seeds x 25 folds x 3 inner) + 3 repeat fits,378.0
+CNN RET-cs scoring tasks,126.0
+CNN frozen-REF and frozen-PF inference tasks (2 x 125),250.0
+"CNN RET-cs wall (s), 8 slots",3937.1031000000003
+"CNN inference wall (s), 8 slots",1050.1000000000001
+WEKA RET-cs R1 jobs (1 set x 25 folds x 4) + 4,104.0
+"WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs) x 25",175.0
+WEKA wall (s),20.220066750104298
+"total CNN + WEKA wall (h); feature build, linear model and analysis are extra (7E: minutes)",1.390950879652807

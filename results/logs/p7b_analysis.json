@@ -1,0 +1,230 @@
+{
+ "primary": {
+  "contrast": "DL_HS = H->H - H->S",
+  "clf": "RF",
+  "rep": "stft",
+  "metric": "stratified AUROC",
+  "estimate": 0.004649060605479816,
+  "ci95": [
+   -0.004466483787941594,
+   0.014517624258835257
+  ],
+  "ci90": [
+   -0.003076718226669023,
+   0.012581857279644783
+  ],
+  "superiority": "no significant difference",
+  "equivalence": "practically equivalent within +/-0.03",
+  "overall": "practically equivalent within +/-0.03",
+  "prediction": "DL_HS lies within +/-0.03 (90 % CI); equivalent = the real automatic-vs-corrected mismatch on CinC sits inside the tolerance region; a loss above the margin = fragility to real annotation differences beyond what the simulated dose predicts",
+  "prediction_confirmed": true,
+  "auroc_HH": 0.4413493295514798,
+  "auroc_HS": 0.436700268946
+ },
+ "gates": [
+  {
+   "gate": "build",
+   "detail": "build log ends with 'exit 0' (rc 0) and reports G-LOCK/G-DATA/G-VAL/G-GROUP/G-SUPPORT/G-A1-SFULL pass",
+   "passed": true,
+   "value": "exit 0"
+  },
+  {
+   "gate": "build",
+   "detail": "feature-hash manifest (78 files)",
+   "passed": true,
+   "value": "78/78"
+  },
+  {
+   "gate": "G-KEYS",
+   "detail": "loso: identical keys, folds, labels in every set x classifier block; expected set lists",
+   "passed": true,
+   "value": "284 blocks; bad []"
+  },
+  {
+   "gate": "G-R2",
+   "detail": "loso stft: deployed H->H == retrained H->H (RF, SMO)",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-IDENT",
+   "detail": "loso stft: identical-label stratum H->S score == H->H score (RF, SMO; 5166 rows)",
+   "passed": true,
+   "value": 0.0
+  },
+  {
+   "gate": "G-A1-KEYS",
+   "detail": "loso stft: H->S_full keys/folds/labels == H->H; trained on H; H thresholds",
+   "passed": true,
+   "value": 5742
+  },
+  {
+   "gate": "G-A1-IDENT",
+   "detail": "loso stft: identical-label, nothing added: H->S_full == H->H (RF, SMO; 4992 rows)",
+   "passed": true,
+   "value": 0.0
+  },
+  {
+   "gate": "G-R2",
+   "detail": "loso wpd: deployed H->H == retrained H->H (RF, SMO)",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-IDENT",
+   "detail": "loso wpd: identical-label stratum H->S score == H->H score (RF, SMO; 5166 rows)",
+   "passed": true,
+   "value": 0.0
+  },
+  {
+   "gate": "G-A1-KEYS",
+   "detail": "loso wpd: H->S_full keys/folds/labels == H->H; trained on H; H thresholds",
+   "passed": true,
+   "value": 5742
+  },
+  {
+   "gate": "G-A1-IDENT",
+   "detail": "loso wpd: identical-label, nothing added: H->S_full == H->H (RF, SMO; 4992 rows)",
+   "passed": true,
+   "value": 0.0
+  },
+  {
+   "gate": "G-KEYS",
+   "detail": "trainingb: identical keys, folds, labels in every set x classifier block; expected set lists",
+   "passed": true,
+   "value": "24 blocks; bad []"
+  },
+  {
+   "gate": "G-R2",
+   "detail": "trainingb stft: deployed H->H == retrained H->H (RF, SMO)",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-IDENT",
+   "detail": "trainingb stft: identical-label stratum H->S score == H->H score (RF, SMO; 3350 rows)",
+   "passed": true,
+   "value": 0.0
+  },
+  {
+   "gate": "G-R2",
+   "detail": "trainingb wpd: deployed H->H == retrained H->H (RF, SMO)",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  },
+  {
+   "gate": "G-IDENT",
+   "detail": "trainingb wpd: identical-label stratum H->S score == H->H score (RF, SMO; 3350 rows)",
+   "passed": true,
+   "value": 0.0
+  },
+  {
+   "gate": "G-REPRO",
+   "detail": "H, LOSO, stft, RF and SMO trained twice: identical predictions and thresholds",
+   "passed": true,
+   "value": "{\"score\": 0.0, \"thr_spec80\": 0.0, \"thr_wacc\": 0.0}"
+  }
+ ],
+ "simulated_checks": [
+  {
+   "check": "(i) R1 loss increases from f = 0.02 to f = 0.2",
+   "estimate": -0.0026766834678063622,
+   "lo95": -0.041497252399546034,
+   "hi95": 0.03611422083697904,
+   "holds": false,
+   "detail": NaN
+  },
+  {
+   "check": "(ii) R1 consistent swaps within +/-0.03 (90 % CI)",
+   "estimate": NaN,
+   "lo95": NaN,
+   "hi95": NaN,
+   "holds": false,
+   "detail": "SWsd -0.0487 [90 % -0.0686, -0.0287]; SWfull -0.0084 [90 % -0.0485, +0.0284]"
+  },
+  {
+   "check": "(iii) R1 SW_half exceeds the R1 consistent swaps",
+   "estimate": 0.0017909503823377304,
+   "lo95": NaN,
+   "hi95": NaN,
+   "holds": true,
+   "detail": "SWhalf - SWsd: +0.0422 [+0.0112, +0.0724]; SWhalf - SWfull: +0.0018 [-0.0291, +0.0360]"
+  },
+  {
+   "check": "(iv) R2 consistent swaps exceed their R1 losses",
+   "estimate": -0.012822846994640313,
+   "lo95": NaN,
+   "hi95": NaN,
+   "holds": false,
+   "detail": "SWsd R2 - R1: -0.0128 [-0.0489, +0.0226]; SWfull R2 - R1: -0.0083 [-0.0501, +0.0363]"
+  },
+  {
+   "check": "(v) R2 >= R1 for f >= 0.1",
+   "estimate": -0.02236627762126525,
+   "lo95": NaN,
+   "hi95": NaN,
+   "holds": false,
+   "detail": "f=0.1: R2 - R1 -0.0224 [-0.0452, +0.0010]; f=0.2: R2 - R1 +0.0415 [+0.0116, +0.0716]; f=0.4: R2 - R1 -0.0218 [-0.0485, +0.0038]"
+  }
+ ],
+ "achieved_shift": [
+  {
+   "f": 0.02,
+   "median_abs_d_cols": 2.0,
+   "median_abs_d_ms": 16.0
+  },
+  {
+   "f": 0.05,
+   "median_abs_d_cols": 5.0,
+   "median_abs_d_ms": 40.0
+  },
+  {
+   "f": 0.1,
+   "median_abs_d_cols": 10.0,
+   "median_abs_d_ms": 80.0
+  },
+  {
+   "f": 0.2,
+   "median_abs_d_cols": 21.0,
+   "median_abs_d_ms": 168.0
+  },
+  {
+   "f": 0.4,
+   "median_abs_d_cols": 42.0,
+   "median_abs_d_ms": 336.0
+  }
+ ],
+ "single_class_resamples": [
+  {
+   "source": "training-a",
+   "resamples_single_class": 0
+  },
+  {
+   "source": "training-b",
+   "resamples_single_class": 0
+  },
+  {
+   "source": "training-c",
+   "resamples_single_class": 1
+  },
+  {
+   "source": "training-d",
+   "resamples_single_class": 0
+  },
+  {
+   "source": "training-e",
+   "resamples_single_class": 0
+  },
+  {
+   "source": "training-f",
+   "resamples_single_class": 0
+  }
+ ],
+ "n_boot": 2000,
+ "seed": 2,
+ "n_loso": 2871,
+ "n_trainingb": 368,
+ "descriptive_only_sources": [
+  "training-c"
+ ]
+}

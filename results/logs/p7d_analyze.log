@@ -1,0 +1,127 @@
+G-LOCK, G-FROZEN (analysis): PASS - locks verified; 1831 files equal the manifests
+run gates: run_gates_rf.csv: PASS - 6/6 passed
+run gates: run_gates_linear.csv: PASS - 3/3 passed
+run gates: run_gates_cnn.csv: PASS - 10/10 passed
+G-CINC: PASS - 3946 files under the CinC 2016 folder, hashes unchanged
+G-KEYS: PASS - 67 model x arm x seed blocks: 874 patients x 5 repeats equal to the folds file; bad: []
+G-BOOT: PASS - 2000 joint resamples, all finite
+
+== auroc
+   model     arm  estimate   lo95   hi95  lo975  hi975
+      RF REFfull    0.7995 0.7567 0.8413 0.7512 0.8452
+      RF   REFcs    0.7988 0.7555 0.8398 0.7507 0.8432
+      RF   DEPcs    0.7541 0.7108 0.7957 0.7049 0.8004
+      RF   RETcs    0.7711 0.7279 0.8130 0.7215 0.8175
+      RF  PFfull    0.7347 0.6858 0.7821 0.6781 0.7898
+      RF    PFcs    0.7310 0.6811 0.7802 0.6748 0.7859
+      RF  DEPall    0.7545 0.7113 0.7958 0.7052 0.8009
+     CNN REFfull    0.9067 0.8698 0.9376 0.8645 0.9417
+     CNN   REFcs    0.9072 0.8716 0.9381 0.8655 0.9411
+     CNN   DEPcs    0.8803 0.8448 0.9105 0.8403 0.9143
+     CNN   RETcs    0.9154 0.8857 0.9404 0.8819 0.9434
+     CNN  PFfull    0.7784 0.7300 0.8240 0.7256 0.8309
+     CNN    PFcs    0.7748 0.7270 0.8206 0.7221 0.8267
+     CNN  DEPall    0.8801 0.8445 0.9105 0.8400 0.9142
+  linear REFfull    0.9023 0.8648 0.9343 0.8604 0.9370
+  linear   REFcs    0.9009 0.8630 0.9333 0.8584 0.9366
+  linear   DEPcs    0.8800 0.8462 0.9107 0.8414 0.9145
+  linear   RETcs    0.8872 0.8540 0.9170 0.8498 0.9204
+  linear  DEPall    0.8803 0.8462 0.9110 0.8421 0.9148
+contrast REFfull    0.8614 0.8217 0.8974 0.8144 0.9006
+contrast   REFcs    0.8604 0.8213 0.8967 0.8144 0.8997
+contrast   DEPcs    0.7942 0.7520 0.8342 0.7473 0.8394
+contrast  DEPall    0.7902 0.7473 0.8314 0.7426 0.8373
+
+== primary
+model  REFcs  REFcs_lo95  DEPcs  estimate   lo95   hi95  lo975  hi975      label  predicted_low  predicted_high
+   RF 0.7988      0.7555 0.7541    0.0446 0.0143 0.0752 0.0084 0.0788 loss shown         0.0043          0.0879
+  CNN 0.9072      0.8716 0.8803    0.0269 0.0042 0.0487 0.0015 0.0515 loss shown         0.0137          0.0149
+
+== below_pf
+model       contrast  estimate    lo95    hi95   lo975   hi975  below_phase_free
+   RF PF-cs - DEP-cs   -0.0232 -0.0744  0.0263 -0.0828  0.0324             False
+  CNN PF-cs - DEP-cs   -0.1055 -0.1473 -0.0612 -0.1515 -0.0561             False
+
+== secondary
+                                                     group    model  estimate    lo95    hi95   lo975   hi975
+                                               RET-cs loss       RF    0.0277 -0.0036  0.0568 -0.0075  0.0630
+                             deployed minus retrained loss       RF    0.0169 -0.0034  0.0380 -0.0061  0.0404
+                                               RET-cs loss      CNN   -0.0082 -0.0298  0.0117 -0.0326  0.0145
+                             deployed minus retrained loss      CNN    0.0351  0.0162  0.0570  0.0128  0.0604
+                                             deployed loss   linear    0.0208 -0.0013  0.0413 -0.0046  0.0441
+                                             deployed loss contrast    0.0663  0.0288  0.1032  0.0249  0.1072
+                                               RET-cs loss   linear    0.0137 -0.0080  0.0346 -0.0113  0.0376
+                             deployed minus retrained loss   linear    0.0071 -0.0082  0.0225 -0.0117  0.0253
+                                     expert labels: REF-es       RF    0.8279  0.7879  0.8653  0.7832  0.8723
+                                     expert labels: DEP-es       RF    0.8362  0.7968  0.8754  0.7916  0.8814
+                                       expert labels: loss       RF   -0.0083 -0.0347  0.0175 -0.0387  0.0214
+                                     expert labels: REF-es      CNN    0.8948  0.8574  0.9261  0.8521  0.9305
+                                     expert labels: DEP-es      CNN    0.9131  0.8785  0.9423  0.8717  0.9463
+                                       expert labels: loss      CNN   -0.0183 -0.0494  0.0118 -0.0531  0.0156
+                                     expert labels: REF-es   linear    0.9010  0.8671  0.9306  0.8625  0.9343
+                                     expert labels: DEP-es   linear    0.9021  0.8673  0.9336  0.8608  0.9385
+                                       expert labels: loss   linear   -0.0011 -0.0262  0.0244 -0.0299  0.0286
+                                     expert labels: REF-es contrast    0.8550  0.8172  0.8920  0.8121  0.8959
+                                     expert labels: DEP-es contrast    0.8530  0.8122  0.8933  0.8052  0.8959
+                                       expert labels: loss contrast    0.0020 -0.0319  0.0366 -0.0379  0.0423
+                       deployment without exclusions: loss       RF    0.0449  0.0139  0.0757  0.0080  0.0805
+                       deployment without exclusions: loss      CNN    0.0267  0.0037  0.0491  0.0002  0.0523
+                       deployment without exclusions: loss   linear    0.0220  0.0000  0.0419 -0.0037  0.0450
+                       deployment without exclusions: loss contrast    0.0712  0.0340  0.1080  0.0295  0.1118
+   sensitivity (scores averaged over seeds): REFcs - DEPcs      CNN    0.0260  0.0033  0.0478  0.0006  0.0505
+   sensitivity (scores averaged over seeds): REFcs - RETcs      CNN   -0.0093 -0.0307  0.0106 -0.0338  0.0135
+    sensitivity (scores averaged over seeds): PFcs - DEPcs      CNN   -0.1062 -0.1483 -0.0616 -0.1524 -0.0567
+sensitivity (scores averaged over seeds): REFfull - DEPall      CNN    0.0258  0.0029  0.0483 -0.0009  0.0515
+
+== maxauc
+   model    arm  auroc  estimate   lo95   hi95  lo975  hi975
+      RF  DEPcs 0.7541    0.7541 0.7108 0.7957 0.7049 0.8004
+      RF DEPall 0.7545    0.7545 0.7113 0.7958 0.7052 0.8009
+      RF  DEPes 0.8362    0.8362 0.7968 0.8754 0.7916 0.8814
+     CNN  DEPcs 0.8803    0.8803 0.8448 0.9105 0.8403 0.9143
+     CNN DEPall 0.8801    0.8801 0.8445 0.9105 0.8400 0.9142
+     CNN  DEPes 0.9131    0.9131 0.8785 0.9423 0.8717 0.9463
+  linear  DEPcs 0.8800    0.8800 0.8462 0.9107 0.8414 0.9145
+  linear DEPall 0.8803    0.8803 0.8462 0.9110 0.8421 0.9148
+  linear  DEPes 0.9021    0.9021 0.8673 0.9336 0.8608 0.9385
+contrast  DEPcs 0.7942    0.7942 0.7520 0.8342 0.7473 0.8394
+contrast DEPall 0.7902    0.7902 0.7473 0.8314 0.7426 0.8373
+contrast  DEPes 0.8530    0.8530 0.8122 0.8933 0.8052 0.8959
+
+== sens_spec
+model  threshold measure  REFcs  DEPcs  change_estimate  change_lo95  change_hi95
+   RF thr_spec80    sens 0.6346 0.5374          -0.0972      -0.1509      -0.0442
+   RF thr_spec80    spec 0.8066 0.8201           0.0135      -0.0077       0.0341
+   RF   thr_wacc    sens 0.6179 0.5285          -0.0894      -0.1361      -0.0432
+   RF   thr_wacc    spec 0.8017 0.8187           0.0170      -0.0029       0.0372
+  CNN thr_spec80    sens 0.8516 0.7832          -0.0684      -0.1047      -0.0354
+  CNN thr_spec80    spec 0.8189 0.8139          -0.0051      -0.0229       0.0123
+  CNN   thr_wacc    sens 0.8007 0.7015          -0.0992      -0.1409      -0.0614
+  CNN   thr_wacc    spec 0.8905 0.8893          -0.0012      -0.0163       0.0134
+
+== hr
+ group  patients  present  absent  disagreement_mean model  REFcs  DEPcs  estimate    lo95   hi95
+within       736      155     581             0.1900    RF 0.8044 0.7796    0.0248 -0.0019 0.0503
+within       736      155     581             0.1900   CNN 0.9042 0.8954    0.0088 -0.0090 0.0280
+ above       138       24     114             0.5123    RF 0.7555 0.5808    0.1747  0.0068 0.3480
+ above       138       24     114             0.5123   CNN 0.9261 0.7713    0.1548  0.0275 0.2737
+
+== tertiles
+group  patients  present  absent  disagreement_mean model  REFcs  DEPcs  estimate    lo95   hi95
+  low       292       58     234             0.0505    RF 0.8107 0.7833    0.0274  0.0024 0.0565
+  low       292       58     234             0.0505   CNN 0.9236 0.9214    0.0022 -0.0018 0.0067
+  mid       291       71     220             0.2021    RF 0.8499 0.8453    0.0045 -0.0298 0.0361
+  mid       291       71     220             0.2021   CNN 0.9358 0.9223    0.0135 -0.0128 0.0449
+ high       291       50     241             0.4707    RF 0.7108 0.5700    0.1408  0.0375 0.2457
+ high       291       50     241             0.4707   CNN 0.8517 0.7497    0.1021  0.0287 0.1729
+
+== murmur
+                      measure  present  absent  difference    lo95    hi95
+          column disagreement   0.2126  0.2246     -0.0120 -0.0374  0.0144
+             unmatched onsets   0.1385  0.1849     -0.0464 -0.0769 -0.0155
+       systole/diastole swaps   0.0395  0.0465     -0.0070 -0.0167  0.0033
+share with disagreement > 0.5   0.1747  0.2472     -0.0725 -0.1149 -0.0274
+
+labels: {'RF': 'loss shown', 'CNN': 'loss shown'} 
+registered meaning: ['A real segmenter change harms both models. The deployment warning does not rest on simulation alone.']
+.venv/bin/python scripts/p7d_analyze.py  23.73s user 0.50s system 96% cpu 25.231 total

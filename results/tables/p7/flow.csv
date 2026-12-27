@@ -1,0 +1,14 @@
+step,n,unit
+patient IDs (per-patient .txt headers),942,patients
+recordings listed in headers,3163,recordings
+murmur Unknown (excluded; never relabelled Absent),68,patients
+murmur Unknown recordings (excluded),156,recordings
+labelled patient IDs (Present + Absent),874,patients
+  Present,179,patients
+  Absent,695,patients
+linked biological-subject groups among labelled patients,816,subjects
+canonical subjects among all 942 patient IDs,872,subjects
+binary-task recordings,3007,recordings
+  of Present patients,616,recordings
+  of Absent patients,2391,recordings
+binary-task recordings with a reference .tsv file listed,3007,recordings

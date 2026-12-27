@@ -1,0 +1,169 @@
+{
+ "E1_quality": {
+  "quantity": "E1 quality-only RF AUROC (P7EQ)",
+  "estimate": 0.6780917165708774,
+  "lo95": 0.6285294561108745,
+  "hi95": 0.7284336754592475,
+  "lo90": 0.6373802596053034,
+  "hi90": 0.7209102722502294,
+  "carries_label": true
+ },
+ "E1_quality_noHR": {
+  "quantity": "E1 quality-only RF AUROC without q3, q4 (P7EQnoHR; added after lock, before any 7E outcome)",
+  "estimate": 0.6710260841606045,
+  "lo95": 0.6215217365296836,
+  "hi95": 0.7213424447652544,
+  "lo90": 0.629354650801112,
+  "hi90": 0.7142168243465992
+ },
+ "E1_hq_counts": {
+  "recordings_high_agreement": 697,
+  "recordings_total": 3007,
+  "patients": 380,
+  "present": 62,
+  "absent": 318,
+  "present_all": 179,
+  "absent_all": 695
+ },
+ "E1_hq_loss": {
+  "quantity": "E1 high-agreement loss: AUROC(A) - AUROC(Ahq) on the evaluation set",
+  "estimate": 0.01861432339216873,
+  "lo95": -0.04523641094018907,
+  "hi95": 0.08088178023510893,
+  "lo90": -0.03432485423339085,
+  "hi90": 0.07028315267277732,
+  "inflates": false,
+  "label": "no significant difference"
+ },
+ "E2_labels_R2": {
+  "G005": "inconclusive",
+  "G010": "inconclusive",
+  "ms28": "inconclusive",
+  "ms56": "inconclusive"
+ },
+ "E2_verdict": "inconclusive",
+ "E2_tertiles": [
+  {
+   "tertile": "low",
+   "patients": 296,
+   "present": 64,
+   "absent": 232,
+   "present_share": 0.21621621621621623,
+   "hr_min": 50.67567567567568,
+   "hr_median": 86.70520231213872,
+   "hr_max": 96.7741935483871,
+   "cycle_ms_median": 692.0,
+   "ms28_as_fraction_of_median_cycle": 0.04046242774566474,
+   "ms56_as_fraction_of_median_cycle": 0.08092485549132948,
+   "age_Child": 180,
+   "age_Adolescent": 42,
+   "age_missing": 38,
+   "age_Infant": 34,
+   "age_Neonate": 2
+  },
+  {
+   "tertile": "mid",
+   "patients": 289,
+   "present": 63,
+   "absent": 226,
+   "present_share": 0.2179930795847751,
+   "hr_min": 97.0873786407767,
+   "hr_median": 105.63380281690141,
+   "hr_max": 113.63636363636364,
+   "cycle_ms_median": 568.0,
+   "ms28_as_fraction_of_median_cycle": 0.04929577464788732,
+   "ms56_as_fraction_of_median_cycle": 0.09859154929577464,
+   "age_Child": 239,
+   "age_Adolescent": 14,
+   "age_missing": 20,
+   "age_Infant": 15,
+   "age_Neonate": 1
+  },
+  {
+   "tertile": "high",
+   "patients": 289,
+   "present": 52,
+   "absent": 237,
+   "present_share": 0.17993079584775087,
+   "hr_min": 115.38461538461539,
+   "hr_median": 125.0,
+   "hr_max": 159.5744680851064,
+   "cycle_ms_median": 480.0,
+   "ms28_as_fraction_of_median_cycle": 0.058333333333333334,
+   "ms56_as_fraction_of_median_cycle": 0.11666666666666667,
+   "age_Child": 208,
+   "age_Adolescent": 13,
+   "age_missing": 14,
+   "age_Infant": 52,
+   "age_Neonate": 2
+  }
+ ],
+ "E3_primary": {
+  "quantity": "E3 primary: R1 L(0.5) - L(0.2)",
+  "estimate": -0.07973071821872124,
+  "lo95": -0.11758623720104847,
+  "hi95": -0.03834035861455254,
+  "lo90": -0.11226748620693694,
+  "hi90": -0.045672235065301534,
+  "verdict": "supported"
+ },
+ "E3_closer_to_swap_R1": {
+  "estimate": -0.07973071821872124,
+  "lo95": -0.11758623720104847,
+  "hi95": -0.03834035861455254,
+  "lo90": -0.11226748620693694,
+  "hi90": -0.045672235065301534,
+  "closer_at_05": true
+ },
+ "E3_closer_to_swap_R2": {
+  "estimate": -0.022900204975684457,
+  "lo95": -0.11307335021271599,
+  "hi95": 0.07223091290566237,
+  "lo90": -0.10219439255906514,
+  "hi90": 0.0595795095978066,
+  "closer_at_05": true
+ },
+ "E5_primary": {
+  "estimate": 0.09859410795386048,
+  "lo95": 0.05808938645779556,
+  "hi95": 0.14063743797352157,
+  "lo90": 0.06303710949907432,
+  "hi90": 0.13422654961287347,
+  "superiority": "RF loss exceeds CNN loss by more than the margin",
+  "equivalence": "equivalence not shown"
+ },
+ "E5_RF_largest_equivalent_f": 0.02,
+ "E5_RF_smallest_below_pf_f": 0.1,
+ "E5_RF_ms_equivalent": {
+  "ms28": false,
+  "ms56": false
+ },
+ "E5_RF_ms_below_pf": {
+  "ms28": false,
+  "ms56": true
+ },
+ "E5_CNN_largest_equivalent_f": 0.05,
+ "E5_CNN_smallest_below_pf_f": 0.2,
+ "E5_CNN_ms_equivalent": {
+  "ms28": true,
+  "ms56": false
+ },
+ "E5_CNN_ms_below_pf": {
+  "ms28": false,
+  "ms56": false
+ },
+ "E6_C_selected": {
+  "0.1": 3846,
+  "1.0": 524
+ },
+ "E1_primary": {
+  "estimate": -0.009585428897937065,
+  "lo95": -0.03642796774977347,
+  "hi95": 0.017755177103358506,
+  "lo90": -0.0318037511004954,
+  "hi90": 0.01409900041281222,
+  "label": "inconclusive",
+  "ci_excludes_zero": false,
+  "recordings_excluded_no_joint": 1
+ }
+}

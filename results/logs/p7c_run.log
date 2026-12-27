@@ -1,0 +1,923 @@
+[1/750] REF j1 r0 k0 epochs [30, 28, 19] best [26, 21, 12] elapsed 958 s
+[2/750] REF j2 r0 k0 epochs [17, 16, 30] best [10, 9, 24] elapsed 958 s
+[3/750] REF j3 r0 k0 epochs [30, 15, 26] best [26, 8, 19] elapsed 958 s
+[4/750] REF j4 r0 k0 epochs [30, 16, 21] best [24, 9, 14] elapsed 958 s
+/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+=== 2026-12-02T22:14:51 RESUME after interruption at job 4/750 (same script, same settings; see results/logs/p7c_run_resumes.log) ===
+[1/750] REF j1 r0 k0 epochs [30, 28, 19] best [26, 21, 12] elapsed 4 s
+[2/750] REF j2 r0 k0 epochs [17, 16, 30] best [10, 9, 24] elapsed 4 s
+[3/750] REF j3 r0 k0 epochs [30, 15, 26] best [26, 8, 19] elapsed 4 s
+[4/750] REF j4 r0 k0 epochs [30, 16, 21] best [24, 9, 14] elapsed 4 s
+[5/750] REF j5 r0 k0 epochs [30, 21, 24] best [23, 14, 17] elapsed 253 s
+[6/750] R1_SW_full j1 r0 k0 epochs [17, 18, 23] best [10, 11, 16] elapsed 253 s
+[7/750] R1_SW_full j2 r0 k0 epochs [17, 26, 20] best [10, 19, 13] elapsed 277 s
+[8/750] R1_SW_full j3 r0 k0 epochs [16, 21, 23] best [9, 14, 16] elapsed 277 s
+[9/750] R1_SW_full j4 r0 k0 epochs [22, 21, 19] best [15, 14, 12] elapsed 840 s
+[10/750] R1_SW_full j5 r0 k0 epochs [10, 25, 23] best [3, 18, 16] elapsed 840 s
+[11/750] R1_SW_sd j1 r0 k0 epochs [30, 22, 24] best [26, 15, 17] elapsed 1614 s
+[12/750] R1_SW_sd j2 r0 k0 epochs [27, 23, 16] best [20, 16, 9] elapsed 1614 s
+[13/750] R1_SW_sd j3 r0 k0 epochs [29, 18, 23] best [22, 11, 16] elapsed 1765 s
+
+=== 2026-12-24T04:00:35 RESUME 2 after interruption (13 logged jobs; same script, same settings; see results/logs/p7c_run_resumes.log) ===
+[1/750] REF j1 r0 k0 epochs [30, 28, 19] best [26, 21, 12] elapsed 7 s
+[2/750] REF j2 r0 k0 epochs [17, 16, 30] best [10, 9, 24] elapsed 7 s
+[3/750] REF j3 r0 k0 epochs [30, 15, 26] best [26, 8, 19] elapsed 7 s
+[4/750] REF j4 r0 k0 epochs [30, 16, 21] best [24, 9, 14] elapsed 7 s
+[5/750] REF j5 r0 k0 epochs [30, 21, 24] best [23, 14, 17] elapsed 7 s
+[6/750] R1_SW_full j1 r0 k0 epochs [17, 18, 23] best [10, 11, 16] elapsed 7 s
+[7/750] R1_SW_full j2 r0 k0 epochs [17, 26, 20] best [10, 19, 13] elapsed 7 s
+[8/750] R1_SW_full j3 r0 k0 epochs [16, 21, 23] best [9, 14, 16] elapsed 7 s
+[9/750] R1_SW_full j4 r0 k0 epochs [22, 21, 19] best [15, 14, 12] elapsed 7 s
+[10/750] R1_SW_full j5 r0 k0 epochs [10, 25, 23] best [3, 18, 16] elapsed 7 s
+[11/750] R1_SW_sd j1 r0 k0 epochs [30, 22, 24] best [26, 15, 17] elapsed 7 s
+[12/750] R1_SW_sd j2 r0 k0 epochs [27, 23, 16] best [20, 16, 9] elapsed 7 s
+[13/750] R1_SW_sd j3 r0 k0 epochs [29, 18, 23] best [22, 11, 16] elapsed 7 s
+[14/750] R1_SW_sd j4 r0 k0 epochs [28, 22, 28] best [21, 15, 21] elapsed 135 s
+[15/750] R1_SW_sd j5 r0 k0 epochs [10, 30, 24] best [3, 24, 17] elapsed 135 s
+[16/750] R1_F050 j1 r0 k0 epochs [21, 20, 28] best [14, 13, 21] elapsed 135 s
+[17/750] R1_F050 j2 r0 k0 epochs [30, 28, 30] best [27, 21, 27] elapsed 843 s
+[18/750] R1_F050 j3 r0 k0 epochs [17, 11, 30] best [10, 4, 24] elapsed 843 s
+[19/750] R1_F050 j4 r0 k0 epochs [27, 11, 22] best [20, 4, 15] elapsed 843 s
+Process SpawnPoolWorker-4:
+Process SpawnPoolWorker-3:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/scripts/p7c_run.py", line 280, in _job
+    return job(args)
+           ^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/scripts/p7c_run.py", line 232, in job
+    fit, meta, _ = get_fit(kind, tr, va, train_variant, (j, r, k, v), ckdir, resume)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/scripts/p7c_run.py", line 178, in get_fit
+    fit = M.train(kind, tr, va, variant, key, torch.device(_FOLD["device"]))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/src/ec418/deep/model.py", line 230, in train
+    loss = _weighted_bce(model(x, P, bounds), yt, pw)
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/.venv-deep/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/.venv-deep/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/src/ec418/deep/model.py", line 119, in forward
+    return self.head(self.patient_vectors(x, P, bounds))[:, 0]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/Desktop/ec418-circor-research/src/ec418/deep/model.py", line 113, in patient_vectors
+    r = (P @ h).reshape(-1, self.n_masks * EMB)               # (n_rec, G*32), rows = (rec, mask) in order
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 856, in next
+    item = self._items.popleft()
+           ^^^^^^^^^^^^^^^^^^^^^
+IndexError: pop from an empty deque
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kiyo/Desktop/ec418-circor-research/scripts/p7c_run.py", line 311, in main
+    for i, jm in enumerate(pool.imap(_job, jobs, chunksize=1)):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 861, in next
+    self._cond.wait(timeout)
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kiyo/Desktop/ec418-circor-research/scripts/p7c_run.py", line 357, in <module>
+    main()
+  File "/Users/kiyo/Desktop/ec418-circor-research/scripts/p7c_run.py", line 310, in main
+    with get_context("spawn").Pool(int(os.environ.get("NPROC", "4")), initializer=_init, initargs=("mps",)) as pool:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 739, in __exit__
+    self.terminate()
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 657, in terminate
+    self._terminate()
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/util.py", line 227, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 732, in _terminate_pool
+    p.join()
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/popen_fork.py", line 43, in wait
+    return self.poll(os.WNOHANG if timeout == 0.0 else 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/popen_fork.py", line 27, in poll
+    pid, sts = os.waitpid(self.pid, flag)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+=== 2026-12-24T04:21:19 INTERRUPTION 3: stopped at about 04:15 (Terminal windows closed by the researcher before amendment P7C-A2); 19 jobs logged; see results/logs/p7c_run_resumes.log ===
+
+=== 2026-12-24T04:28:08 RESUME 3 under P7C-A2 ===
+[1/750] REF j1 r0 k0 epochs [30, 28, 19] best [26, 21, 12] elapsed 2 s
+[2/750] REF j2 r0 k0 epochs [17, 16, 30] best [10, 9, 24] elapsed 2 s
+[3/750] REF j3 r0 k0 epochs [30, 15, 26] best [26, 8, 19] elapsed 2 s
+[4/750] REF j4 r0 k0 epochs [30, 16, 21] best [24, 9, 14] elapsed 2 s
+[5/750] REF j5 r0 k0 epochs [30, 21, 24] best [23, 14, 17] elapsed 2 s
+[6/750] R1_SW_full j1 r0 k0 epochs [17, 18, 23] best [10, 11, 16] elapsed 2 s
+[7/750] R1_SW_full j2 r0 k0 epochs [17, 26, 20] best [10, 19, 13] elapsed 2 s
+[8/750] R1_SW_full j3 r0 k0 epochs [16, 21, 23] best [9, 14, 16] elapsed 2 s
+[9/750] R1_SW_full j4 r0 k0 epochs [22, 21, 19] best [15, 14, 12] elapsed 2 s
+[10/750] R1_SW_full j5 r0 k0 epochs [10, 25, 23] best [3, 18, 16] elapsed 2 s
+[11/750] R1_SW_sd j1 r0 k0 epochs [30, 22, 24] best [26, 15, 17] elapsed 2 s
+[12/750] R1_SW_sd j2 r0 k0 epochs [27, 23, 16] best [20, 16, 9] elapsed 2 s
+[13/750] R1_SW_sd j3 r0 k0 epochs [29, 18, 23] best [22, 11, 16] elapsed 2 s
+[14/750] R1_SW_sd j4 r0 k0 epochs [28, 22, 28] best [21, 15, 21] elapsed 2 s
+[15/750] R1_SW_sd j5 r0 k0 epochs [10, 30, 24] best [3, 24, 17] elapsed 2 s
+[16/750] R1_F050 j1 r0 k0 epochs [21, 20, 28] best [14, 13, 21] elapsed 2 s
+[17/750] R1_F050 j2 r0 k0 epochs [30, 28, 30] best [27, 21, 27] elapsed 2 s
+[18/750] R1_F050 j3 r0 k0 epochs [17, 11, 30] best [10, 4, 24] elapsed 2 s
+[19/750] R1_F050 j4 r0 k0 epochs [27, 11, 22] best [20, 4, 15] elapsed 2 s
+[20/750] R1_F050 j5 r0 k0 epochs [30, 19, 26] best [28, 12, 19] elapsed 157 s
+[21/750] R1_G005 j1 r0 k0 epochs [18, 16, 23] best [11, 9, 16] elapsed 157 s
+[22/750] R1_G005 j2 r0 k0 epochs [20, 14, 26] best [13, 7, 19] elapsed 627 s
+[23/750] R1_G005 j3 r0 k0 epochs [18, 15, 24] best [11, 8, 17] elapsed 627 s
+[24/750] R1_G005 j4 r0 k0 epochs [22, 15, 23] best [15, 8, 16] elapsed 637 s
+[25/750] R1_G005 j5 r0 k0 epochs [30, 19, 20] best [28, 12, 13] elapsed 791 s
+[26/750] PF j1 r0 k0 epochs [30, 21, 25] best [24, 14, 18] elapsed 908 s
+[27/750] PF j2 r0 k0 epochs [18, 24, 30] best [11, 17, 29] elapsed 908 s
+/Users/kiyo/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+=== 2026-12-24T05:01:35 INTERRUPTION 4: out of memory under P7C-A2 (8 workers), then reboot; 27 jobs logged; not restarted; see results/logs/p7c_run_resumes.log ===
+
+=== 2026-12-24T05:33:11 RESUME 4 under P7C-A3 ===
+2026-12-24T05:33:12 P7C-A3 run: 8 worker slots, one fresh process per fit and per scoring task
+2026-12-24T05:33:28 [1/750] REF j1 r0 k0 epochs [30, 28, 19] best [26, 21, 12] elapsed 16 s
+2026-12-24T05:33:28 [2/750] REF j2 r0 k0 epochs [17, 16, 30] best [10, 9, 24] elapsed 16 s
+2026-12-24T05:33:38 [3/750] REF j3 r0 k0 epochs [30, 15, 26] best [26, 8, 19] elapsed 26 s
+2026-12-24T05:33:38 [4/750] REF j4 r0 k0 epochs [30, 16, 21] best [24, 9, 14] elapsed 26 s
+2026-12-24T05:33:43 [5/750] REF j5 r0 k0 epochs [30, 21, 24] best [23, 14, 17] elapsed 31 s
+2026-12-24T05:33:49 [6/750] R1_SW_full j1 r0 k0 epochs [17, 18, 23] best [10, 11, 16] elapsed 37 s
+2026-12-24T05:33:54 [7/750] R1_SW_full j2 r0 k0 epochs [17, 26, 20] best [10, 19, 13] elapsed 42 s
+2026-12-24T05:33:59 [8/750] R1_SW_full j3 r0 k0 epochs [16, 21, 23] best [9, 14, 16] elapsed 47 s
+2026-12-24T05:33:59 [9/750] R1_SW_full j4 r0 k0 epochs [22, 21, 19] best [15, 14, 12] elapsed 47 s
+2026-12-24T05:34:04 [10/750] R1_SW_full j5 r0 k0 epochs [10, 25, 23] best [3, 18, 16] elapsed 52 s
+2026-12-24T05:34:10 [11/750] R1_SW_sd j1 r0 k0 epochs [30, 22, 24] best [26, 15, 17] elapsed 58 s
+2026-12-24T05:34:15 [12/750] R1_SW_sd j2 r0 k0 epochs [27, 23, 16] best [20, 16, 9] elapsed 63 s
+2026-12-24T05:34:20 [13/750] R1_SW_sd j3 r0 k0 epochs [29, 18, 23] best [22, 11, 16] elapsed 68 s
+2026-12-24T05:34:25 [14/750] R1_SW_sd j4 r0 k0 epochs [28, 22, 28] best [21, 15, 21] elapsed 73 s
+2026-12-24T05:34:30 [15/750] R1_SW_sd j5 r0 k0 epochs [10, 30, 24] best [3, 24, 17] elapsed 79 s
+2026-12-24T05:34:36 [16/750] R1_F050 j1 r0 k0 epochs [21, 20, 28] best [14, 13, 21] elapsed 84 s
+2026-12-24T05:34:36 [17/750] R1_F050 j2 r0 k0 epochs [30, 28, 30] best [27, 21, 27] elapsed 84 s
+2026-12-24T05:34:41 [18/750] R1_F050 j3 r0 k0 epochs [17, 11, 30] best [10, 4, 24] elapsed 89 s
+2026-12-24T05:34:46 [19/750] R1_F050 j4 r0 k0 epochs [27, 11, 22] best [20, 4, 15] elapsed 94 s
+2026-12-24T05:34:51 [20/750] R1_F050 j5 r0 k0 epochs [30, 19, 26] best [28, 12, 19] elapsed 100 s
+2026-12-24T05:34:57 [21/750] R1_G005 j1 r0 k0 epochs [18, 16, 23] best [11, 9, 16] elapsed 105 s
+2026-12-24T05:35:02 [22/750] R1_G005 j2 r0 k0 epochs [20, 14, 26] best [13, 7, 19] elapsed 110 s
+2026-12-24T05:35:07 [23/750] R1_G005 j3 r0 k0 epochs [18, 15, 24] best [11, 8, 17] elapsed 115 s
+2026-12-24T05:35:12 [24/750] R1_G005 j4 r0 k0 epochs [22, 15, 23] best [15, 8, 16] elapsed 121 s
+2026-12-24T05:35:12 [25/750] R1_G005 j5 r0 k0 epochs [30, 19, 20] best [28, 12, 13] elapsed 121 s
+2026-12-24T05:35:18 [26/750] PF j1 r0 k0 epochs [30, 21, 25] best [24, 14, 18] elapsed 126 s
+2026-12-24T05:35:23 [27/750] PF j2 r0 k0 epochs [18, 24, 30] best [11, 17, 29] elapsed 131 s
+2026-12-24T05:36:33 [28/750] PF j3 r0 k0 epochs [15, 30, 23] best [8, 26, 16] elapsed 201 s
+2026-12-24T05:36:55 [29/750] PF j4 r0 k0 epochs [30, 28, 21] best [24, 21, 14] elapsed 223 s
+2026-12-24T05:37:00 [30/750] PF j5 r0 k0 epochs [19, 14, 27] best [12, 7, 20] elapsed 228 s
+2026-12-24T05:37:28 [31/750] REF j1 r0 k1 epochs [26, 27, 14] best [19, 20, 7] elapsed 256 s
+2026-12-24T05:38:18 [32/750] REF j2 r0 k1 epochs [18, 21, 11] best [11, 14, 4] elapsed 306 s
+2026-12-24T05:39:09 [33/750] REF j3 r0 k1 epochs [16, 30, 18] best [9, 28, 11] elapsed 357 s
+2026-12-24T05:39:37 [34/750] REF j4 r0 k1 epochs [10, 30, 10] best [3, 28, 3] elapsed 385 s
+2026-12-24T05:39:53 [35/750] REF j5 r0 k1 epochs [23, 27, 9] best [16, 20, 2] elapsed 401 s
+2026-12-24T05:40:04 [36/750] R1_SW_full j1 r0 k1 epochs [17, 27, 18] best [10, 20, 11] elapsed 412 s
+2026-12-24T05:40:43 [37/750] R1_SW_full j2 r0 k1 epochs [30, 24, 19] best [26, 17, 12] elapsed 451 s
+2026-12-24T05:41:00 [38/750] R1_SW_full j3 r0 k1 epochs [16, 17, 12] best [9, 10, 5] elapsed 468 s
+2026-12-24T05:41:33 [39/750] R1_SW_full j4 r0 k1 epochs [20, 17, 9] best [13, 10, 2] elapsed 501 s
+2026-12-24T05:42:01 [40/750] R1_SW_full j5 r0 k1 epochs [20, 22, 18] best [13, 15, 11] elapsed 529 s
+2026-12-24T05:42:56 [41/750] R1_SW_sd j1 r0 k1 epochs [22, 28, 10] best [15, 21, 3] elapsed 584 s
+2026-12-24T05:43:24 [42/750] R1_SW_sd j3 r0 k1 epochs [18, 16, 15] best [11, 9, 8] elapsed 612 s
+2026-12-24T05:43:35 [43/750] R1_SW_sd j2 r0 k1 epochs [17, 29, 11] best [10, 22, 4] elapsed 624 s
+2026-12-24T05:44:21 [44/750] R1_SW_sd j4 r0 k1 epochs [10, 30, 13] best [3, 28, 6] elapsed 669 s
+2026-12-24T05:45:07 [45/750] R1_SW_sd j5 r0 k1 epochs [19, 30, 10] best [12, 29, 3] elapsed 715 s
+2026-12-24T05:45:35 [46/750] R1_F050 j1 r0 k1 epochs [14, 29, 18] best [7, 22, 11] elapsed 743 s
+2026-12-24T05:45:58 [47/750] R1_F050 j2 r0 k1 epochs [14, 30, 17] best [7, 25, 10] elapsed 766 s
+2026-12-24T05:46:38 [48/750] R1_F050 j3 r0 k1 epochs [30, 29, 13] best [27, 22, 6] elapsed 806 s
+2026-12-24T05:47:28 [49/750] R1_F050 j4 r0 k1 epochs [29, 30, 23] best [22, 26, 16] elapsed 856 s
+2026-12-24T05:48:07 [50/750] R1_F050 j5 r0 k1 epochs [22, 30, 18] best [15, 24, 11] elapsed 895 s
+2026-12-24T05:48:35 [51/750] R1_G005 j1 r0 k1 epochs [26, 26, 18] best [19, 19, 11] elapsed 923 s
+2026-12-24T05:49:08 [52/750] R1_G005 j2 r0 k1 epochs [17, 30, 11] best [10, 23, 4] elapsed 956 s
+2026-12-24T05:49:14 [53/750] R1_G005 j3 r0 k1 epochs [24, 16, 14] best [17, 9, 7] elapsed 962 s
+2026-12-24T05:50:15 [54/750] R1_G005 j4 r0 k1 epochs [22, 30, 11] best [15, 23, 4] elapsed 1023 s
+2026-12-24T05:50:42 [55/750] R1_G005 j5 r0 k1 epochs [19, 30, 9] best [12, 29, 2] elapsed 1050 s
+2026-12-24T05:51:04 [56/750] PF j1 r0 k1 epochs [17, 30, 14] best [10, 24, 7] elapsed 1072 s
+2026-12-24T05:51:15 [57/750] PF j2 r0 k1 epochs [25, 29, 13] best [18, 22, 6] elapsed 1083 s
+2026-12-24T05:52:11 [58/750] PF j3 r0 k1 epochs [15, 30, 14] best [8, 29, 7] elapsed 1139 s
+2026-12-24T05:52:44 [59/750] PF j4 r0 k1 epochs [30, 30, 21] best [23, 26, 14] elapsed 1172 s
+2026-12-24T05:53:06 [60/750] PF j5 r0 k1 epochs [30, 30, 18] best [23, 27, 11] elapsed 1194 s
+2026-12-24T05:53:56 [61/750] REF j1 r0 k2 epochs [25, 14, 16] best [18, 7, 9] elapsed 1244 s
+2026-12-24T05:54:24 [62/750] REF j2 r0 k2 epochs [20, 10, 16] best [13, 3, 9] elapsed 1272 s
+2026-12-24T05:54:46 [63/750] REF j3 r0 k2 epochs [22, 14, 14] best [15, 7, 7] elapsed 1294 s
+2026-12-24T05:55:26 [64/750] REF j4 r0 k2 epochs [23, 19, 19] best [16, 12, 12] elapsed 1334 s
+2026-12-24T05:55:42 [65/750] REF j5 r0 k2 epochs [18, 9, 16] best [11, 2, 9] elapsed 1350 s
+2026-12-24T05:56:05 [66/750] R1_SW_full j1 r0 k2 epochs [23, 14, 16] best [16, 7, 9] elapsed 1373 s
+2026-12-24T05:56:27 [67/750] R1_SW_full j2 r0 k2 epochs [24, 10, 17] best [17, 3, 10] elapsed 1396 s
+2026-12-24T05:57:13 [68/750] R1_SW_full j3 r0 k2 epochs [15, 14, 20] best [8, 7, 13] elapsed 1441 s
+2026-12-24T05:57:35 [69/750] R1_SW_full j4 r0 k2 epochs [17, 19, 20] best [10, 12, 13] elapsed 1463 s
+2026-12-24T05:57:52 [70/750] R1_SW_full j5 r0 k2 epochs [18, 13, 16] best [11, 6, 9] elapsed 1480 s
+2026-12-24T05:58:25 [71/750] R1_SW_sd j1 r0 k2 epochs [18, 14, 16] best [11, 7, 9] elapsed 1513 s
+2026-12-24T05:59:11 [72/750] R1_SW_sd j2 r0 k2 epochs [25, 13, 17] best [18, 6, 10] elapsed 1559 s
+2026-12-24T05:59:32 [73/750] R1_SW_sd j3 r0 k2 epochs [28, 14, 20] best [21, 7, 13] elapsed 1580 s
+2026-12-24T05:59:49 [74/750] R1_SW_sd j4 r0 k2 epochs [22, 13, 18] best [15, 6, 11] elapsed 1597 s
+2026-12-24T06:00:34 [75/750] R1_SW_sd j5 r0 k2 epochs [25, 11, 16] best [18, 4, 9] elapsed 1642 s
+2026-12-24T06:01:01 [76/750] R1_F050 j1 r0 k2 epochs [26, 20, 23] best [19, 13, 16] elapsed 1669 s
+2026-12-24T06:01:35 [77/750] R1_F050 j2 r0 k2 epochs [30, 15, 18] best [24, 8, 11] elapsed 1703 s
+2026-12-24T06:02:08 [78/750] R1_F050 j3 r0 k2 epochs [30, 16, 17] best [29, 9, 10] elapsed 1736 s
+2026-12-24T06:02:52 [79/750] R1_F050 j4 r0 k2 epochs [30, 15, 24] best [29, 8, 17] elapsed 1780 s
+2026-12-24T06:03:25 [80/750] R1_F050 j5 r0 k2 epochs [22, 21, 26] best [15, 14, 19] elapsed 1814 s
+2026-12-24T06:03:37 [81/750] R1_G005 j1 r0 k2 epochs [28, 12, 19] best [21, 5, 12] elapsed 1825 s
+2026-12-24T06:03:58 [82/750] R1_G005 j2 r0 k2 epochs [24, 13, 20] best [17, 6, 13] elapsed 1847 s
+2026-12-24T06:04:43 [83/750] R1_G005 j3 r0 k2 epochs [16, 14, 16] best [9, 7, 9] elapsed 1891 s
+2026-12-24T06:05:10 [84/750] R1_G005 j5 r0 k2 epochs [19, 13, 16] best [12, 6, 9] elapsed 1918 s
+2026-12-24T06:05:16 [85/750] R1_G005 j4 r0 k2 epochs [30, 22, 20] best [26, 15, 13] elapsed 1924 s
+2026-12-24T06:06:28 [86/750] PF j1 r0 k2 epochs [29, 27, 26] best [22, 20, 19] elapsed 1996 s
+2026-12-24T06:06:49 [87/750] PF j2 r0 k2 epochs [30, 21, 30] best [28, 14, 28] elapsed 2018 s
+2026-12-24T06:07:06 [88/750] PF j3 r0 k2 epochs [18, 28, 13] best [11, 21, 6] elapsed 2034 s
+2026-12-24T06:08:07 [89/750] PF j4 r0 k2 epochs [30, 30, 23] best [28, 25, 16] elapsed 2095 s
+2026-12-24T06:08:18 [90/750] PF j5 r0 k2 epochs [30, 30, 16] best [25, 23, 9] elapsed 2106 s
+2026-12-24T06:09:30 [91/750] REF j1 r0 k3 epochs [19, 12, 23] best [12, 5, 16] elapsed 2178 s
+2026-12-24T06:09:30 [92/750] REF j2 r0 k3 epochs [14, 15, 15] best [7, 8, 8] elapsed 2178 s
+2026-12-24T06:10:03 [93/750] REF j3 r0 k3 epochs [24, 15, 13] best [17, 8, 6] elapsed 2211 s
+2026-12-24T06:10:41 [94/750] REF j4 r0 k3 epochs [11, 12, 23] best [4, 5, 16] elapsed 2249 s
+2026-12-24T06:10:41 [95/750] R1_SW_full j1 r0 k3 epochs [9, 13, 14] best [2, 6, 7] elapsed 2249 s
+2026-12-24T06:10:57 [96/750] REF j5 r0 k3 epochs [12, 14, 25] best [5, 7, 18] elapsed 2266 s
+2026-12-24T06:11:08 [97/750] R1_SW_full j2 r0 k3 epochs [13, 15, 15] best [6, 8, 8] elapsed 2276 s
+2026-12-24T06:11:58 [98/750] R1_SW_full j3 r0 k3 epochs [9, 14, 17] best [2, 7, 10] elapsed 2326 s
+2026-12-24T06:12:04 [99/750] R1_SW_full j4 r0 k3 epochs [11, 12, 19] best [4, 5, 12] elapsed 2332 s
+2026-12-24T06:12:20 [100/750] R1_SW_full j5 r0 k3 epochs [14, 14, 14] best [7, 7, 7] elapsed 2348 s
+2026-12-24T06:12:42 [101/750] R1_SW_sd j1 r0 k3 epochs [20, 16, 14] best [13, 9, 7] elapsed 2370 s
+2026-12-24T06:13:15 [102/750] R1_SW_sd j2 r0 k3 epochs [14, 14, 15] best [7, 7, 8] elapsed 2403 s
+2026-12-24T06:13:48 [103/750] R1_SW_sd j4 r0 k3 epochs [11, 16, 13] best [4, 9, 6] elapsed 2436 s
+2026-12-24T06:14:05 [104/750] R1_SW_sd j3 r0 k3 epochs [8, 16, 26] best [1, 9, 19] elapsed 2453 s
+2026-12-24T06:14:32 [105/750] R1_SW_sd j5 r0 k3 epochs [14, 14, 18] best [7, 7, 11] elapsed 2480 s
+2026-12-24T06:15:28 [106/750] R1_F050 j1 r0 k3 epochs [16, 15, 28] best [9, 8, 21] elapsed 2536 s
+2026-12-24T06:15:33 [107/750] R1_F050 j2 r0 k3 epochs [11, 15, 25] best [4, 8, 18] elapsed 2541 s
+2026-12-24T06:16:23 [108/750] R1_F050 j3 r0 k3 epochs [15, 25, 30] best [8, 18, 29] elapsed 2591 s
+2026-12-24T06:16:29 [109/750] R1_F050 j4 r0 k3 epochs [14, 23, 28] best [7, 16, 21] elapsed 2597 s
+2026-12-24T06:17:13 [110/750] R1_G005 j1 r0 k3 epochs [20, 13, 15] best [13, 6, 8] elapsed 2641 s
+2026-12-24T06:17:29 [111/750] R1_F050 j5 r0 k3 epochs [19, 20, 30] best [12, 13, 27] elapsed 2657 s
+2026-12-24T06:17:46 [112/750] R1_G005 j2 r0 k3 epochs [21, 14, 13] best [14, 7, 6] elapsed 2674 s
+2026-12-24T06:17:51 [113/750] R1_G005 j3 r0 k3 epochs [9, 12, 13] best [2, 5, 6] elapsed 2679 s
+2026-12-24T06:19:03 [114/750] R1_G005 j5 r0 k3 epochs [13, 13, 22] best [6, 6, 15] elapsed 2751 s
+2026-12-24T06:19:14 [115/750] R1_G005 j4 r0 k3 epochs [13, 12, 30] best [6, 5, 29] elapsed 2762 s
+2026-12-24T06:19:53 [116/750] PF j1 r0 k3 epochs [27, 13, 30] best [20, 6, 28] elapsed 2801 s
+2026-12-24T06:20:15 [117/750] PF j2 r0 k3 epochs [22, 16, 30] best [15, 9, 26] elapsed 2823 s
+2026-12-24T06:20:59 [118/750] PF j3 r0 k3 epochs [15, 22, 29] best [8, 15, 22] elapsed 2867 s
+2026-12-24T06:21:04 [119/750] PF j4 r0 k3 epochs [16, 18, 28] best [9, 11, 21] elapsed 2872 s
+2026-12-24T06:22:05 [120/750] PF j5 r0 k3 epochs [20, 19, 30] best [13, 12, 23] elapsed 2933 s
+2026-12-24T06:22:32 [121/750] REF j1 r0 k4 epochs [11, 30, 16] best [4, 29, 9] elapsed 2960 s
+2026-12-24T06:23:05 [122/750] REF j2 r0 k4 epochs [15, 24, 19] best [8, 17, 12] elapsed 2993 s
+2026-12-24T06:23:05 [123/750] REF j3 r0 k4 epochs [14, 14, 19] best [7, 7, 12] elapsed 2993 s
+2026-12-24T06:23:38 [124/750] REF j4 r0 k4 epochs [17, 19, 14] best [10, 12, 7] elapsed 3026 s
+2026-12-24T06:24:11 [125/750] REF j5 r0 k4 epochs [21, 22, 15] best [14, 15, 8] elapsed 3059 s
+2026-12-24T06:24:17 [126/750] R1_SW_full j1 r0 k4 epochs [11, 16, 15] best [4, 9, 8] elapsed 3065 s
+2026-12-24T06:24:55 [127/750] R1_SW_full j2 r0 k4 epochs [15, 24, 13] best [8, 17, 6] elapsed 3104 s
+2026-12-24T06:25:06 [128/750] R1_SW_full j3 r0 k4 epochs [14, 15, 17] best [7, 8, 10] elapsed 3115 s
+2026-12-24T06:25:45 [129/750] R1_SW_full j4 r0 k4 epochs [17, 20, 22] best [10, 13, 15] elapsed 3153 s
+2026-12-24T06:26:18 [130/750] R1_SW_full j5 r0 k4 epochs [9, 30, 15] best [2, 29, 8] elapsed 3186 s
+2026-12-24T06:26:40 [131/750] R1_SW_sd j2 r0 k4 epochs [22, 13, 13] best [15, 6, 6] elapsed 3209 s
+2026-12-24T06:26:51 [132/750] R1_SW_sd j1 r0 k4 epochs [11, 30, 16] best [4, 28, 9] elapsed 3219 s
+2026-12-24T06:27:24 [133/750] R1_SW_sd j3 r0 k4 epochs [14, 16, 19] best [7, 9, 12] elapsed 3252 s
+2026-12-24T06:27:41 [134/750] R1_SW_sd j4 r0 k4 epochs [17, 19, 14] best [10, 12, 7] elapsed 3269 s
+2026-12-24T06:28:08 [135/750] R1_SW_sd j5 r0 k4 epochs [9, 22, 15] best [2, 15, 8] elapsed 3297 s
+2026-12-24T06:29:04 [136/750] R1_F050 j1 r0 k4 epochs [18, 28, 20] best [11, 21, 13] elapsed 3352 s
+2026-12-24T06:29:32 [137/750] R1_F050 j2 r0 k4 epochs [12, 30, 28] best [5, 25, 21] elapsed 3380 s
+2026-12-24T06:29:54 [138/750] R1_F050 j3 r0 k4 epochs [14, 30, 17] best [7, 28, 10] elapsed 3402 s
+2026-12-24T06:30:16 [139/750] R1_F050 j4 r0 k4 epochs [23, 27, 13] best [16, 20, 6] elapsed 3424 s
+2026-12-24T06:30:49 [140/750] R1_F050 j5 r0 k4 epochs [24, 26, 16] best [17, 19, 9] elapsed 3457 s
+2026-12-24T06:31:00 [141/750] R1_G005 j1 r0 k4 epochs [11, 19, 20] best [4, 12, 13] elapsed 3468 s
+2026-12-24T06:31:50 [142/750] R1_G005 j2 r0 k4 epochs [25, 24, 22] best [18, 17, 15] elapsed 3518 s
+2026-12-24T06:32:23 [143/750] R1_G005 j3 r0 k4 epochs [11, 16, 25] best [4, 9, 18] elapsed 3551 s
+2026-12-24T06:32:34 [144/750] R1_G005 j4 r0 k4 epochs [17, 19, 22] best [10, 12, 15] elapsed 3562 s
+2026-12-24T06:32:56 [145/750] R1_G005 j5 r0 k4 epochs [23, 17, 20] best [16, 10, 13] elapsed 3584 s
+2026-12-24T06:33:34 [146/750] PF j1 r0 k4 epochs [12, 23, 20] best [5, 16, 13] elapsed 3622 s
+2026-12-24T06:34:18 [147/750] PF j2 r0 k4 epochs [21, 30, 27] best [14, 25, 20] elapsed 3666 s
+2026-12-24T06:34:29 [148/750] PF j3 r0 k4 epochs [15, 30, 19] best [8, 29, 12] elapsed 3677 s
+2026-12-24T06:35:24 [149/750] PF j4 r0 k4 epochs [21, 28, 30] best [14, 21, 24] elapsed 3732 s
+2026-12-24T06:35:30 [150/750] PF j5 r0 k4 epochs [20, 19, 21] best [13, 12, 14] elapsed 3738 s
+2026-12-24T06:36:59 [151/750] REF j1 r1 k0 epochs [18, 23, 30] best [11, 16, 24] elapsed 3827 s
+2026-12-24T06:37:32 [152/750] REF j2 r1 k0 epochs [19, 26, 30] best [12, 19, 24] elapsed 3860 s
+2026-12-24T06:37:54 [153/750] REF j3 r1 k0 epochs [26, 21, 30] best [19, 14, 27] elapsed 3882 s
+2026-12-24T06:38:44 [154/750] REF j4 r1 k0 epochs [16, 30, 27] best [9, 23, 20] elapsed 3932 s
+2026-12-24T06:39:23 [155/750] REF j5 r1 k0 epochs [13, 21, 30] best [6, 14, 25] elapsed 3971 s
+2026-12-24T06:39:23 [156/750] R1_SW_full j2 r1 k0 epochs [15, 20, 17] best [8, 13, 10] elapsed 3971 s
+2026-12-24T06:39:28 [157/750] R1_SW_full j1 r1 k0 epochs [22, 23, 30] best [15, 16, 25] elapsed 3976 s
+2026-12-24T06:40:29 [158/750] R1_SW_full j3 r1 k0 epochs [22, 26, 26] best [15, 19, 19] elapsed 4037 s
+2026-12-24T06:41:19 [159/750] R1_SW_full j4 r1 k0 epochs [16, 18, 28] best [9, 11, 21] elapsed 4087 s
+2026-12-24T06:41:19 [160/750] R1_SW_full j5 r1 k0 epochs [20, 21, 25] best [13, 14, 18] elapsed 4087 s
+2026-12-24T06:42:09 [161/750] R1_SW_sd j1 r1 k0 epochs [11, 25, 30] best [4, 18, 24] elapsed 4137 s
+2026-12-24T06:42:26 [162/750] R1_SW_sd j2 r1 k0 epochs [12, 22, 24] best [5, 15, 17] elapsed 4154 s
+2026-12-24T06:43:04 [163/750] R1_SW_sd j3 r1 k0 epochs [24, 23, 25] best [17, 16, 18] elapsed 4192 s
+2026-12-24T06:44:06 [164/750] R1_SW_sd j4 r1 k0 epochs [16, 26, 30] best [9, 19, 27] elapsed 4254 s
+2026-12-24T06:44:06 [165/750] R1_SW_sd j5 r1 k0 epochs [13, 21, 25] best [6, 14, 18] elapsed 4254 s
+2026-12-24T06:44:44 [166/750] R1_F050 j1 r1 k0 epochs [30, 25, 24] best [23, 18, 17] elapsed 4292 s
+2026-12-24T06:45:06 [167/750] R1_F050 j2 r1 k0 epochs [30, 28, 22] best [28, 21, 15] elapsed 4314 s
+2026-12-24T06:46:02 [168/750] R1_F050 j3 r1 k0 epochs [26, 19, 24] best [19, 12, 17] elapsed 4370 s
+2026-12-24T06:46:35 [169/750] R1_F050 j4 r1 k0 epochs [13, 30, 23] best [6, 23, 16] elapsed 4403 s
+2026-12-24T06:46:51 [170/750] R1_F050 j5 r1 k0 epochs [12, 23, 25] best [5, 16, 18] elapsed 4419 s
+2026-12-24T06:47:08 [171/750] R1_G005 j1 r1 k0 epochs [30, 9, 17] best [23, 2, 10] elapsed 4436 s
+2026-12-24T06:48:04 [172/750] R1_G005 j2 r1 k0 epochs [30, 23, 17] best [27, 16, 10] elapsed 4492 s
+2026-12-24T06:48:26 [173/750] R1_G005 j3 r1 k0 epochs [24, 28, 19] best [17, 21, 12] elapsed 4514 s
+2026-12-24T06:48:48 [174/750] R1_G005 j4 r1 k0 epochs [19, 23, 19] best [12, 16, 12] elapsed 4536 s
+2026-12-24T06:49:27 [175/750] R1_G005 j5 r1 k0 epochs [21, 21, 21] best [14, 14, 14] elapsed 4575 s
+2026-12-24T06:50:22 [176/750] PF j1 r1 k0 epochs [30, 28, 30] best [29, 21, 27] elapsed 4630 s
+2026-12-24T06:50:44 [177/750] PF j2 r1 k0 epochs [30, 25, 30] best [26, 18, 24] elapsed 4652 s
+2026-12-24T06:51:28 [178/750] PF j3 r1 k0 epochs [30, 21, 30] best [29, 14, 28] elapsed 4696 s
+2026-12-24T06:51:50 [179/750] PF j4 r1 k0 epochs [25, 30, 23] best [18, 27, 16] elapsed 4718 s
+2026-12-24T06:52:34 [180/750] PF j5 r1 k0 epochs [30, 24, 28] best [27, 17, 21] elapsed 4762 s
+2026-12-24T06:53:07 [181/750] REF j1 r1 k1 epochs [22, 14, 17] best [15, 7, 10] elapsed 4796 s
+2026-12-24T06:53:57 [182/750] REF j2 r1 k1 epochs [14, 22, 20] best [7, 15, 13] elapsed 4845 s
+2026-12-24T06:54:19 [183/750] REF j3 r1 k1 epochs [13, 20, 30] best [6, 13, 29] elapsed 4867 s
+2026-12-24T06:55:14 [184/750] REF j4 r1 k1 epochs [25, 24, 29] best [18, 17, 22] elapsed 4923 s
+2026-12-24T06:55:20 [185/750] REF j5 r1 k1 epochs [26, 15, 26] best [19, 8, 19] elapsed 4928 s
+2026-12-24T06:55:47 [186/750] R1_SW_full j1 r1 k1 epochs [13, 19, 28] best [6, 12, 21] elapsed 4956 s
+2026-12-24T06:56:04 [187/750] R1_SW_full j2 r1 k1 epochs [18, 27, 20] best [11, 20, 13] elapsed 4972 s
+2026-12-24T06:56:48 [188/750] R1_SW_full j4 r1 k1 epochs [13, 19, 15] best [6, 12, 8] elapsed 5016 s
+2026-12-24T06:56:59 [189/750] R1_SW_full j3 r1 k1 epochs [13, 27, 26] best [6, 20, 19] elapsed 5027 s
+2026-12-24T06:57:27 [190/750] R1_SW_full j5 r1 k1 epochs [22, 17, 19] best [15, 10, 12] elapsed 5055 s
+2026-12-24T06:58:33 [191/750] R1_SW_sd j1 r1 k1 epochs [12, 30, 28] best [5, 23, 21] elapsed 5121 s
+2026-12-24T06:58:33 [192/750] R1_SW_sd j2 r1 k1 epochs [25, 20, 20] best [18, 13, 13] elapsed 5121 s
+2026-12-24T06:59:23 [193/750] R1_SW_sd j3 r1 k1 epochs [20, 16, 30] best [13, 9, 26] elapsed 5171 s
+2026-12-24T07:00:02 [194/750] R1_SW_sd j4 r1 k1 epochs [25, 17, 29] best [18, 10, 22] elapsed 5210 s
+2026-12-24T07:00:02 [195/750] R1_SW_sd j5 r1 k1 epochs [21, 17, 19] best [14, 10, 12] elapsed 5210 s
+2026-12-24T07:01:14 [196/750] R1_F050 j1 r1 k1 epochs [23, 30, 25] best [16, 24, 18] elapsed 5282 s
+2026-12-24T07:01:36 [197/750] R1_F050 j2 r1 k1 epochs [27, 30, 30] best [20, 24, 28] elapsed 5304 s
+2026-12-24T07:02:04 [198/750] R1_F050 j3 r1 k1 epochs [20, 30, 20] best [13, 24, 13] elapsed 5332 s
+2026-12-24T07:02:53 [199/750] R1_F050 j4 r1 k1 epochs [30, 16, 14] best [27, 9, 7] elapsed 5381 s
+2026-12-24T07:03:10 [200/750] R1_F050 j5 r1 k1 epochs [30, 13, 17] best [23, 6, 10] elapsed 5398 s
+2026-12-24T07:03:26 [201/750] R1_G005 j1 r1 k1 epochs [22, 19, 17] best [15, 12, 10] elapsed 5414 s
+2026-12-24T07:03:43 [202/750] R1_G005 j2 r1 k1 epochs [19, 20, 20] best [12, 13, 13] elapsed 5431 s
+2026-12-24T07:04:55 [203/750] R1_G005 j4 r1 k1 epochs [13, 19, 24] best [6, 12, 17] elapsed 5503 s
+2026-12-24T07:05:06 [204/750] R1_G005 j3 r1 k1 epochs [15, 22, 30] best [8, 15, 24] elapsed 5514 s
+2026-12-24T07:05:11 [205/750] R1_G005 j5 r1 k1 epochs [17, 14, 19] best [10, 7, 12] elapsed 5519 s
+2026-12-24T07:06:06 [206/750] PF j1 r1 k1 epochs [30, 17, 25] best [28, 10, 18] elapsed 5574 s
+2026-12-24T07:06:23 [207/750] PF j2 r1 k1 epochs [30, 20, 20] best [29, 13, 13] elapsed 5591 s
+2026-12-24T07:07:01 [208/750] PF j3 r1 k1 epochs [30, 19, 30] best [27, 12, 28] elapsed 5629 s
+2026-12-24T07:07:56 [209/750] PF j4 r1 k1 epochs [17, 15, 30] best [10, 8, 28] elapsed 5684 s
+2026-12-24T07:08:18 [210/750] PF j5 r1 k1 epochs [23, 15, 30] best [16, 8, 27] elapsed 5707 s
+2026-12-24T07:08:57 [211/750] REF j1 r1 k2 epochs [30, 14, 16] best [25, 7, 9] elapsed 5745 s
+2026-12-24T07:09:47 [212/750] REF j2 r1 k2 epochs [15, 16, 30] best [8, 9, 23] elapsed 5795 s
+2026-12-24T07:09:47 [213/750] REF j3 r1 k2 epochs [28, 18, 14] best [21, 11, 7] elapsed 5795 s
+2026-12-24T07:10:14 [214/750] REF j4 r1 k2 epochs [30, 16, 21] best [27, 9, 14] elapsed 5822 s
+2026-12-24T07:10:53 [215/750] R1_SW_full j1 r1 k2 epochs [14, 12, 12] best [7, 5, 5] elapsed 5861 s
+2026-12-24T07:11:04 [216/750] R1_SW_full j2 r1 k2 epochs [15, 16, 10] best [8, 9, 3] elapsed 5872 s
+2026-12-24T07:11:09 [217/750] REF j5 r1 k2 epochs [16, 16, 29] best [9, 9, 22] elapsed 5877 s
+2026-12-24T07:11:59 [218/750] R1_SW_full j3 r1 k2 epochs [18, 12, 25] best [11, 5, 18] elapsed 5927 s
+2026-12-24T07:12:15 [219/750] R1_SW_full j4 r1 k2 epochs [24, 12, 11] best [17, 5, 4] elapsed 5943 s
+2026-12-24T07:12:32 [220/750] R1_SW_full j5 r1 k2 epochs [23, 18, 10] best [16, 11, 3] elapsed 5960 s
+2026-12-24T07:13:27 [221/750] R1_SW_sd j1 r1 k2 epochs [12, 14, 27] best [5, 7, 20] elapsed 6015 s
+2026-12-24T07:13:44 [222/750] R1_SW_sd j2 r1 k2 epochs [15, 16, 26] best [8, 9, 19] elapsed 6032 s
+2026-12-24T07:14:23 [223/750] R1_SW_sd j3 r1 k2 epochs [17, 12, 30] best [10, 5, 25] elapsed 6071 s
+2026-12-24T07:14:45 [224/750] R1_SW_sd j5 r1 k2 epochs [23, 18, 13] best [16, 11, 6] elapsed 6093 s
+2026-12-24T07:15:01 [225/750] R1_SW_sd j4 r1 k2 epochs [17, 13, 30] best [10, 6, 26] elapsed 6109 s
+2026-12-24T07:15:18 [226/750] R1_F050 j1 r1 k2 epochs [27, 26, 16] best [20, 19, 9] elapsed 6126 s
+2026-12-24T07:16:14 [227/750] R1_F050 j2 r1 k2 epochs [30, 27, 26] best [25, 20, 19] elapsed 6182 s
+2026-12-24T07:17:04 [228/750] R1_F050 j3 r1 k2 epochs [25, 23, 29] best [18, 16, 22] elapsed 6232 s
+2026-12-24T07:17:37 [229/750] R1_F050 j4 r1 k2 epochs [25, 20, 23] best [18, 13, 16] elapsed 6265 s
+2026-12-24T07:17:42 [230/750] R1_G005 j1 r1 k2 epochs [19, 14, 12] best [12, 7, 5] elapsed 6270 s
+2026-12-24T07:17:53 [231/750] R1_F050 j5 r1 k2 epochs [28, 25, 14] best [21, 18, 7] elapsed 6281 s
+2026-12-24T07:18:31 [232/750] R1_G005 j2 r1 k2 epochs [21, 16, 11] best [14, 9, 4] elapsed 6320 s
+2026-12-24T07:18:48 [233/750] R1_G005 j3 r1 k2 epochs [17, 16, 14] best [10, 9, 7] elapsed 6336 s
+2026-12-24T07:19:43 [234/750] R1_G005 j4 r1 k2 epochs [16, 14, 23] best [9, 7, 16] elapsed 6391 s
+2026-12-24T07:20:11 [235/750] PF j1 r1 k2 epochs [16, 17, 20] best [9, 10, 13] elapsed 6419 s
+2026-12-24T07:20:16 [236/750] R1_G005 j5 r1 k2 epochs [15, 18, 27] best [8, 11, 20] elapsed 6424 s
+2026-12-24T07:21:28 [237/750] PF j2 r1 k2 epochs [22, 21, 30] best [15, 14, 25] elapsed 6496 s
+2026-12-24T07:21:33 [238/750] PF j3 r1 k2 epochs [21, 30, 18] best [14, 24, 11] elapsed 6501 s
+2026-12-24T07:21:55 [239/750] PF j4 r1 k2 epochs [27, 24, 25] best [20, 17, 18] elapsed 6523 s
+2026-12-24T07:22:40 [240/750] PF j5 r1 k2 epochs [30, 22, 30] best [24, 15, 26] elapsed 6568 s
+2026-12-24T07:23:46 [241/750] REF j1 r1 k3 epochs [15, 20, 25] best [8, 13, 18] elapsed 6634 s
+2026-12-24T07:24:14 [242/750] REF j2 r1 k3 epochs [23, 19, 27] best [16, 12, 20] elapsed 6662 s
+2026-12-24T07:24:47 [243/750] REF j3 r1 k3 epochs [18, 23, 23] best [11, 16, 16] elapsed 6695 s
+2026-12-24T07:25:20 [244/750] REF j4 r1 k3 epochs [14, 23, 28] best [7, 16, 21] elapsed 6728 s
+2026-12-24T07:25:37 [245/750] REF j5 r1 k3 epochs [14, 18, 19] best [7, 11, 12] elapsed 6745 s
+2026-12-24T07:25:59 [246/750] R1_SW_full j1 r1 k3 epochs [13, 12, 27] best [6, 5, 20] elapsed 6767 s
+2026-12-24T07:26:10 [247/750] R1_SW_full j2 r1 k3 epochs [14, 23, 21] best [7, 16, 14] elapsed 6778 s
+2026-12-24T07:26:48 [248/750] R1_SW_full j3 r1 k3 epochs [13, 12, 23] best [6, 5, 16] elapsed 6816 s
+2026-12-24T07:27:05 [249/750] R1_SW_full j4 r1 k3 epochs [14, 14, 20] best [7, 7, 13] elapsed 6833 s
+2026-12-24T07:27:16 [250/750] R1_SW_full j5 r1 k3 epochs [14, 12, 16] best [7, 5, 9] elapsed 6844 s
+2026-12-24T07:28:11 [251/750] R1_SW_sd j1 r1 k3 epochs [18, 15, 24] best [11, 8, 17] elapsed 6899 s
+2026-12-24T07:28:27 [252/750] R1_SW_sd j2 r1 k3 epochs [19, 19, 24] best [12, 12, 17] elapsed 6915 s
+2026-12-24T07:29:17 [253/750] R1_SW_sd j3 r1 k3 epochs [22, 14, 30] best [15, 7, 23] elapsed 6965 s
+2026-12-24T07:29:39 [254/750] R1_SW_sd j5 r1 k3 epochs [14, 14, 20] best [7, 7, 13] elapsed 6987 s
+2026-12-24T07:29:50 [255/750] R1_SW_sd j4 r1 k3 epochs [14, 11, 29] best [7, 4, 22] elapsed 6998 s
+2026-12-24T07:29:55 [256/750] R1_F050 j1 r1 k3 epochs [19, 13, 19] best [12, 6, 12] elapsed 7003 s
+2026-12-24T07:30:57 [257/750] R1_F050 j2 r1 k3 epochs [21, 16, 23] best [14, 9, 16] elapsed 7065 s
+2026-12-24T07:31:24 [258/750] R1_F050 j3 r1 k3 epochs [15, 14, 24] best [8, 7, 17] elapsed 7092 s
+2026-12-24T07:32:03 [259/750] R1_F050 j4 r1 k3 epochs [30, 20, 30] best [28, 13, 23] elapsed 7131 s
+2026-12-24T07:32:19 [260/750] R1_F050 j5 r1 k3 epochs [18, 10, 26] best [11, 3, 19] elapsed 7148 s
+2026-12-24T07:32:36 [261/750] R1_G005 j1 r1 k3 epochs [15, 17, 21] best [8, 10, 14] elapsed 7164 s
+2026-12-24T07:33:09 [262/750] R1_G005 j2 r1 k3 epochs [21, 22, 22] best [14, 15, 15] elapsed 7197 s
+2026-12-24T07:33:54 [263/750] R1_G005 j3 r1 k3 epochs [18, 12, 23] best [11, 5, 16] elapsed 7242 s
+2026-12-24T07:34:15 [264/750] R1_G005 j4 r1 k3 epochs [29, 11, 24] best [22, 4, 17] elapsed 7263 s
+2026-12-24T07:34:32 [265/750] R1_G005 j5 r1 k3 epochs [14, 20, 20] best [7, 13, 13] elapsed 7280 s
+2026-12-24T07:35:38 [266/750] PF j1 r1 k3 epochs [30, 20, 30] best [27, 13, 28] elapsed 7346 s
+2026-12-24T07:35:54 [267/750] PF j2 r1 k3 epochs [30, 30, 26] best [27, 25, 19] elapsed 7363 s
+2026-12-24T07:36:05 [268/750] PF j3 r1 k3 epochs [25, 20, 23] best [18, 13, 16] elapsed 7374 s
+2026-12-24T07:37:29 [269/750] PF j4 r1 k3 epochs [30, 15, 30] best [27, 8, 26] elapsed 7457 s
+2026-12-24T07:37:34 [270/750] PF j5 r1 k3 epochs [29, 19, 30] best [22, 12, 24] elapsed 7462 s
+2026-12-24T07:38:12 [271/750] REF j1 r1 k4 epochs [26, 14, 19] best [19, 7, 12] elapsed 7501 s
+2026-12-24T07:38:35 [272/750] REF j2 r1 k4 epochs [22, 14, 15] best [15, 7, 8] elapsed 7523 s
+2026-12-24T07:39:02 [273/750] REF j3 r1 k4 epochs [11, 15, 11] best [4, 8, 4] elapsed 7550 s
+2026-12-24T07:39:35 [274/750] REF j4 r1 k4 epochs [18, 14, 21] best [11, 7, 14] elapsed 7584 s
+2026-12-24T07:40:20 [275/750] REF j5 r1 k4 epochs [30, 16, 22] best [25, 9, 15] elapsed 7628 s
+2026-12-24T07:40:20 [276/750] R1_SW_full j1 r1 k4 epochs [23, 14, 22] best [16, 7, 15] elapsed 7628 s
+2026-12-24T07:40:42 [277/750] R1_SW_full j2 r1 k4 epochs [22, 13, 15] best [15, 6, 8] elapsed 7650 s
+2026-12-24T07:41:15 [278/750] R1_SW_full j3 r1 k4 epochs [24, 22, 14] best [17, 15, 7] elapsed 7683 s
+2026-12-24T07:41:48 [279/750] R1_SW_full j4 r1 k4 epochs [20, 17, 19] best [13, 10, 12] elapsed 7716 s
+2026-12-24T07:42:16 [280/750] R1_SW_full j5 r1 k4 epochs [14, 16, 16] best [7, 9, 9] elapsed 7744 s
+2026-12-24T07:42:54 [281/750] R1_SW_sd j1 r1 k4 epochs [30, 14, 21] best [25, 7, 14] elapsed 7782 s
+2026-12-24T07:43:00 [282/750] R1_SW_sd j2 r1 k4 epochs [19, 16, 15] best [12, 9, 8] elapsed 7788 s
+2026-12-24T07:43:44 [283/750] R1_SW_sd j3 r1 k4 epochs [24, 21, 11] best [17, 14, 4] elapsed 7832 s
+2026-12-24T07:43:50 [284/750] R1_SW_sd j4 r1 k4 epochs [18, 17, 16] best [11, 10, 9] elapsed 7838 s
+2026-12-24T07:44:34 [285/750] R1_SW_sd j5 r1 k4 epochs [14, 16, 20] best [7, 9, 13] elapsed 7882 s
+2026-12-24T07:45:30 [286/750] R1_F050 j2 r1 k4 epochs [25, 18, 18] best [18, 11, 11] elapsed 7938 s
+2026-12-24T07:45:35 [287/750] R1_F050 j1 r1 k4 epochs [25, 30, 18] best [18, 26, 11] elapsed 7943 s
+2026-12-24T07:46:25 [288/750] R1_F050 j3 r1 k4 epochs [24, 24, 14] best [17, 17, 7] elapsed 7993 s
+2026-12-24T07:47:04 [289/750] R1_F050 j4 r1 k4 epochs [30, 30, 23] best [25, 24, 16] elapsed 8032 s
+2026-12-24T07:47:31 [290/750] R1_F050 j5 r1 k4 epochs [30, 24, 27] best [28, 17, 20] elapsed 8059 s
+2026-12-24T07:47:53 [291/750] R1_G005 j1 r1 k4 epochs [24, 15, 20] best [17, 8, 13] elapsed 8081 s
+2026-12-24T07:48:26 [292/750] R1_G005 j2 r1 k4 epochs [12, 11, 18] best [5, 4, 11] elapsed 8114 s
+2026-12-24T07:48:26 [293/750] R1_G005 j3 r1 k4 epochs [18, 12, 14] best [11, 5, 7] elapsed 8114 s
+2026-12-24T07:48:59 [294/750] R1_G005 j4 r1 k4 epochs [18, 18, 16] best [11, 11, 9] elapsed 8147 s
+2026-12-24T07:49:38 [295/750] R1_G005 j5 r1 k4 epochs [22, 14, 20] best [15, 7, 13] elapsed 8186 s
+2026-12-24T07:49:54 [296/750] PF j1 r1 k4 epochs [11, 16, 19] best [4, 9, 12] elapsed 8202 s
+2026-12-24T07:50:38 [297/750] PF j2 r1 k4 epochs [30, 24, 24] best [25, 17, 17] elapsed 8246 s
+2026-12-24T07:50:55 [298/750] PF j3 r1 k4 epochs [18, 20, 23] best [11, 13, 16] elapsed 8263 s
+2026-12-24T07:51:28 [299/750] PF j4 r1 k4 epochs [22, 12, 16] best [15, 5, 9] elapsed 8296 s
+2026-12-24T07:51:44 [300/750] PF j5 r1 k4 epochs [17, 19, 13] best [10, 12, 6] elapsed 8313 s
+2026-12-24T07:52:57 [301/750] REF j1 r2 k0 epochs [28, 17, 20] best [21, 10, 13] elapsed 8385 s
+2026-12-24T07:53:02 [302/750] REF j2 r2 k0 epochs [20, 10, 17] best [13, 3, 10] elapsed 8390 s
+2026-12-24T07:53:29 [303/750] REF j3 r2 k0 epochs [22, 15, 17] best [15, 8, 10] elapsed 8418 s
+2026-12-24T07:53:52 [304/750] REF j4 r2 k0 epochs [20, 14, 17] best [13, 7, 10] elapsed 8440 s
+2026-12-24T07:54:36 [305/750] R1_SW_full j1 r2 k0 epochs [25, 11, 11] best [18, 4, 4] elapsed 8484 s
+2026-12-24T07:54:47 [306/750] REF j5 r2 k0 epochs [21, 22, 21] best [14, 15, 14] elapsed 8495 s
+2026-12-24T07:55:20 [307/750] R1_SW_full j2 r2 k0 epochs [28, 10, 14] best [21, 3, 7] elapsed 8528 s
+2026-12-24T07:55:42 [308/750] R1_SW_full j3 r2 k0 epochs [28, 11, 17] best [21, 4, 10] elapsed 8550 s
+2026-12-24T07:56:04 [309/750] R1_SW_full j4 r2 k0 epochs [22, 13, 9] best [15, 6, 2] elapsed 8572 s
+2026-12-24T07:56:20 [310/750] R1_SW_full j5 r2 k0 epochs [22, 16, 10] best [15, 9, 3] elapsed 8588 s
+2026-12-24T07:56:48 [311/750] R1_SW_sd j1 r2 k0 epochs [15, 14, 19] best [8, 7, 12] elapsed 8616 s
+2026-12-24T07:57:32 [312/750] R1_SW_sd j2 r2 k0 epochs [28, 10, 16] best [21, 3, 9] elapsed 8660 s
+2026-12-24T07:57:43 [313/750] R1_SW_sd j3 r2 k0 epochs [23, 15, 17] best [16, 8, 10] elapsed 8671 s
+2026-12-24T07:58:11 [314/750] R1_SW_sd j4 r2 k0 epochs [20, 20, 18] best [13, 13, 11] elapsed 8699 s
+2026-12-24T07:58:50 [315/750] R1_SW_sd j5 r2 k0 epochs [30, 16, 13] best [23, 9, 6] elapsed 8738 s
+2026-12-24T07:59:17 [316/750] R1_F050 j1 r2 k0 epochs [22, 26, 19] best [15, 19, 12] elapsed 8765 s
+2026-12-24T07:59:22 [317/750] R1_F050 j2 r2 k0 epochs [19, 15, 16] best [12, 8, 9] elapsed 8770 s
+2026-12-24T08:00:18 [318/750] R1_F050 j3 r2 k0 epochs [13, 23, 20] best [6, 16, 13] elapsed 8826 s
+2026-12-24T08:00:40 [319/750] R1_F050 j5 r2 k0 epochs [10, 18, 8] best [3, 11, 1] elapsed 8848 s
+2026-12-24T08:00:45 [320/750] R1_F050 j4 r2 k0 epochs [30, 20, 19] best [25, 13, 12] elapsed 8853 s
+2026-12-24T08:01:24 [321/750] R1_G005 j1 r2 k0 epochs [24, 16, 17] best [17, 9, 10] elapsed 8892 s
+2026-12-24T08:01:40 [322/750] R1_G005 j2 r2 k0 epochs [20, 23, 18] best [13, 16, 11] elapsed 8908 s
+2026-12-24T08:02:36 [323/750] R1_G005 j4 r2 k0 epochs [22, 13, 14] best [15, 6, 7] elapsed 8964 s
+2026-12-24T08:02:41 [324/750] R1_G005 j3 r2 k0 epochs [22, 14, 23] best [15, 7, 16] elapsed 8969 s
+2026-12-24T08:03:03 [325/750] R1_G005 j5 r2 k0 epochs [15, 16, 20] best [8, 9, 13] elapsed 8991 s
+2026-12-24T08:03:47 [326/750] PF j1 r2 k0 epochs [30, 23, 14] best [28, 16, 7] elapsed 9035 s
+2026-12-24T08:04:14 [327/750] PF j2 r2 k0 epochs [30, 18, 22] best [28, 11, 15] elapsed 9063 s
+2026-12-24T08:04:53 [328/750] PF j3 r2 k0 epochs [29, 30, 15] best [22, 25, 8] elapsed 9101 s
+2026-12-24T08:05:37 [329/750] PF j4 r2 k0 epochs [17, 30, 11] best [10, 23, 4] elapsed 9145 s
+2026-12-24T08:05:54 [330/750] PF j5 r2 k0 epochs [26, 29, 7] best [19, 22, 0] elapsed 9162 s
+2026-12-24T08:06:55 [331/750] REF j1 r2 k1 epochs [10, 22, 30] best [3, 15, 24] elapsed 9223 s
+2026-12-24T08:07:00 [332/750] REF j2 r2 k1 epochs [10, 24, 11] best [3, 17, 4] elapsed 9228 s
+2026-12-24T08:07:50 [333/750] REF j3 r2 k1 epochs [10, 23, 27] best [3, 16, 20] elapsed 9278 s
+2026-12-24T08:08:01 [334/750] REF j4 r2 k1 epochs [24, 24, 25] best [17, 17, 18] elapsed 9289 s
+2026-12-24T08:09:02 [335/750] R1_SW_full j1 r2 k1 epochs [18, 24, 30] best [11, 17, 27] elapsed 9350 s
+2026-12-24T08:09:08 [336/750] REF j5 r2 k1 epochs [9, 26, 26] best [2, 19, 19] elapsed 9356 s
+2026-12-24T08:09:30 [337/750] R1_SW_full j2 r2 k1 epochs [9, 26, 11] best [2, 19, 4] elapsed 9378 s
+2026-12-24T08:10:03 [338/750] R1_SW_full j3 r2 k1 epochs [11, 30, 12] best [4, 23, 5] elapsed 9411 s
+2026-12-24T08:10:19 [339/750] R1_SW_full j4 r2 k1 epochs [11, 16, 21] best [4, 9, 14] elapsed 9427 s
+2026-12-24T08:10:30 [340/750] R1_SW_full j5 r2 k1 epochs [11, 17, 18] best [4, 10, 11] elapsed 9438 s
+2026-12-24T08:11:20 [341/750] R1_SW_sd j1 r2 k1 epochs [17, 27, 25] best [10, 20, 18] elapsed 9488 s
+2026-12-24T08:11:47 [342/750] R1_SW_sd j2 r2 k1 epochs [9, 24, 23] best [2, 17, 16] elapsed 9516 s
+2026-12-24T08:12:15 [343/750] R1_SW_sd j3 r2 k1 epochs [11, 17, 27] best [4, 10, 20] elapsed 9543 s
+2026-12-24T08:12:54 [344/750] R1_SW_sd j4 r2 k1 epochs [12, 24, 26] best [5, 17, 19] elapsed 9582 s
+2026-12-24T08:13:27 [345/750] R1_SW_sd j5 r2 k1 epochs [10, 23, 30] best [3, 16, 23] elapsed 9615 s
+2026-12-24T08:13:55 [346/750] R1_F050 j1 r2 k1 epochs [27, 26, 25] best [20, 19, 18] elapsed 9643 s
+2026-12-24T08:14:23 [347/750] R1_F050 j2 r2 k1 epochs [29, 16, 23] best [22, 9, 16] elapsed 9671 s
+2026-12-24T08:15:18 [348/750] R1_F050 j3 r2 k1 epochs [19, 22, 30] best [12, 15, 27] elapsed 9726 s
+2026-12-24T08:15:46 [349/750] R1_F050 j5 r2 k1 epochs [14, 14, 20] best [7, 7, 13] elapsed 9754 s
+2026-12-24T08:15:51 [350/750] R1_F050 j4 r2 k1 epochs [19, 30, 30] best [12, 26, 25] elapsed 9759 s
+2026-12-24T08:16:35 [351/750] R1_G005 j1 r2 k1 epochs [13, 30, 22] best [6, 26, 15] elapsed 9803 s
+2026-12-24T08:16:35 [352/750] R1_G005 j2 r2 k1 epochs [9, 20, 12] best [2, 13, 5] elapsed 9803 s
+2026-12-24T08:17:36 [353/750] R1_G005 j3 r2 k1 epochs [12, 30, 13] best [5, 27, 6] elapsed 9865 s
+2026-12-24T08:17:59 [354/750] R1_G005 j4 r2 k1 epochs [16, 27, 21] best [9, 20, 14] elapsed 9887 s
+2026-12-24T08:18:15 [355/750] R1_G005 j5 r2 k1 epochs [13, 23, 20] best [6, 16, 13] elapsed 9903 s
+2026-12-24T08:18:37 [356/750] PF j1 r2 k1 epochs [27, 20, 26] best [20, 13, 19] elapsed 9925 s
+2026-12-24T08:19:27 [357/750] PF j2 r2 k1 epochs [27, 29, 21] best [20, 22, 14] elapsed 9975 s
+2026-12-24T08:20:00 [358/750] PF j3 r2 k1 epochs [30, 30, 21] best [23, 24, 14] elapsed 10008 s
+2026-12-24T08:20:33 [359/750] PF j4 r2 k1 epochs [26, 30, 26] best [19, 26, 19] elapsed 10041 s
+2026-12-24T08:20:49 [360/750] PF j5 r2 k1 epochs [18, 21, 20] best [11, 14, 13] elapsed 10057 s
+2026-12-24T08:21:39 [361/750] REF j1 r2 k2 epochs [15, 15, 15] best [8, 8, 8] elapsed 10107 s
+2026-12-24T08:22:29 [362/750] REF j2 r2 k2 epochs [13, 25, 22] best [6, 18, 15] elapsed 10157 s
+2026-12-24T08:23:08 [363/750] REF j3 r2 k2 epochs [18, 14, 30] best [11, 7, 26] elapsed 10196 s
+2026-12-24T08:23:41 [364/750] REF j4 r2 k2 epochs [21, 21, 27] best [14, 14, 20] elapsed 10229 s
+2026-12-24T08:23:52 [365/750] REF j5 r2 k2 epochs [15, 19, 25] best [8, 12, 18] elapsed 10240 s
+2026-12-24T08:24:03 [366/750] R1_SW_full j1 r2 k2 epochs [14, 27, 22] best [7, 20, 15] elapsed 10251 s
+2026-12-24T08:24:53 [367/750] R1_SW_full j2 r2 k2 epochs [13, 22, 27] best [6, 15, 20] elapsed 10301 s
+2026-12-24T08:24:58 [368/750] R1_SW_full j3 r2 k2 epochs [9, 20, 16] best [2, 13, 9] elapsed 10306 s
+2026-12-24T08:25:48 [369/750] R1_SW_full j4 r2 k2 epochs [19, 21, 30] best [12, 14, 24] elapsed 10356 s
+2026-12-24T08:26:16 [370/750] R1_SW_full j5 r2 k2 epochs [15, 25, 22] best [8, 18, 15] elapsed 10384 s
+2026-12-24T08:26:49 [371/750] R1_SW_sd j1 r2 k2 epochs [18, 27, 15] best [11, 20, 8] elapsed 10417 s
+2026-12-24T08:27:11 [372/750] R1_SW_sd j2 r2 k2 epochs [13, 20, 22] best [6, 13, 15] elapsed 10439 s
+2026-12-24T08:27:16 [373/750] R1_SW_sd j3 r2 k2 epochs [15, 17, 14] best [8, 10, 7] elapsed 10444 s
+2026-12-24T08:28:00 [374/750] R1_SW_sd j4 r2 k2 epochs [12, 16, 25] best [5, 9, 18] elapsed 10488 s
+2026-12-24T08:28:22 [375/750] R1_SW_sd j5 r2 k2 epochs [20, 22, 18] best [13, 15, 11] elapsed 10510 s
+2026-12-24T08:29:12 [376/750] R1_F050 j1 r2 k2 epochs [16, 30, 23] best [9, 23, 16] elapsed 10560 s
+2026-12-24T08:29:45 [377/750] R1_F050 j2 r2 k2 epochs [15, 26, 15] best [8, 19, 8] elapsed 10594 s
+2026-12-24T08:30:07 [378/750] R1_F050 j3 r2 k2 epochs [11, 29, 26] best [4, 22, 19] elapsed 10615 s
+2026-12-24T08:30:13 [379/750] R1_F050 j4 r2 k2 epochs [16, 19, 20] best [9, 12, 13] elapsed 10621 s
+2026-12-24T08:31:03 [380/750] R1_F050 j5 r2 k2 epochs [15, 24, 24] best [8, 17, 17] elapsed 10671 s
+2026-12-24T08:31:36 [381/750] R1_G005 j1 r2 k2 epochs [20, 19, 25] best [13, 12, 18] elapsed 10704 s
+2026-12-24T08:31:47 [382/750] R1_G005 j2 r2 k2 epochs [13, 16, 22] best [6, 9, 15] elapsed 10715 s
+2026-12-24T08:32:15 [383/750] R1_G005 j3 r2 k2 epochs [18, 19, 14] best [11, 12, 7] elapsed 10743 s
+2026-12-24T08:32:37 [384/750] R1_G005 j4 r2 k2 epochs [19, 21, 20] best [12, 14, 13] elapsed 10765 s
+2026-12-24T08:33:26 [385/750] R1_G005 j5 r2 k2 epochs [19, 25, 24] best [12, 18, 17] elapsed 10814 s
+2026-12-24T08:34:10 [386/750] PF j1 r2 k2 epochs [24, 23, 30] best [17, 16, 23] elapsed 10858 s
+2026-12-24T08:34:38 [387/750] PF j2 r2 k2 epochs [27, 18, 29] best [20, 11, 22] elapsed 10886 s
+2026-12-24T08:35:05 [388/750] PF j3 r2 k2 epochs [17, 30, 19] best [10, 28, 12] elapsed 10913 s
+2026-12-24T08:35:05 [389/750] PF j4 r2 k2 epochs [22, 19, 13] best [15, 12, 6] elapsed 10913 s
+2026-12-24T08:35:49 [390/750] PF j5 r2 k2 epochs [26, 14, 15] best [19, 7, 8] elapsed 10957 s
+2026-12-24T08:36:39 [391/750] REF j1 r2 k3 epochs [17, 10, 23] best [10, 3, 16] elapsed 11007 s
+2026-12-24T08:37:01 [392/750] REF j2 r2 k3 epochs [10, 13, 22] best [3, 6, 15] elapsed 11029 s
+2026-12-24T08:37:17 [393/750] REF j3 r2 k3 epochs [10, 11, 17] best [3, 4, 10] elapsed 11045 s
+2026-12-24T08:37:50 [394/750] REF j4 r2 k3 epochs [11, 15, 22] best [4, 8, 15] elapsed 11078 s
+2026-12-24T08:38:29 [395/750] R1_SW_full j2 r2 k3 epochs [10, 11, 13] best [3, 4, 6] elapsed 11117 s
+2026-12-24T08:38:35 [396/750] R1_SW_full j1 r2 k3 epochs [9, 10, 26] best [2, 3, 19] elapsed 11123 s
+2026-12-24T08:38:40 [397/750] REF j5 r2 k3 epochs [13, 10, 29] best [6, 3, 22] elapsed 11128 s
+2026-12-24T08:39:02 [398/750] R1_SW_full j4 r2 k3 epochs [11, 13, 12] best [4, 6, 5] elapsed 11150 s
+2026-12-24T08:39:07 [399/750] R1_SW_full j3 r2 k3 epochs [21, 9, 23] best [14, 2, 16] elapsed 11155 s
+2026-12-24T08:39:52 [400/750] R1_SW_full j5 r2 k3 epochs [9, 12, 17] best [2, 5, 10] elapsed 11200 s
+2026-12-24T08:40:14 [401/750] R1_SW_sd j1 r2 k3 epochs [18, 10, 22] best [11, 3, 15] elapsed 11222 s
+2026-12-24T08:40:36 [402/750] R1_SW_sd j2 r2 k3 epochs [17, 10, 21] best [10, 3, 14] elapsed 11244 s
+2026-12-24T08:40:52 [403/750] R1_SW_sd j3 r2 k3 epochs [13, 13, 17] best [6, 6, 10] elapsed 11260 s
+2026-12-24T08:41:09 [404/750] R1_SW_sd j4 r2 k3 epochs [11, 15, 12] best [4, 8, 5] elapsed 11277 s
+2026-12-24T08:41:31 [405/750] R1_SW_sd j5 r2 k3 epochs [10, 18, 17] best [3, 11, 10] elapsed 11299 s
+2026-12-24T08:42:49 [406/750] R1_F050 j1 r2 k3 epochs [19, 27, 30] best [12, 20, 28] elapsed 11377 s
+2026-12-24T08:42:54 [407/750] R1_F050 j2 r2 k3 epochs [20, 30, 22] best [13, 27, 15] elapsed 11382 s
+2026-12-24T08:43:16 [408/750] R1_F050 j3 r2 k3 epochs [14, 25, 13] best [7, 18, 6] elapsed 11404 s
+2026-12-24T08:44:00 [409/750] R1_F050 j4 r2 k3 epochs [30, 27, 16] best [26, 20, 9] elapsed 11448 s
+2026-12-24T08:44:17 [410/750] R1_G005 j1 r2 k3 epochs [14, 10, 11] best [7, 3, 4] elapsed 11465 s
+2026-12-24T08:44:28 [411/750] R1_F050 j5 r2 k3 epochs [21, 21, 23] best [14, 14, 16] elapsed 11476 s
+2026-12-24T08:45:23 [412/750] R1_G005 j2 r2 k3 epochs [10, 17, 22] best [3, 10, 15] elapsed 11531 s
+2026-12-24T08:45:34 [413/750] R1_G005 j3 r2 k3 epochs [18, 9, 22] best [11, 2, 15] elapsed 11542 s
+2026-12-24T08:46:08 [414/750] R1_G005 j4 r2 k3 epochs [26, 11, 12] best [19, 4, 5] elapsed 11576 s
+2026-12-24T08:46:35 [415/750] R1_G005 j5 r2 k3 epochs [13, 19, 20] best [6, 12, 13] elapsed 11603 s
+2026-12-24T08:47:14 [416/750] PF j1 r2 k3 epochs [25, 30, 21] best [18, 25, 14] elapsed 11642 s
+2026-12-24T08:47:31 [417/750] PF j2 r2 k3 epochs [26, 18, 19] best [19, 11, 12] elapsed 11659 s
+2026-12-24T08:48:38 [418/750] PF j3 r2 k3 epochs [30, 18, 30] best [24, 11, 27] elapsed 11726 s
+2026-12-24T08:48:44 [419/750] PF j4 r2 k3 epochs [30, 24, 16] best [25, 17, 9] elapsed 11732 s
+2026-12-24T08:49:40 [420/750] PF j5 r2 k3 epochs [26, 30, 20] best [19, 29, 13] elapsed 11788 s
+2026-12-24T08:50:25 [421/750] REF j1 r2 k4 epochs [20, 15, 27] best [13, 8, 20] elapsed 11833 s
+2026-12-24T08:50:47 [422/750] REF j2 r2 k4 epochs [23, 12, 19] best [16, 5, 12] elapsed 11855 s
+2026-12-24T08:51:04 [423/750] REF j3 r2 k4 epochs [21, 15, 19] best [14, 8, 12] elapsed 11872 s
+2026-12-24T08:52:01 [424/750] REF j4 r2 k4 epochs [22, 14, 17] best [15, 7, 10] elapsed 11929 s
+2026-12-24T08:52:29 [425/750] REF j5 r2 k4 epochs [22, 22, 20] best [15, 15, 13] elapsed 11957 s
+2026-12-24T08:52:35 [426/750] R1_SW_full j1 r2 k4 epochs [20, 23, 13] best [13, 16, 6] elapsed 11963 s
+2026-12-24T08:53:31 [427/750] R1_SW_full j3 r2 k4 epochs [17, 9, 14] best [10, 2, 7] elapsed 12019 s
+2026-12-24T08:53:36 [428/750] R1_SW_full j2 r2 k4 epochs [16, 12, 23] best [9, 5, 16] elapsed 12025 s
+2026-12-24T08:54:22 [429/750] R1_SW_full j4 r2 k4 epochs [30, 10, 17] best [24, 3, 10] elapsed 12070 s
+2026-12-24T08:54:44 [430/750] R1_SW_full j5 r2 k4 epochs [9, 12, 23] best [2, 5, 16] elapsed 12092 s
+2026-12-24T08:55:06 [431/750] R1_SW_sd j1 r2 k4 epochs [20, 15, 17] best [13, 8, 10] elapsed 12114 s
+2026-12-24T08:55:29 [432/750] R1_SW_sd j2 r2 k4 epochs [16, 12, 23] best [9, 5, 16] elapsed 12137 s
+2026-12-24T08:56:25 [433/750] R1_SW_sd j4 r2 k4 epochs [22, 13, 20] best [15, 6, 13] elapsed 12193 s
+2026-12-24T08:56:31 [434/750] R1_SW_sd j3 r2 k4 epochs [29, 15, 18] best [22, 8, 11] elapsed 12199 s
+2026-12-24T08:57:11 [435/750] R1_SW_sd j5 r2 k4 epochs [22, 12, 19] best [15, 5, 12] elapsed 12239 s
+2026-12-24T08:58:14 [436/750] R1_F050 j1 r2 k4 epochs [26, 17, 30] best [19, 10, 26] elapsed 12302 s
+2026-12-24T08:58:42 [437/750] R1_F050 j2 r2 k4 epochs [20, 30, 28] best [13, 29, 21] elapsed 12330 s
+2026-12-24T08:58:53 [438/750] R1_F050 j3 r2 k4 epochs [13, 23, 19] best [6, 16, 12] elapsed 12341 s
+2026-12-24T08:59:32 [439/750] R1_F050 j4 r2 k4 epochs [22, 26, 23] best [15, 19, 16] elapsed 12380 s
+2026-12-24T09:00:11 [440/750] R1_F050 j5 r2 k4 epochs [22, 22, 9] best [15, 15, 2] elapsed 12419 s
+2026-12-24T09:00:51 [441/750] R1_G005 j1 r2 k4 epochs [30, 13, 17] best [23, 6, 10] elapsed 12459 s
+2026-12-24T09:00:56 [442/750] R1_G005 j2 r2 k4 epochs [24, 13, 16] best [17, 6, 9] elapsed 12464 s
+2026-12-24T09:01:59 [443/750] R1_G005 j3 r2 k4 epochs [26, 12, 24] best [19, 5, 17] elapsed 12527 s
+2026-12-24T09:02:16 [444/750] R1_G005 j4 r2 k4 epochs [27, 28, 19] best [20, 21, 12] elapsed 12544 s
+2026-12-24T09:02:55 [445/750] R1_G005 j5 r2 k4 epochs [29, 14, 18] best [22, 7, 11] elapsed 12583 s
+2026-12-24T09:03:33 [446/750] PF j2 r2 k4 epochs [19, 13, 18] best [12, 6, 11] elapsed 12621 s
+2026-12-24T09:03:39 [447/750] PF j1 r2 k4 epochs [26, 23, 22] best [19, 16, 15] elapsed 12627 s
+2026-12-24T09:04:41 [448/750] PF j3 r2 k4 epochs [21, 26, 19] best [14, 19, 12] elapsed 12689 s
+2026-12-24T09:04:46 [449/750] PF j4 r2 k4 epochs [19, 17, 18] best [12, 10, 11] elapsed 12694 s
+2026-12-24T09:05:48 [450/750] PF j5 r2 k4 epochs [22, 28, 30] best [15, 21, 28] elapsed 12756 s
+2026-12-24T09:06:22 [451/750] REF j1 r3 k0 epochs [26, 12, 15] best [19, 5, 8] elapsed 12790 s
+2026-12-24T09:07:24 [452/750] REF j2 r3 k0 epochs [22, 30, 17] best [15, 25, 10] elapsed 12852 s
+2026-12-24T09:07:58 [453/750] REF j3 r3 k0 epochs [23, 20, 30] best [16, 13, 24] elapsed 12886 s
+2026-12-24T09:08:03 [454/750] REF j4 r3 k0 epochs [14, 18, 18] best [7, 11, 11] elapsed 12891 s
+2026-12-24T09:08:48 [455/750] REF j5 r3 k0 epochs [17, 25, 21] best [10, 18, 14] elapsed 12936 s
+2026-12-24T09:09:04 [456/750] R1_SW_full j1 r3 k0 epochs [16, 16, 22] best [9, 9, 15] elapsed 12952 s
+2026-12-24T09:09:32 [457/750] R1_SW_full j2 r3 k0 epochs [18, 19, 17] best [11, 12, 10] elapsed 12980 s
+2026-12-24T09:10:06 [458/750] R1_SW_full j3 r3 k0 epochs [23, 29, 11] best [16, 22, 4] elapsed 13014 s
+2026-12-24T09:10:28 [459/750] R1_SW_full j4 r3 k0 epochs [19, 22, 18] best [12, 15, 11] elapsed 13036 s
+2026-12-24T09:10:56 [460/750] R1_SW_full j5 r3 k0 epochs [14, 25, 8] best [7, 18, 1] elapsed 13064 s
+2026-12-24T09:11:53 [461/750] R1_SW_sd j1 r3 k0 epochs [19, 16, 22] best [12, 9, 15] elapsed 13121 s
+2026-12-24T09:12:10 [462/750] R1_SW_sd j2 r3 k0 epochs [13, 19, 28] best [6, 12, 21] elapsed 13138 s
+2026-12-24T09:12:21 [463/750] R1_SW_sd j3 r3 k0 epochs [19, 20, 16] best [12, 13, 9] elapsed 13149 s
+2026-12-24T09:12:49 [464/750] R1_SW_sd j4 r3 k0 epochs [15, 21, 18] best [8, 14, 11] elapsed 13177 s
+2026-12-24T09:14:02 [465/750] R1_SW_sd j5 r3 k0 epochs [30, 25, 9] best [24, 18, 2] elapsed 13250 s
+2026-12-24T09:14:25 [466/750] R1_F050 j1 r3 k0 epochs [23, 30, 24] best [16, 26, 17] elapsed 13273 s
+2026-12-24T09:14:53 [467/750] R1_F050 j2 r3 k0 epochs [21, 26, 26] best [14, 19, 19] elapsed 13301 s
+2026-12-24T09:15:55 [468/750] R1_F050 j3 r3 k0 epochs [23, 30, 27] best [16, 27, 20] elapsed 13363 s
+2026-12-24T09:16:18 [469/750] R1_F050 j4 r3 k0 epochs [28, 30, 17] best [21, 26, 10] elapsed 13386 s
+2026-12-24T09:16:57 [470/750] R1_F050 j5 r3 k0 epochs [30, 26, 16] best [26, 19, 9] elapsed 13425 s
+2026-12-24T09:17:25 [471/750] R1_G005 j1 r3 k0 epochs [17, 12, 20] best [10, 5, 13] elapsed 13453 s
+2026-12-24T09:17:48 [472/750] R1_G005 j2 r3 k0 epochs [17, 19, 17] best [10, 12, 10] elapsed 13476 s
+2026-12-24T09:18:33 [473/750] R1_G005 j3 r3 k0 epochs [30, 20, 24] best [23, 13, 17] elapsed 13521 s
+2026-12-24T09:18:56 [474/750] R1_G005 j4 r3 k0 epochs [25, 25, 17] best [18, 18, 10] elapsed 13544 s
+2026-12-24T09:19:23 [475/750] R1_G005 j5 r3 k0 epochs [20, 18, 18] best [13, 11, 11] elapsed 13572 s
+2026-12-24T09:20:08 [476/750] PF j1 r3 k0 epochs [30, 14, 15] best [26, 7, 8] elapsed 13616 s
+2026-12-24T09:20:59 [477/750] PF j2 r3 k0 epochs [14, 19, 30] best [7, 12, 23] elapsed 13667 s
+2026-12-24T09:21:04 [478/750] PF j3 r3 k0 epochs [26, 18, 20] best [19, 11, 13] elapsed 13672 s
+2026-12-24T09:21:15 [479/750] PF j4 r3 k0 epochs [25, 22, 18] best [18, 15, 11] elapsed 13683 s
+2026-12-24T09:22:18 [480/750] PF j5 r3 k0 epochs [28, 22, 17] best [21, 15, 10] elapsed 13746 s
+2026-12-24T09:23:26 [481/750] REF j1 r3 k1 epochs [30, 21, 21] best [23, 14, 14] elapsed 13814 s
+2026-12-24T09:24:05 [482/750] REF j2 r3 k1 epochs [28, 20, 26] best [21, 13, 19] elapsed 13853 s
+2026-12-24T09:24:34 [483/750] REF j3 r3 k1 epochs [18, 18, 24] best [11, 11, 17] elapsed 13882 s
+2026-12-24T09:24:39 [484/750] REF j4 r3 k1 epochs [22, 20, 13] best [15, 13, 6] elapsed 13887 s
+2026-12-24T09:25:41 [485/750] REF j5 r3 k1 epochs [28, 25, 23] best [21, 18, 16] elapsed 13949 s
+2026-12-24T09:25:41 [486/750] R1_SW_full j1 r3 k1 epochs [27, 23, 18] best [20, 16, 11] elapsed 13949 s
+2026-12-24T09:26:44 [487/750] R1_SW_full j2 r3 k1 epochs [22, 25, 26] best [15, 18, 19] elapsed 14012 s
+2026-12-24T09:27:17 [488/750] R1_SW_full j3 r3 k1 epochs [27, 22, 26] best [20, 15, 19] elapsed 14046 s
+2026-12-24T09:27:35 [489/750] R1_SW_full j4 r3 k1 epochs [24, 23, 13] best [17, 16, 6] elapsed 14063 s
+2026-12-24T09:28:14 [490/750] R1_SW_full j5 r3 k1 epochs [24, 17, 19] best [17, 10, 12] elapsed 14102 s
+2026-12-24T09:28:54 [491/750] R1_SW_sd j1 r3 k1 epochs [30, 21, 19] best [29, 14, 12] elapsed 14142 s
+2026-12-24T09:29:28 [492/750] R1_SW_sd j2 r3 k1 epochs [30, 21, 22] best [27, 14, 15] elapsed 14176 s
+2026-12-24T09:30:19 [493/750] R1_SW_sd j3 r3 k1 epochs [27, 18, 28] best [20, 11, 21] elapsed 14227 s
+2026-12-24T09:30:36 [494/750] R1_SW_sd j4 r3 k1 epochs [24, 20, 13] best [17, 13, 6] elapsed 14244 s
+2026-12-24T09:31:16 [495/750] R1_SW_sd j5 r3 k1 epochs [30, 23, 19] best [26, 16, 12] elapsed 14284 s
+2026-12-24T09:31:44 [496/750] R1_F050 j1 r3 k1 epochs [30, 24, 23] best [27, 17, 16] elapsed 14312 s
+2026-12-24T09:32:29 [497/750] R1_F050 j2 r3 k1 epochs [30, 23, 22] best [25, 16, 15] elapsed 14357 s
+2026-12-24T09:33:20 [498/750] R1_F050 j3 r3 k1 epochs [23, 26, 26] best [16, 19, 19] elapsed 14408 s
+2026-12-24T09:33:54 [499/750] R1_F050 j4 r3 k1 epochs [16, 20, 24] best [9, 13, 17] elapsed 14442 s
+2026-12-24T09:34:40 [500/750] R1_F050 j5 r3 k1 epochs [30, 17, 30] best [26, 10, 24] elapsed 14488 s
+2026-12-24T09:34:40 [501/750] R1_G005 j1 r3 k1 epochs [30, 17, 17] best [29, 10, 10] elapsed 14488 s
+2026-12-24T09:35:30 [502/750] R1_G005 j2 r3 k1 epochs [30, 20, 11] best [27, 13, 4] elapsed 14538 s
+2026-12-24T09:36:09 [503/750] R1_G005 j3 r3 k1 epochs [18, 18, 24] best [11, 11, 17] elapsed 14578 s
+2026-12-24T09:36:15 [504/750] R1_G005 j4 r3 k1 epochs [17, 21, 16] best [10, 14, 9] elapsed 14583 s
+2026-12-24T09:36:49 [505/750] R1_G005 j5 r3 k1 epochs [30, 18, 20] best [25, 11, 13] elapsed 14617 s
+2026-12-24T09:37:22 [506/750] PF j1 r3 k1 epochs [23, 20, 19] best [16, 13, 12] elapsed 14650 s
+2026-12-24T09:38:13 [507/750] PF j2 r3 k1 epochs [17, 30, 22] best [10, 27, 15] elapsed 14701 s
+2026-12-24T09:38:35 [508/750] PF j3 r3 k1 epochs [22, 23, 22] best [15, 16, 15] elapsed 14723 s
+2026-12-24T09:39:26 [509/750] PF j4 r3 k1 epochs [23, 30, 30] best [16, 26, 26] elapsed 14774 s
+2026-12-24T09:39:48 [510/750] PF j5 r3 k1 epochs [25, 17, 21] best [18, 10, 14] elapsed 14796 s
+2026-12-24T09:40:34 [511/750] REF j1 r3 k2 epochs [18, 25, 13] best [11, 18, 6] elapsed 14842 s
+2026-12-24T09:41:26 [512/750] REF j2 r3 k2 epochs [30, 19, 11] best [23, 12, 4] elapsed 14894 s
+2026-12-24T09:41:59 [513/750] REF j3 r3 k2 epochs [30, 30, 18] best [26, 28, 11] elapsed 14927 s
+2026-12-24T09:42:27 [514/750] REF j4 r3 k2 epochs [30, 24, 21] best [23, 17, 14] elapsed 14955 s
+2026-12-24T09:43:07 [515/750] R1_SW_full j1 r3 k2 epochs [13, 21, 11] best [6, 14, 4] elapsed 14995 s
+2026-12-24T09:43:18 [516/750] REF j5 r3 k2 epochs [19, 29, 13] best [12, 22, 6] elapsed 15006 s
+2026-12-24T09:43:51 [517/750] R1_SW_full j2 r3 k2 epochs [24, 25, 11] best [17, 18, 4] elapsed 15040 s
+2026-12-24T09:44:19 [518/750] R1_SW_full j3 r3 k2 epochs [22, 28, 13] best [15, 21, 6] elapsed 15068 s
+2026-12-24T09:44:31 [519/750] R1_SW_full j4 r3 k2 epochs [14, 16, 12] best [7, 9, 5] elapsed 15079 s
+2026-12-24T09:44:53 [520/750] R1_SW_full j5 r3 k2 epochs [14, 17, 11] best [7, 10, 4] elapsed 15101 s
+2026-12-24T09:45:44 [521/750] R1_SW_sd j1 r3 k2 epochs [24, 20, 11] best [17, 13, 4] elapsed 15152 s
+2026-12-24T09:46:35 [522/750] R1_SW_sd j2 r3 k2 epochs [12, 30, 23] best [5, 23, 16] elapsed 15203 s
+2026-12-24T09:46:53 [523/750] R1_SW_sd j3 r3 k2 epochs [15, 25, 18] best [8, 18, 11] elapsed 15221 s
+2026-12-24T09:47:32 [524/750] R1_SW_sd j5 r3 k2 epochs [19, 17, 13] best [12, 10, 6] elapsed 15260 s
+2026-12-24T09:47:37 [525/750] R1_SW_sd j4 r3 k2 epochs [16, 30, 21] best [9, 27, 14] elapsed 15265 s
+2026-12-24T09:48:51 [526/750] R1_F050 j1 r3 k2 epochs [30, 30, 12] best [26, 27, 5] elapsed 15339 s
+2026-12-24T09:49:14 [527/750] R1_F050 j2 r3 k2 epochs [30, 22, 21] best [26, 15, 14] elapsed 15362 s
+2026-12-24T09:49:54 [528/750] R1_F050 j3 r3 k2 epochs [27, 30, 11] best [20, 23, 4] elapsed 15402 s
+2026-12-24T09:50:39 [529/750] R1_F050 j4 r3 k2 epochs [30, 30, 22] best [23, 26, 15] elapsed 15447 s
+2026-12-24T09:50:55 [530/750] R1_F050 j5 r3 k2 epochs [30, 24, 15] best [24, 17, 8] elapsed 15464 s
+2026-12-24T09:51:41 [531/750] R1_G005 j1 r3 k2 epochs [18, 21, 19] best [11, 14, 12] elapsed 15509 s
+2026-12-24T09:52:14 [532/750] R1_G005 j2 r3 k2 epochs [24, 24, 11] best [17, 17, 4] elapsed 15542 s
+2026-12-24T09:52:37 [533/750] R1_G005 j3 r3 k2 epochs [18, 26, 11] best [11, 19, 4] elapsed 15565 s
+2026-12-24T09:53:28 [534/750] R1_G005 j4 r3 k2 epochs [14, 30, 16] best [7, 26, 9] elapsed 15616 s
+2026-12-24T09:53:50 [535/750] R1_G005 j5 r3 k2 epochs [17, 30, 21] best [10, 23, 14] elapsed 15638 s
+2026-12-24T09:54:06 [536/750] PF j1 r3 k2 epochs [24, 27, 12] best [17, 20, 5] elapsed 15655 s
+2026-12-24T09:55:09 [537/750] PF j2 r3 k2 epochs [30, 15, 26] best [24, 8, 19] elapsed 15717 s
+2026-12-24T09:55:26 [538/750] PF j3 r3 k2 epochs [10, 19, 21] best [3, 12, 14] elapsed 15734 s
+2026-12-24T09:56:00 [539/750] PF j4 r3 k2 epochs [13, 22, 22] best [6, 15, 15] elapsed 15768 s
+2026-12-24T09:56:46 [540/750] PF j5 r3 k2 epochs [21, 30, 18] best [14, 27, 11] elapsed 15814 s
+2026-12-24T09:57:36 [541/750] REF j1 r3 k3 epochs [13, 11, 21] best [6, 4, 14] elapsed 15864 s
+2026-12-24T09:58:11 [542/750] REF j3 r3 k3 epochs [21, 15, 15] best [14, 8, 8] elapsed 15899 s
+2026-12-24T09:58:33 [543/750] REF j2 r3 k3 epochs [24, 21, 30] best [17, 14, 24] elapsed 15921 s
+2026-12-24T09:59:24 [544/750] REF j4 r3 k3 epochs [17, 20, 23] best [10, 13, 16] elapsed 15972 s
+2026-12-24T10:00:15 [545/750] REF j5 r3 k3 epochs [20, 18, 30] best [13, 11, 27] elapsed 16023 s
+2026-12-24T10:00:26 [546/750] R1_SW_full j1 r3 k3 epochs [13, 10, 24] best [6, 3, 17] elapsed 16034 s
+2026-12-24T10:00:49 [547/750] R1_SW_full j2 r3 k3 epochs [24, 20, 30] best [17, 13, 29] elapsed 16057 s
+2026-12-24T10:01:06 [548/750] R1_SW_full j3 r3 k3 epochs [13, 16, 19] best [6, 9, 12] elapsed 16074 s
+2026-12-24T10:02:14 [549/750] R1_SW_full j4 r3 k3 epochs [17, 17, 27] best [10, 10, 20] elapsed 16142 s
+2026-12-24T10:02:14 [550/750] R1_SW_full j5 r3 k3 epochs [20, 10, 21] best [13, 3, 14] elapsed 16142 s
+2026-12-24T10:03:27 [551/750] R1_SW_sd j1 r3 k3 epochs [13, 11, 30] best [6, 4, 24] elapsed 16216 s
+2026-12-24T10:03:38 [552/750] R1_SW_sd j2 r3 k3 epochs [19, 22, 30] best [12, 15, 27] elapsed 16227 s
+2026-12-24T10:03:38 [553/750] R1_SW_sd j3 r3 k3 epochs [24, 18, 10] best [17, 11, 3] elapsed 16227 s
+2026-12-24T10:04:46 [554/750] R1_SW_sd j4 r3 k3 epochs [17, 18, 29] best [10, 11, 22] elapsed 16294 s
+2026-12-24T10:05:03 [555/750] R1_SW_sd j5 r3 k3 epochs [20, 18, 18] best [13, 11, 11] elapsed 16311 s
+2026-12-24T10:06:01 [556/750] R1_F050 j1 r3 k3 epochs [11, 13, 30] best [4, 6, 23] elapsed 16369 s
+2026-12-24T10:06:46 [557/750] R1_F050 j2 r3 k3 epochs [21, 30, 30] best [14, 24, 23] elapsed 16414 s
+2026-12-24T10:06:57 [558/750] R1_F050 j3 r3 k3 epochs [30, 14, 22] best [23, 7, 15] elapsed 16425 s
+2026-12-24T10:07:19 [559/750] R1_F050 j4 r3 k3 epochs [25, 26, 18] best [18, 19, 11] elapsed 16447 s
+2026-12-24T10:08:05 [560/750] R1_F050 j5 r3 k3 epochs [19, 14, 22] best [12, 7, 15] elapsed 16493 s
+2026-12-24T10:09:02 [561/750] R1_G005 j1 r3 k3 epochs [13, 10, 29] best [6, 3, 22] elapsed 16550 s
+2026-12-24T10:09:19 [562/750] R1_G005 j2 r3 k3 epochs [10, 26, 15] best [3, 19, 8] elapsed 16567 s
+2026-12-24T10:09:35 [563/750] R1_G005 j3 r3 k3 epochs [30, 16, 23] best [26, 9, 16] elapsed 16583 s
+2026-12-24T10:09:58 [564/750] R1_G005 j4 r3 k3 epochs [19, 23, 18] best [12, 16, 11] elapsed 16606 s
+2026-12-24T10:11:11 [565/750] R1_G005 j5 r3 k3 epochs [12, 17, 30] best [5, 10, 27] elapsed 16680 s
+2026-12-24T10:11:28 [566/750] PF j1 r3 k3 epochs [30, 17, 25] best [24, 10, 18] elapsed 16696 s
+2026-12-24T10:11:57 [567/750] PF j2 r3 k3 epochs [21, 16, 26] best [14, 9, 19] elapsed 16725 s
+2026-12-24T10:12:53 [568/750] PF j3 r3 k3 epochs [30, 28, 30] best [23, 21, 24] elapsed 16781 s
+2026-12-24T10:12:59 [569/750] PF j4 r3 k3 epochs [19, 26, 23] best [12, 19, 16] elapsed 16787 s
+2026-12-24T10:14:07 [570/750] PF j5 r3 k3 epochs [30, 30, 19] best [26, 26, 12] elapsed 16855 s
+2026-12-24T10:15:14 [571/750] REF j1 r3 k4 epochs [30, 14, 30] best [29, 7, 25] elapsed 16922 s
+2026-12-24T10:15:37 [572/750] REF j2 r3 k4 epochs [21, 20, 27] best [14, 13, 20] elapsed 16945 s
+2026-12-24T10:16:16 [573/750] REF j3 r3 k4 epochs [26, 13, 23] best [19, 6, 16] elapsed 16985 s
+2026-12-24T10:16:27 [574/750] REF j4 r3 k4 epochs [15, 19, 22] best [8, 12, 15] elapsed 16995 s
+2026-12-24T10:17:12 [575/750] REF j5 r3 k4 epochs [14, 24, 18] best [7, 17, 11] elapsed 17040 s
+2026-12-24T10:17:29 [576/750] R1_SW_full j1 r3 k4 epochs [17, 11, 27] best [10, 4, 20] elapsed 17058 s
+2026-12-24T10:18:32 [577/750] R1_SW_full j2 r3 k4 epochs [18, 11, 30] best [11, 4, 23] elapsed 17120 s
+2026-12-24T10:18:38 [578/750] R1_SW_full j3 r3 k4 epochs [21, 30, 22] best [14, 25, 15] elapsed 17126 s
+2026-12-24T10:18:48 [579/750] R1_SW_full j4 r3 k4 epochs [27, 16, 20] best [20, 9, 13] elapsed 17137 s
+2026-12-24T10:19:28 [580/750] R1_SW_full j5 r3 k4 epochs [15, 15, 18] best [8, 8, 11] elapsed 17176 s
+2026-12-24T10:20:36 [581/750] R1_SW_sd j1 r3 k4 epochs [25, 18, 27] best [18, 11, 20] elapsed 17244 s
+2026-12-24T10:20:47 [582/750] R1_SW_sd j2 r3 k4 epochs [29, 12, 28] best [22, 5, 21] elapsed 17255 s
+2026-12-24T10:21:15 [583/750] R1_SW_sd j3 r3 k4 epochs [26, 16, 19] best [19, 9, 12] elapsed 17283 s
+2026-12-24T10:21:38 [584/750] R1_SW_sd j4 r3 k4 epochs [16, 16, 14] best [9, 9, 7] elapsed 17306 s
+2026-12-24T10:22:23 [585/750] R1_SW_sd j5 r3 k4 epochs [15, 16, 23] best [8, 9, 16] elapsed 17351 s
+2026-12-24T10:22:51 [586/750] R1_F050 j1 r3 k4 epochs [27, 9, 13] best [20, 2, 6] elapsed 17380 s
+2026-12-24T10:23:14 [587/750] R1_F050 j2 r3 k4 epochs [27, 17, 20] best [20, 10, 13] elapsed 17402 s
+2026-12-24T10:23:54 [588/750] R1_F050 j3 r3 k4 epochs [30, 17, 16] best [28, 10, 9] elapsed 17442 s
+2026-12-24T10:24:32 [589/750] R1_F050 j4 r3 k4 epochs [29, 19, 16] best [22, 12, 9] elapsed 17480 s
+2026-12-24T10:24:32 [590/750] R1_F050 j5 r3 k4 epochs [13, 17, 18] best [6, 10, 11] elapsed 17480 s
+2026-12-24T10:25:41 [591/750] R1_G005 j2 r3 k4 epochs [21, 18, 8] best [14, 11, 1] elapsed 17549 s
+2026-12-24T10:26:09 [592/750] R1_G005 j1 r3 k4 epochs [18, 18, 30] best [11, 11, 27] elapsed 17577 s
+2026-12-24T10:26:26 [593/750] R1_G005 j3 r3 k4 epochs [26, 13, 24] best [19, 6, 17] elapsed 17594 s
+2026-12-24T10:26:37 [594/750] R1_G005 j4 r3 k4 epochs [19, 16, 12] best [12, 9, 5] elapsed 17605 s
+2026-12-24T10:27:40 [595/750] R1_G005 j5 r3 k4 epochs [21, 13, 18] best [14, 6, 11] elapsed 17668 s
+2026-12-24T10:28:20 [596/750] PF j1 r3 k4 epochs [25, 30, 30] best [18, 23, 26] elapsed 17708 s
+2026-12-24T10:28:36 [597/750] PF j2 r3 k4 epochs [30, 26, 27] best [27, 19, 20] elapsed 17725 s
+2026-12-24T10:29:50 [598/750] PF j3 r3 k4 epochs [29, 15, 30] best [22, 8, 26] elapsed 17798 s
+2026-12-24T10:30:01 [599/750] PF j4 r3 k4 epochs [30, 23, 16] best [25, 16, 9] elapsed 17809 s
+2026-12-24T10:30:18 [600/750] PF j5 r3 k4 epochs [25, 21, 13] best [18, 14, 6] elapsed 17826 s
+2026-12-24T10:32:08 [601/750] REF j1 r4 k0 epochs [16, 27, 29] best [9, 20, 22] elapsed 17936 s
+2026-12-24T10:32:20 [602/750] REF j2 r4 k0 epochs [28, 24, 21] best [21, 17, 14] elapsed 17948 s
+2026-12-24T10:32:37 [603/750] REF j3 r4 k0 epochs [19, 24, 21] best [12, 17, 14] elapsed 17965 s
+2026-12-24T10:34:04 [604/750] REF j4 r4 k0 epochs [26, 30, 19] best [19, 26, 12] elapsed 18052 s
+2026-12-24T10:34:15 [605/750] REF j5 r4 k0 epochs [13, 24, 19] best [6, 17, 12] elapsed 18063 s
+2026-12-24T10:34:38 [606/750] R1_SW_full j1 r4 k0 epochs [11, 17, 24] best [4, 10, 17] elapsed 18086 s
+2026-12-24T10:35:01 [607/750] R1_SW_full j2 r4 k0 epochs [11, 20, 18] best [4, 13, 11] elapsed 18109 s
+2026-12-24T10:35:47 [608/750] R1_SW_full j3 r4 k0 epochs [17, 19, 21] best [10, 12, 14] elapsed 18156 s
+2026-12-24T10:36:16 [609/750] R1_SW_full j4 r4 k0 epochs [11, 19, 20] best [4, 12, 13] elapsed 18184 s
+2026-12-24T10:37:09 [610/750] R1_SW_full j5 r4 k0 epochs [13, 29, 13] best [6, 22, 6] elapsed 18237 s
+2026-12-24T10:38:07 [611/750] R1_SW_sd j1 r4 k0 epochs [16, 26, 29] best [9, 19, 22] elapsed 18295 s
+2026-12-24T10:38:07 [612/750] R1_SW_sd j2 r4 k0 epochs [28, 25, 16] best [21, 18, 9] elapsed 18295 s
+2026-12-24T10:38:59 [613/750] R1_SW_sd j3 r4 k0 epochs [15, 24, 25] best [8, 17, 18] elapsed 18347 s
+2026-12-24T10:39:28 [614/750] R1_SW_sd j4 r4 k0 epochs [13, 24, 18] best [6, 17, 11] elapsed 18376 s
+2026-12-24T10:40:03 [615/750] R1_SW_sd j5 r4 k0 epochs [18, 23, 20] best [11, 16, 13] elapsed 18411 s
+2026-12-24T10:41:13 [616/750] R1_F050 j1 r4 k0 epochs [25, 30, 28] best [18, 26, 21] elapsed 18481 s
+2026-12-24T10:41:59 [617/750] R1_F050 j2 r4 k0 epochs [20, 22, 30] best [13, 15, 23] elapsed 18528 s
+2026-12-24T10:42:23 [618/750] R1_F050 j3 r4 k0 epochs [14, 16, 26] best [7, 9, 19] elapsed 18551 s
+2026-12-24T10:42:40 [619/750] R1_F050 j4 r4 k0 epochs [15, 23, 22] best [8, 16, 15] elapsed 18568 s
+2026-12-24T10:43:26 [620/750] R1_F050 j5 r4 k0 epochs [29, 26, 25] best [22, 19, 18] elapsed 18614 s
+2026-12-24T10:44:24 [621/750] R1_G005 j1 r4 k0 epochs [13, 13, 24] best [6, 6, 17] elapsed 18672 s
+2026-12-24T10:44:24 [622/750] R1_G005 j2 r4 k0 epochs [20, 12, 17] best [13, 5, 10] elapsed 18672 s
+2026-12-24T10:45:10 [623/750] R1_G005 j3 r4 k0 epochs [15, 23, 25] best [8, 16, 18] elapsed 18718 s
+2026-12-24T10:45:56 [624/750] R1_G005 j5 r4 k0 epochs [11, 15, 13] best [4, 8, 6] elapsed 18764 s
+2026-12-24T10:46:02 [625/750] R1_G005 j4 r4 k0 epochs [17, 19, 26] best [10, 12, 19] elapsed 18770 s
+2026-12-24T10:46:36 [626/750] PF j1 r4 k0 epochs [15, 19, 19] best [8, 12, 12] elapsed 18804 s
+2026-12-24T10:47:29 [627/750] PF j2 r4 k0 epochs [18, 11, 24] best [11, 4, 17] elapsed 18857 s
+2026-12-24T10:48:26 [628/750] PF j3 r4 k0 epochs [21, 28, 30] best [14, 21, 28] elapsed 18914 s
+2026-12-24T10:48:38 [629/750] PF j4 r4 k0 epochs [24, 22, 28] best [17, 15, 21] elapsed 18926 s
+2026-12-24T10:49:35 [630/750] PF j5 r4 k0 epochs [21, 30, 25] best [14, 24, 18] elapsed 18983 s
+2026-12-24T10:49:53 [631/750] REF j1 r4 k1 epochs [14, 20, 13] best [7, 13, 6] elapsed 19001 s
+2026-12-24T10:50:57 [632/750] REF j2 r4 k1 epochs [17, 23, 19] best [10, 16, 12] elapsed 19065 s
+2026-12-24T10:52:13 [633/750] REF j3 r4 k1 epochs [20, 23, 30] best [13, 16, 26] elapsed 19141 s
+2026-12-24T10:52:54 [634/750] REF j4 r4 k1 epochs [22, 13, 30] best [15, 6, 29] elapsed 19182 s
+2026-12-24T10:53:00 [635/750] R1_SW_full j1 r4 k1 epochs [10, 14, 19] best [3, 7, 12] elapsed 19188 s
+2026-12-24T10:53:17 [636/750] REF j5 r4 k1 epochs [20, 30, 20] best [13, 23, 13] elapsed 19205 s
+2026-12-24T10:54:27 [637/750] R1_SW_full j2 r4 k1 epochs [18, 23, 29] best [11, 16, 22] elapsed 19275 s
+2026-12-24T10:55:07 [638/750] R1_SW_full j4 r4 k1 epochs [20, 11, 23] best [13, 4, 16] elapsed 19315 s
+2026-12-24T10:55:18 [639/750] R1_SW_full j3 r4 k1 epochs [8, 25, 28] best [1, 18, 21] elapsed 19326 s
+2026-12-24T10:55:24 [640/750] R1_SW_full j5 r4 k1 epochs [19, 23, 12] best [12, 16, 5] elapsed 19332 s
+2026-12-24T10:56:41 [641/750] R1_SW_sd j1 r4 k1 epochs [14, 26, 16] best [7, 19, 9] elapsed 19409 s
+2026-12-24T10:57:39 [642/750] R1_SW_sd j2 r4 k1 epochs [25, 29, 29] best [18, 22, 22] elapsed 19467 s
+2026-12-24T10:57:50 [643/750] R1_SW_sd j3 r4 k1 epochs [9, 28, 22] best [2, 21, 15] elapsed 19478 s
+2026-12-24T10:58:49 [644/750] R1_SW_sd j4 r4 k1 epochs [22, 15, 27] best [15, 8, 20] elapsed 19537 s
+2026-12-24T10:59:42 [645/750] R1_SW_sd j5 r4 k1 epochs [12, 14, 30] best [5, 7, 26] elapsed 19590 s
+2026-12-24T11:00:11 [646/750] R1_F050 j1 r4 k1 epochs [21, 25, 30] best [14, 18, 29] elapsed 19619 s
+2026-12-24T11:00:22 [647/750] R1_F050 j2 r4 k1 epochs [22, 30, 9] best [15, 23, 2] elapsed 19630 s
+2026-12-24T11:01:03 [648/750] R1_F050 j3 r4 k1 epochs [13, 16, 19] best [6, 9, 12] elapsed 19671 s
+2026-12-24T11:01:44 [649/750] R1_F050 j4 r4 k1 epochs [20, 25, 22] best [13, 18, 15] elapsed 19712 s
+2026-12-24T11:02:54 [650/750] R1_F050 j5 r4 k1 epochs [13, 20, 29] best [6, 13, 22] elapsed 19782 s
+2026-12-24T11:02:59 [651/750] R1_G005 j1 r4 k1 epochs [16, 14, 22] best [9, 7, 15] elapsed 19788 s
+2026-12-24T11:03:28 [652/750] R1_G005 j2 r4 k1 epochs [22, 16, 19] best [15, 9, 12] elapsed 19816 s
+2026-12-24T11:03:57 [653/750] R1_G005 j3 r4 k1 epochs [25, 23, 17] best [18, 16, 10] elapsed 19845 s
+2026-12-24T11:04:32 [654/750] R1_G005 j4 r4 k1 epochs [13, 20, 16] best [6, 13, 9] elapsed 19880 s
+2026-12-24T11:05:30 [655/750] R1_G005 j5 r4 k1 epochs [16, 24, 23] best [9, 17, 16] elapsed 19938 s
+2026-12-24T11:06:21 [656/750] PF j1 r4 k1 epochs [18, 30, 30] best [11, 28, 28] elapsed 19990 s
+2026-12-24T11:06:56 [657/750] PF j2 r4 k1 epochs [20, 20, 30] best [13, 13, 25] elapsed 20024 s
+2026-12-24T11:07:54 [658/750] PF j3 r4 k1 epochs [11, 23, 30] best [4, 16, 23] elapsed 20082 s
+2026-12-24T11:08:05 [659/750] PF j4 r4 k1 epochs [17, 20, 30] best [10, 13, 29] elapsed 20093 s
+2026-12-24T11:08:46 [660/750] PF j5 r4 k1 epochs [13, 30, 25] best [6, 23, 18] elapsed 20134 s
+2026-12-24T11:09:50 [661/750] REF j1 r4 k2 epochs [15, 10, 28] best [8, 3, 21] elapsed 20198 s
+2026-12-24T11:10:13 [662/750] REF j2 r4 k2 epochs [13, 14, 21] best [6, 7, 14] elapsed 20221 s
+2026-12-24T11:10:54 [663/750] REF j3 r4 k2 epochs [30, 10, 23] best [26, 3, 16] elapsed 20262 s
+2026-12-24T11:11:17 [664/750] REF j4 r4 k2 epochs [24, 11, 22] best [17, 4, 15] elapsed 20285 s
+2026-12-24T11:11:57 [665/750] R1_SW_full j1 r4 k2 epochs [24, 10, 16] best [17, 3, 9] elapsed 20325 s
+2026-12-24T11:12:09 [666/750] REF j5 r4 k2 epochs [14, 14, 21] best [7, 7, 14] elapsed 20337 s
+2026-12-24T11:12:55 [667/750] R1_SW_full j2 r4 k2 epochs [21, 10, 22] best [14, 3, 15] elapsed 20383 s
+2026-12-24T11:13:19 [668/750] R1_SW_full j3 r4 k2 epochs [21, 12, 21] best [14, 5, 14] elapsed 20407 s
+2026-12-24T11:13:59 [669/750] R1_SW_full j4 r4 k2 epochs [24, 12, 22] best [17, 5, 15] elapsed 20447 s
+2026-12-24T11:14:34 [670/750] R1_SW_full j5 r4 k2 epochs [14, 13, 22] best [7, 6, 15] elapsed 20482 s
+2026-12-24T11:15:15 [671/750] R1_SW_sd j1 r4 k2 epochs [25, 10, 21] best [18, 3, 14] elapsed 20523 s
+2026-12-24T11:15:44 [672/750] R1_SW_sd j2 r4 k2 epochs [13, 13, 25] best [6, 6, 18] elapsed 20552 s
+2026-12-24T11:17:00 [673/750] R1_SW_sd j3 r4 k2 epochs [21, 15, 30] best [14, 8, 27] elapsed 20628 s
+2026-12-24T11:17:06 [674/750] R1_SW_sd j4 r4 k2 epochs [24, 14, 28] best [17, 7, 21] elapsed 20634 s
+2026-12-24T11:17:29 [675/750] R1_SW_sd j5 r4 k2 epochs [21, 13, 22] best [14, 6, 15] elapsed 20657 s
+2026-12-24T11:18:46 [676/750] R1_F050 j1 r4 k2 epochs [30, 22, 30] best [25, 15, 27] elapsed 20734 s
+2026-12-24T11:19:15 [677/750] R1_F050 j2 r4 k2 epochs [25, 26, 9] best [18, 19, 2] elapsed 20763 s
+2026-12-24T11:20:02 [678/750] R1_F050 j3 r4 k2 epochs [30, 30, 18] best [26, 23, 11] elapsed 20810 s
+2026-12-24T11:20:54 [679/750] R1_F050 j4 r4 k2 epochs [24, 28, 30] best [17, 21, 24] elapsed 20863 s
+2026-12-24T11:21:12 [680/750] R1_F050 j5 r4 k2 epochs [27, 14, 19] best [20, 7, 12] elapsed 20880 s
+2026-12-24T11:21:58 [681/750] R1_G005 j1 r4 k2 epochs [24, 10, 21] best [17, 3, 14] elapsed 20926 s
+2026-12-24T11:22:56 [682/750] R1_G005 j2 r4 k2 epochs [13, 19, 25] best [6, 12, 18] elapsed 20984 s
+2026-12-24T11:23:02 [683/750] R1_G005 j3 r4 k2 epochs [19, 10, 18] best [12, 3, 11] elapsed 20990 s
+2026-12-24T11:23:42 [684/750] R1_G005 j5 r4 k2 epochs [14, 17, 15] best [7, 10, 8] elapsed 21030 s
+2026-12-24T11:23:48 [685/750] R1_G005 j4 r4 k2 epochs [21, 10, 22] best [14, 3, 15] elapsed 21036 s
+2026-12-24T11:25:28 [686/750] PF j1 r4 k2 epochs [19, 30, 30] best [12, 23, 26] elapsed 21136 s
+2026-12-24T11:25:50 [687/750] PF j2 r4 k2 epochs [25, 30, 30] best [18, 23, 25] elapsed 21158 s
+2026-12-24T11:26:19 [688/750] PF j3 r4 k2 epochs [29, 24, 30] best [22, 17, 26] elapsed 21187 s
+2026-12-24T11:27:18 [689/750] PF j4 r4 k2 epochs [26, 16, 27] best [19, 9, 20] elapsed 21246 s
+2026-12-24T11:28:04 [690/750] PF j5 r4 k2 epochs [10, 30, 30] best [3, 23, 25] elapsed 21292 s
+2026-12-24T11:28:50 [691/750] REF j1 r4 k3 epochs [16, 30, 12] best [9, 28, 5] elapsed 21338 s
+2026-12-24T11:29:13 [692/750] REF j2 r4 k3 epochs [30, 21, 11] best [26, 14, 4] elapsed 21361 s
+2026-12-24T11:30:06 [693/750] REF j3 r4 k3 epochs [16, 26, 13] best [9, 19, 6] elapsed 21414 s
+2026-12-24T11:30:46 [694/750] R1_SW_full j1 r4 k3 epochs [18, 17, 10] best [11, 10, 3] elapsed 21454 s
+2026-12-24T11:30:52 [695/750] REF j4 r4 k3 epochs [12, 28, 11] best [5, 21, 4] elapsed 21460 s
+2026-12-24T11:31:27 [696/750] REF j5 r4 k3 epochs [21, 30, 11] best [14, 25, 4] elapsed 21495 s
+2026-12-24T11:31:55 [697/750] R1_SW_full j2 r4 k3 epochs [24, 9, 10] best [17, 2, 3] elapsed 21523 s
+2026-12-24T11:32:36 [698/750] R1_SW_full j3 r4 k3 epochs [27, 26, 9] best [20, 19, 2] elapsed 21564 s
+2026-12-24T11:32:58 [699/750] R1_SW_full j4 r4 k3 epochs [13, 25, 11] best [6, 18, 4] elapsed 21586 s
+2026-12-24T11:33:15 [700/750] R1_SW_full j5 r4 k3 epochs [11, 13, 11] best [4, 6, 4] elapsed 21604 s
+2026-12-24T11:33:51 [701/750] R1_SW_sd j1 r4 k3 epochs [12, 22, 12] best [5, 15, 5] elapsed 21639 s
+2026-12-24T11:35:00 [702/750] R1_SW_sd j2 r4 k3 epochs [20, 13, 28] best [13, 6, 21] elapsed 21708 s
+2026-12-24T11:35:12 [703/750] R1_SW_sd j3 r4 k3 epochs [13, 26, 13] best [6, 19, 6] elapsed 21720 s
+2026-12-24T11:35:52 [704/750] R1_SW_sd j4 r4 k3 epochs [12, 25, 11] best [5, 18, 4] elapsed 21760 s
+2026-12-24T11:35:52 [705/750] R1_SW_sd j5 r4 k3 epochs [15, 21, 11] best [8, 14, 4] elapsed 21760 s
+2026-12-24T11:37:39 [706/750] R1_F050 j1 r4 k3 epochs [13, 28, 30] best [6, 21, 24] elapsed 21867 s
+2026-12-24T11:37:50 [707/750] R1_F050 j2 r4 k3 epochs [18, 28, 30] best [11, 21, 26] elapsed 21878 s
+2026-12-24T11:37:55 [708/750] R1_F050 j3 r4 k3 epochs [14, 20, 21] best [7, 13, 14] elapsed 21884 s
+2026-12-24T11:39:06 [709/750] R1_F050 j4 r4 k3 epochs [16, 19, 25] best [9, 12, 18] elapsed 21954 s
+2026-12-24T11:40:03 [710/750] R1_F050 j5 r4 k3 epochs [23, 22, 29] best [16, 15, 22] elapsed 22011 s
+2026-12-24T11:40:03 [711/750] R1_G005 j1 r4 k3 epochs [11, 25, 12] best [4, 18, 5] elapsed 22011 s
+2026-12-24T11:40:38 [712/750] R1_G005 j2 r4 k3 epochs [17, 21, 11] best [10, 14, 4] elapsed 22046 s
+2026-12-24T11:41:13 [713/750] R1_G005 j3 r4 k3 epochs [13, 24, 16] best [6, 17, 9] elapsed 22081 s
+2026-12-24T11:41:48 [714/750] R1_G005 j4 r4 k3 epochs [11, 18, 18] best [4, 11, 11] elapsed 22116 s
+2026-12-24T11:42:17 [715/750] R1_G005 j5 r4 k3 epochs [18, 26, 11] best [11, 19, 4] elapsed 22145 s
+2026-12-24T11:42:50 [716/750] PF j1 r4 k3 epochs [17, 23, 18] best [10, 16, 11] elapsed 22178 s
+2026-12-24T11:42:50 [717/750] PF j2 r4 k3 epochs [17, 15, 16] best [10, 8, 9] elapsed 22178 s
+2026-12-24T11:43:49 [718/750] PF j3 r4 k3 epochs [15, 16, 16] best [8, 9, 9] elapsed 22237 s
+2026-12-24T11:44:41 [719/750] PF j4 r4 k3 epochs [27, 19, 25] best [20, 12, 18] elapsed 22289 s
+2026-12-24T11:44:52 [720/750] PF j5 r4 k3 epochs [22, 19, 24] best [15, 12, 17] elapsed 22300 s
+2026-12-24T11:46:56 [721/750] REF j1 r4 k4 epochs [25, 17, 30] best [18, 10, 23] elapsed 22425 s
+2026-12-24T11:47:25 [722/750] REF j2 r4 k4 epochs [29, 25, 30] best [22, 18, 23] elapsed 22453 s
+2026-12-24T11:47:54 [723/750] REF j3 r4 k4 epochs [20, 23, 30] best [13, 16, 28] elapsed 22482 s
+2026-12-24T11:48:47 [724/750] REF j4 r4 k4 epochs [24, 16, 23] best [17, 9, 16] elapsed 22535 s
+2026-12-24T11:49:04 [725/750] REF j5 r4 k4 epochs [11, 18, 17] best [4, 11, 10] elapsed 22552 s
+2026-12-24T11:49:39 [726/750] R1_SW_full j1 r4 k4 epochs [11, 23, 25] best [4, 16, 18] elapsed 22587 s
+2026-12-24T11:50:02 [727/750] R1_SW_full j2 r4 k4 epochs [25, 20, 20] best [18, 13, 13] elapsed 22610 s
+2026-12-24T11:51:24 [728/750] R1_SW_full j4 r4 k4 epochs [12, 11, 20] best [5, 4, 13] elapsed 22692 s
+2026-12-24T11:51:35 [729/750] R1_SW_full j3 r4 k4 epochs [27, 22, 30] best [20, 15, 26] elapsed 22703 s
+2026-12-24T11:51:52 [730/750] R1_SW_full j5 r4 k4 epochs [18, 18, 17] best [11, 11, 10] elapsed 22720 s
+2026-12-24T11:53:02 [731/750] R1_SW_sd j1 r4 k4 epochs [18, 20, 30] best [11, 13, 24] elapsed 22790 s
+2026-12-24T11:53:13 [732/750] R1_SW_sd j2 r4 k4 epochs [20, 15, 18] best [13, 8, 11] elapsed 22802 s
+2026-12-24T11:54:18 [733/750] R1_SW_sd j3 r4 k4 epochs [16, 18, 29] best [9, 11, 22] elapsed 22866 s
+2026-12-24T11:54:41 [734/750] R1_SW_sd j4 r4 k4 epochs [13, 21, 23] best [6, 14, 16] elapsed 22889 s
+2026-12-24T11:54:41 [735/750] R1_SW_sd j5 r4 k4 epochs [15, 15, 17] best [8, 8, 10] elapsed 22889 s
+2026-12-24T11:56:39 [736/750] R1_F050 j1 r4 k4 epochs [25, 9, 30] best [18, 2, 24] elapsed 23007 s
+2026-12-24T11:56:44 [737/750] R1_F050 j2 r4 k4 epochs [30, 11, 27] best [26, 4, 20] elapsed 23012 s
+2026-12-24T11:57:19 [738/750] R1_F050 j3 r4 k4 epochs [22, 25, 30] best [15, 18, 28] elapsed 23047 s
+2026-12-24T11:58:35 [739/750] R1_F050 j4 r4 k4 epochs [30, 19, 30] best [28, 12, 26] elapsed 23123 s
+2026-12-24T11:58:58 [740/750] R1_F050 j5 r4 k4 epochs [18, 14, 27] best [11, 7, 20] elapsed 23146 s
+2026-12-24T11:59:10 [741/750] R1_G005 j1 r4 k4 epochs [18, 18, 22] best [11, 11, 15] elapsed 23158 s
+2026-12-24T12:00:21 [742/750] R1_G005 j2 r4 k4 epochs [20, 29, 29] best [13, 22, 22] elapsed 23229 s
+2026-12-24T12:00:50 [743/750] R1_G005 j3 r4 k4 epochs [26, 16, 24] best [19, 9, 17] elapsed 23258 s
+2026-12-24T12:01:13 [744/750] R1_G005 j4 r4 k4 epochs [22, 20, 20] best [15, 13, 13] elapsed 23281 s
+2026-12-24T12:02:16 [745/750] R1_G005 j5 r4 k4 epochs [13, 30, 17] best [6, 24, 10] elapsed 23344 s
+2026-12-24T12:02:57 [746/750] PF j1 r4 k4 epochs [21, 18, 30] best [14, 11, 24] elapsed 23385 s
+2026-12-24T12:03:38 [747/750] PF j2 r4 k4 epochs [17, 20, 30] best [10, 13, 26] elapsed 23426 s
+2026-12-24T12:04:05 [748/750] PF j3 r4 k4 epochs [18, 18, 27] best [11, 11, 20] elapsed 23453 s
+2026-12-24T12:04:10 [749/750] PF j4 r4 k4 epochs [27, 18, 23] best [20, 11, 16] elapsed 23458 s
+2026-12-24T12:04:35 [750/750] PF j5 r4 k4 epochs [20, 20, 30] best [13, 13, 29] elapsed 23483 s
+all jobs done in 23488 s
+   gate  passed                                                                    detail
+ G-CTRL    True                             both synthetic controls passed (controls.csv)
+ G-BIND    True            every score table passed bind.check_bound (ID + input SHA-256)
+G-INPUT    True frames_sha256 identical across arms and seeds for every (repeat, patient)
+ G-PERM    True         max |score diff| 5.07e-07 (tolerance 1e-6), 125 REF jobs x 3 fits
+G-REPRO    True       MPS rerun of REF j1 r0 k0: max |score diff| 0, checksums equal True
+resumes    True                      282 resume lines in results/logs/p7c_run_resumes.log
+device  max_abs_score_diff  thr_spec80_diff  thr_wacc_diff  state_checksums_equal  fit_checksums_equal  files_identical
+   mps            0.000000          0.00000        0.00000                   True                 True             True
+   cpu            0.252659          0.00578        0.02201                  False                False            False
+exit 0

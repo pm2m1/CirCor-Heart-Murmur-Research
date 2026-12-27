@@ -1,0 +1,84 @@
+decode failures: 0 {}
+                                     0                    1        2        3        4       5        6         7         8           9        10       11       12       13          14          15          16
+group                           overall              overall     site     site     site    site     site  campaign  campaign         age      age      age      age      age  hr_tertile  hr_tertile  hr_tertile
+value                               all  eligible under both       AV       MV       PV     Phc       TV    CC2014    CC2015  Adolescent    Child   Infant  Neonate  missing        high         low         mid
+recordings                         3007                 2943      755      809      733       4      706      1202      1805         250     2290      222        8      237         927        1017        1063
+patients                            874                  874      748      803      731       3      700       365       509          69      627      101        5       72         289         296         289
+rows                              15035                14698     3775     4045     3665      20     3530      6010      9025        1250    11450     1110       40     1185        4635        5085        5315
+rows_common_support               15035                14698     3775     4045     3665      20     3530      6010      9025        1250    11450     1110       40     1185        4635        5085        5315
+column_disagreement_mean         0.2221               0.2173    0.273     0.24   0.2039  0.2113   0.1662    0.2204    0.2233       0.148   0.2095   0.4446   0.4166   0.2075      0.3211      0.1725      0.1832
+column_disagreement_median       0.0571                0.054   0.1494   0.1015    0.044  0.1176   0.0392    0.0504    0.0628      0.0385     0.05   0.5372   0.5097   0.0565      0.2856      0.0407       0.044
+column_disagreement_p90          0.6335               0.6321   0.6446   0.6352   0.6345    0.63   0.6145    0.6324    0.6344      0.6233   0.6273   0.6685   0.6357   0.6139      0.6524      0.5809       0.604
+column_disagreement_pooled       0.2238               0.2215   0.2827   0.2428   0.1982  0.2426   0.1647      0.22    0.2276      0.1553   0.2105   0.4488   0.4121   0.2044      0.3272      0.1742      0.1828
+s1_s2_swap_mean                  0.0296               0.0289   0.0367   0.0298   0.0298  0.0333   0.0215    0.0292    0.0299      0.0186   0.0285    0.058   0.0572   0.0245      0.0479      0.0192      0.0236
+sys_dia_swap_mean                0.0451               0.0451   0.0518   0.0477   0.0458  0.0491    0.034    0.0404    0.0482      0.0247   0.0414   0.1155   0.1471   0.0322      0.0675      0.0384      0.0319
+sys_dia_swapped_of_sysdia_mean    0.083               0.0829   0.0962   0.0887   0.0823  0.1094   0.0631    0.0758    0.0879      0.0482   0.0766   0.2085   0.2501   0.0592      0.1337      0.0625      0.0585
+share_rows_majority_swapped      0.0193               0.0197   0.0175   0.0163   0.0259     0.0   0.0178    0.0155    0.0218       0.004   0.0198   0.0387      0.0   0.0127      0.0337       0.011      0.0147
+rows_majority_swapped               290                  290       66       66       95       0       63        93       197           5      227       43        0       15         156          56          78
+onsets                           657844               649503   165462   187723   151727     790   152142    331684    326160       51274   495627    52488     1497    56958      232353      188337      237154
+unmatched_150ms                  0.1999               0.1983   0.2649    0.217   0.1718  0.2089   0.1359    0.1942    0.2056      0.1434   0.1808   0.4751   0.4776   0.1557      0.3038      0.1513      0.1366
+abs_median_ms                       0.0                  0.0      0.0      0.0      0.0     0.0      0.0       0.0       0.0         0.0      0.0     20.0      0.0      0.0         0.0         0.0         0.0
+abs_p90_ms                         60.0                 60.0     80.0     60.0     40.0   100.0     40.0      60.0      60.0        40.0     60.0    100.0     60.0     80.0        80.0        40.0        40.0
+abs_median_all_ms                   0.0                  0.0     20.0     20.0      0.0    20.0      0.0       0.0       0.0         0.0      0.0    140.0    120.0      0.0        20.0         0.0         0.0
+abs_p90_all_ms                    260.0                260.0    300.0    260.0    240.0   320.0    220.0     240.0     260.0       200.0    240.0    440.0    400.0    220.0       320.0       240.0       220.0
+signed_median_ms                    0.0                  0.0      0.0      0.0      0.0     0.0      0.0       0.0       0.0         0.0      0.0      0.0      0.0      0.0         0.0         0.0         0.0
+signed_mean_ms                  -2.7455              -2.8025  -1.8462  -5.0205  -0.8835 -11.616  -2.7714    -3.073   -2.4077     -2.2895  -2.4734  -0.9655   -0.844  -6.5101      -1.827     -3.9281     -2.5481
+share_earlier                    0.2133               0.2121    0.243   0.2404    0.175  0.2848   0.1919    0.2167    0.2099       0.194   0.2044   0.2781   0.2148   0.2691      0.2331      0.2076      0.2022
+share_equal                      0.6475               0.6509   0.5778   0.6245   0.6889  0.5392   0.6986    0.6439    0.6513      0.6853   0.6618   0.4667   0.5857   0.5966      0.5894      0.6719      0.6743
+share_later                      0.1392                0.137   0.1792   0.1351    0.136   0.176   0.1095    0.1395    0.1388      0.1207   0.1337   0.2552   0.1995   0.1343      0.1775      0.1205      0.1235
+rec_median_earlier               0.0895                0.085   0.0943   0.1176   0.0669    0.25   0.0748    0.0886    0.0901      0.0506   0.0818    0.143      0.0   0.1578      0.0941      0.0859       0.089
+rec_median_zero                  0.8521               0.8597    0.829   0.8329   0.8681    0.75   0.8827    0.8529    0.8515       0.902   0.8662   0.7312    0.875   0.7755      0.8119      0.8733      0.8669
+rec_median_later                 0.0584               0.0553   0.0768   0.0495    0.065     0.0   0.0425    0.0585    0.0583      0.0474    0.052   0.1258    0.125   0.0667      0.0941      0.0408      0.0441
+sd_between_recordings_ms        13.2331              12.1754  12.3486  12.0829  16.5125  4.4426  11.2971   12.4028   13.7585     10.0799  13.4528  13.8803   6.6986     13.4     13.0871     12.8843     13.6711
+sd_within_recording_median_ms   11.6763              11.4376  19.1824  13.2293  10.3887  27.353   9.6309   11.5001   11.7734     10.1274  10.9325  44.5462  12.5384  13.2574      15.642     11.2034     10.5216
+state  onsets  unmatched_150ms  abs_median_ms  abs_p90_ms  signed_median_ms  signed_mean_ms  share_earlier  share_equal  share_later
+   S1  328636           0.1842            0.0        40.0               0.0          3.2340         0.1164       0.6985       0.1851
+   S2  329208           0.2155            0.0        80.0               0.0         -8.9528         0.3140       0.5946       0.0914
+                          support  rows  columns  share_of_full  per_recording_share_median  per_recording_share_min  rows_empty
+     full Arm-A window (labelled) 15035 23093703         1.0000                         1.0                    1.000           0
+     common support with CinC-seg 15035 23093250         1.0000                         1.0                    0.998           0
+common support with expert labels 15035 14847997         0.6429                         0.7                    0.000          38
+ role     cls               rule  recordings_total  patients_total  recordings_mean  recordings_min  recordings_max  patients_mean  patients_min  patients_max
+ test Present         eligible_A               616             179           611.20             610             612         179.00           179           179
+ test Present   eligible_cs_orig               616             179           611.20             610             612         179.00           179           179
+ test Present   eligible_cs_cinc               616             179           584.80             584             585         179.00           179           179
+ test Present        eligible_cs               616             179           581.80             581             582         179.00           179           179
+ test Present   eligible_es_auto               616             179           537.00             535             538         171.20           171           172
+ test Present eligible_es_expert               616             179           603.80             603             604         178.00           178           178
+ test Present        eligible_es               616             179           536.60             534             538         171.20           171           172
+ test  Absent         eligible_A              2391             695          2376.40            2373            2378         694.20           694           695
+ test  Absent   eligible_cs_orig              2391             695          2376.40            2373            2378         694.20           694           695
+ test  Absent   eligible_cs_cinc              2391             695          2366.60            2366            2367         695.00           695           695
+ test  Absent        eligible_cs              2391             695          2357.80            2355            2359         694.20           694           695
+ test  Absent   eligible_es_auto              2391             695          2111.40            2108            2119         669.40           669           671
+ test  Absent eligible_es_expert              2391             695          2366.00            2365            2368         693.00           692           694
+ test  Absent        eligible_es              2391             695          2106.40            2103            2114         668.40           668           670
+ test     all         eligible_A              3007             874          2987.60            2984            2990         873.20           873           874
+ test     all   eligible_cs_orig              3007             874          2987.60            2984            2990         873.20           873           874
+ test     all   eligible_cs_cinc              3007             874          2951.40            2951            2952         874.00           874           874
+ test     all        eligible_cs              3007             874          2939.60            2937            2941         873.20           873           874
+ test     all   eligible_es_auto              3007             874          2648.40            2646            2656         840.60           840           842
+ test     all eligible_es_expert              3007             874          2969.80            2969            2972         871.00           870           872
+ test     all        eligible_es              3007             874          2643.00            2640            2650         839.60           839           841
+train Present         eligible_A               616             179           489.40             479             501         143.20           143           144
+train Present   eligible_cs_orig               616             179           489.40             479             501         143.20           143           144
+train Present   eligible_cs_cinc               616             179           467.44             454             479         143.20           143           144
+train Present        eligible_cs               616             179           465.32             453             477         143.20           143           144
+train Present   eligible_es_auto               616             179           429.24             417             443         136.96           135           140
+train Present eligible_es_expert               616             179           482.48             471             494         142.32           141           143
+train Present        eligible_es               616             179           428.68             416             442         136.88           135           139
+train  Absent         eligible_A              2391             695          1899.24            1875            1918         555.08           554           556
+train  Absent   eligible_cs_orig              2391             695          1899.24            1875            1918         555.08           554           556
+train  Absent   eligible_cs_cinc              2391             695          1893.04            1870            1909         556.00           556           556
+train  Absent        eligible_cs              2391             695          1884.64            1861            1904         555.08           554           556
+train  Absent   eligible_es_auto              2391             695          1688.72            1658            1713         535.24           531           539
+train  Absent eligible_es_expert              2391             695          1892.44            1870            1914         554.48           553           556
+train  Absent        eligible_es              2391             695          1684.84            1654            1709         534.44           530           538
+train     all         eligible_A              3007             874          2388.64            2362            2415         698.28           697           700
+train     all   eligible_cs_orig              3007             874          2388.64            2362            2415         698.28           697           700
+train     all   eligible_cs_cinc              3007             874          2360.48            2330            2386         699.20           699           700
+train     all        eligible_cs              3007             874          2349.96            2318            2374         698.28           697           700
+train     all   eligible_es_auto              3007             874          2117.96            2083            2145         672.20           667           676
+train     all eligible_es_expert              3007             874          2374.92            2344            2408         696.80           695           698
+train     all        eligible_es              3007             874          2113.52            2079            2141         671.32           666           675
+NPROC=10 .venv/bin/python scripts/p7d_00_agreement.py  73.96s user 2.86s system 759% cpu 10.111 total

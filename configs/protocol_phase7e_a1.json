@@ -1,0 +1,98 @@
+{
+ "amendment": "P7E-A1",
+ "document": "docs/PROTOCOL_PHASE7E_A1.md",
+ "timestamp": "2026-12-24, before any Phase-7E outcome",
+ "base": {
+  "protocol_json": "configs/protocol_phase7e.json",
+  "lock": "configs/protocol_phase7e_lock.sha256",
+  "tag": "protocol-phase7e-prereg"
+ },
+ "governing": {
+  "lock_file": "configs/protocol_phase7e_lock_a1.sha256",
+  "tag": "protocol-phase7e-prereg-a1"
+ },
+ "changes": "gate G-CODEPATH replaced; no analysis, arm, seed, level, estimand or decision rule changes",
+ "G-CODEPATH": {
+  "byte_identity": {
+   "manifest": "configs/protocol_phase7e_inputs_a1.sha256",
+   "phase6_dir": "data/interim/p6/features/r{r}_f{k}",
+   "sets": [
+    "P6G05k101_stft",
+    "P6G05k202_stft",
+    "P6G05k303_stft",
+    "P6G05k404_stft",
+    "P6G05k505_stft",
+    "P6G40k303_stft"
+   ],
+   "folds": 25,
+   "files": 150
+  },
+  "retrain": {
+   "classifiers": [
+    "RF",
+    "SMO"
+   ],
+   "reference": "results/predictions/p6_r1_predictions.csv",
+   "exact": [
+    "score",
+    "thr_spec80",
+    "thr_wacc"
+   ],
+   "units": [
+    [
+     "P6G05k101_stft",
+     0,
+     0
+    ],
+    [
+     "P6G05k202_stft",
+     1,
+     1
+    ],
+    [
+     "P6G05k303_stft",
+     2,
+     2
+    ],
+    [
+     "P6G05k404_stft",
+     3,
+     3
+    ],
+    [
+     "P6G05k505_stft",
+     4,
+     4
+    ],
+    [
+     "P6G40k303_stft",
+     4,
+     0
+    ]
+   ]
+  },
+  "reference_sets": {
+   "file": "results/tables/p7/p6_feature_reference.sha256",
+   "sets": [
+    "P6A_stft",
+    "P6SWsd_stft"
+   ],
+   "entries": 50
+  }
+ },
+ "descriptive_additions_with_approval": [
+  "E1 leakage 1 without q3 and q4 (P7EQnoHR_stft), descriptive",
+  "E1 leakage 2: Present and Absent patient counts of the evaluation set before its AUROC"
+ ],
+ "lock_files": [
+  "docs/PROTOCOL_PHASE7E.md",
+  "configs/protocol_phase7e.json",
+  "configs/protocol_phase7e_inputs.sha256",
+  "src/ec418/evaluation/p7e_estimands.py",
+  "tests/test_p7e_protocol.py",
+  "configs/protocol_phase7e_lock.sha256",
+  "docs/PROTOCOL_PHASE7E_A1.md",
+  "configs/protocol_phase7e_a1.json",
+  "configs/protocol_phase7e_inputs_a1.sha256"
+ ]
+}

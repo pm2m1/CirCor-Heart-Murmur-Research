@@ -1,0 +1,63 @@
+{
+ "linkage": {
+  "n_patients": 942,
+  "n_subjects": 872,
+  "component_sizes": {
+   "1": 802,
+   "2": 70
+  },
+  "n_patients_with_additional_id": 140,
+  "dangling_links": [],
+  "asymmetric_links": [],
+  "linked_components": 70,
+  "max_component_size": 2,
+  "components_with_label_conflict": 15,
+  "present_absent_conflicts": 4,
+  "present_absent_conflict_patients": [
+   "49963+68204",
+   "50115+68377",
+   "50291+68567",
+   "50643+68874"
+  ],
+  "components_fully_in_binary_task": 58,
+  "components_partly_in_binary_task": 11,
+  "policy": "patient-level labels kept as recorded; linked patients share one subject_id and are never split across train/test; Unknown patients excluded, never relabelled"
+ },
+ "folds": {
+  "sha256": "c4aa74c76946253bd3a5daa54d34ddfaa631d20405427993836ab247314e2339",
+  "verify_fold_table_checks": 100,
+  "outer_folds": 25,
+  "test_patients_per_fold": [
+   174,
+   175
+  ],
+  "test_recordings_per_fold": [
+   574,
+   630
+  ]
+ },
+ "feature_headers": {
+  "files_checked": 66,
+  "feature_columns_per_file": 34,
+  "distinct_feature_name_patterns": 1,
+  "note": "06_run_patient_level_weka.patient_matrix drops META before aggregation; ec418.weka.arff refuses ID-like attribute names"
+ },
+ "keys_R1": {
+  "sets": 66,
+  "classifiers": [
+   "RF",
+   "SMO"
+  ],
+  "rows_per_set_clf": 4370,
+  "identical_keys_and_y": true
+ },
+ "keys_R2": {
+  "sets": 66,
+  "classifiers": [
+   "RF",
+   "SMO"
+  ],
+  "rows_per_set_clf": 4370,
+  "identical_keys_and_y": true
+ }
+}

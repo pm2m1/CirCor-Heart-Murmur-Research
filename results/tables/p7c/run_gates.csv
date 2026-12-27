@@ -1,0 +1,7 @@
+gate,passed,detail
+G-CTRL,True,both synthetic controls passed (controls.csv)
+G-BIND,True,every score table passed bind.check_bound (ID + input SHA-256)
+G-INPUT,True,"frames_sha256 identical across arms and seeds for every (repeat, patient)"
+G-PERM,True,"max |score diff| 5.07e-07 (tolerance 1e-6), 125 REF jobs x 3 fits"
+G-REPRO,True,"MPS rerun of REF j1 r0 k0: max |score diff| 0, checksums equal True"
+resumes,True,282 resume lines in results/logs/p7c_run_resumes.log

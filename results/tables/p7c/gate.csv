@@ -1,0 +1,8 @@
+gate,passed,detail
+G-LOCK,True,configs/protocol_phase7c_lock_a3.sha256 verified
+build_gates,True,"G-FOLDS: folds sha256 equals the JSON; G1: max abs diff 0, 25 folds; G-A7: 25/25 rebuilt P7A_stft files byte-identical to Phase 7A; G-ELIG, G-SET, G-PF, G-NONEMPTY: 3300952 explicit checks, no failure"
+run_gates,True,"G-CTRL: both synthetic controls passed (controls.csv); G-BIND: every score table passed bind.check_bound (ID + input SHA-256); G-INPUT: frames_sha256 identical across arms and seeds for every (repeat, patient); G-PERM: max |score diff| 5.07e-07 (tolerance 1e-6), 125 REF jobs x 3 fits; G-REPRO: MPS rerun of REF j1 r0 k0: max |score diff| 0, checksums equal True; resumes: 282 resume lines in results/logs/p7c_run_resumes.log"
+G-CTRL,True,positive and negative synthetic controls passed
+G-KEYS,True,"16 arms x 5 seeds: 874 patients x 5 repeats, keys/subject/y equal the folds file (0 bad blocks)"
+G-WIDE,True,"874 patients, sorted by patient_id"
+G-RF,True,"26 RF columns: AUROC and 95 % CI vs results/tables/p7/auroc.csv and p6/auroc.csv, max |diff| 0"

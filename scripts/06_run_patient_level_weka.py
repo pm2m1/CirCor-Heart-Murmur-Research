@@ -9,6 +9,7 @@ Outputs results/predictions/<tag>_predictions.csv (one row per set/clf/repeat/pa
 usage: python scripts/06_run_patient_level_weka.py TAG SET[,SET..] CLF[,CLF..] [NJVM]
        env FEATDIR=<dir> reads recording features from <dir> instead of data/processed
 """
+import hashlib
 import json
 import os
 import re
@@ -55,6 +56,27 @@ for rep in ["stft", "wpd", "wpds"]:            # Phase-3 G2 (scripts/p3_g2_run.p
         SETFILE[f"{sel}_{rep}"] = "data/interim/g2/features/r{r}_f{k}/rec_features_" + sel + "_" + rep + ".csv"
 for name in ["Wstft_SCq", "Wwpd_SCq", "SCq_only"]:
     SETFILE[f"G2_{name}"] = "data/interim/g2/features/r{r}_f{k}/rec_features_G2_" + name + ".csv"
+for rep in ["stft", "wpd"]:                    # Phase-5 timing (scripts/p5_run.py; docs/PROTOCOL_V4_PREREG.md + P5-A1, P5-A2)
+    for arm in ["P5A", "P5C"] + [f"P5{x}{s}" for x in "BS" for s in [101, 202, 303, 404, 505]]:
+        SETFILE[f"{arm}_{rep}"] = "data/interim/p5/features/r{r}_f{k}/rec_features_" + arm + "_" + rep + ".csv"
+_P6 = json.load(open("configs/protocol_v5.json"))       # Phase-6 tolerance (scripts/p6_run.py; PROTOCOL_V5_PREREG + P6-A1)
+_P6A = _P6["arms"]
+for rep in [_P6["representations"]["primary"]] + _P6["representations"]["secondary"]:
+    for arm in (["P6A", "P6SWsd", "P6SWfull"] + [f"P6G{int(round(f * 100)):02d}k{s}" for f in _P6A["G"]["levels"]
+                                               for s in _P6A["G"]["seeds"]]
+                + [f"P6SWhalfk{s}" for s in _P6A["SW_half"]["seeds"]]):
+        SETFILE[f"{arm}_{rep}"] = (_P6["outputs"]["features"].replace("{SET}", arm + "_" + rep))
+_P7_LOCK = "configs/protocol_phase7a_lock_a1.sha256"   # Phase-7A governing lock, verified before the JSON is read
+for _line in open(_P7_LOCK):                            # (post-results provenance fix, docs/P7A_AUDIT.md finding 2)
+    _h, _p = _line.split()
+    if hashlib.sha256(open(_p, "rb").read()).hexdigest() != _h:
+        raise SystemExit(f"protocol lock mismatch: {_p} differs from {_P7_LOCK}")
+_P7 = json.load(open("configs/protocol_phase7a.json"))  # Phase-7A (scripts/p7_run.py; PROTOCOL_PHASE7A + P7A-A1)
+for rep in [_P7["representations"]["primary"]] + _P7["representations"]["secondary"]:
+    for arm in (["P7A", "P7F100", "P7D100", "P7PF"]
+                + [f"P7{fam}{int(round(p * 100)):03d}k{s}" for fam in ["F", "D"]
+                   for p in _P7["assignment"]["intermediate_doses"] for s in _P7["assignment"]["seeds"]]):
+        SETFILE[f"{arm}_{rep}"] = _P7["outputs"]["features"].replace("{SET}", arm + "_" + rep)
 B1_USED = ["b1_entropy_cv", "b1_slope", "b1_Hurst_spectral_mode", "b1_LeftSlope", "b1_RightSlope",
            "b1_LeftTangent", "b1_LeftTangentPoint", "b1_RightTangentPoint"]
 

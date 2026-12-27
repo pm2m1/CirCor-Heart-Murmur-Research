@@ -1,0 +1,3 @@
+gate,passed,rows,within_tol,max_abs_diff,input_sha256_identical
+G-E5 pp:A vs 7C REF,True,21850,21850,0.0,True
+G-E5 pp:G005k vs 7C R2_G005,True,21850,21850,0.0,True

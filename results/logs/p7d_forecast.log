@@ -1,0 +1,18 @@
+   model  auroc_correct_frozen  mean_column_disagreement  share_recordings_swapped  shift_like  swap_like  predicted_low  predicted_high
+      RF                0.7995                    0.2221                    0.0193      0.0879     0.0043         0.0043          0.0879
+     CNN                0.9067                    0.2221                    0.0193      0.0149     0.0137         0.0137          0.0149
+  linear                0.9023                    0.2221                    0.0193      0.0150     0.0123         0.0123          0.0150
+contrast                0.8614                    0.2221                    0.0193      0.0135     0.0143         0.0135          0.0143
+                                                                                       item   value
+                                                           measured 7C-A3 fit seconds, mean   75.72
+                                                         measured 7C-A3 score seconds, mean   22.82
+                          measured 7E-E5 inference task seconds, mean (10 variants, 3 fits)   33.60
+                             CNN RET-cs fits (5 seeds x 25 folds x 3 inner) + 3 repeat fits  378.00
+                                                                   CNN RET-cs scoring tasks  126.00
+                                     CNN frozen-REF and frozen-PF inference tasks (2 x 125)  250.00
+                                                               CNN RET-cs wall (s), 8 slots 3937.10
+                                                            CNN inference wall (s), 8 slots 1050.10
+                                             WEKA RET-cs R1 jobs (1 set x 25 folds x 4) + 4  104.00
+                 WEKA R2 jobs (gate A, REF-cs, DEP-cs, REF-es, DEP-es, PF gate, PF-cs) x 25  175.00
+                                                                              WEKA wall (s)   20.22
+total CNN + WEKA wall (h); feature build, linear model and analysis are extra (7E: minutes)    1.39

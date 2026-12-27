@@ -1,0 +1,5 @@
+G-ZERO (linear): PASS - 4370/4370 scores equal the committed 7E scores exactly
+G-ZERO (contrast): PASS - 4370/4370 scores equal the committed 7E scores exactly
+G-REPRO (linear): PASS - repeat 0, fold 0 in a second fresh process: 2275 rows identical
+saved 56810
+.venv/bin/python scripts/p7d_linear.py  79.56s user 7.22s system 793% cpu 10.935 total

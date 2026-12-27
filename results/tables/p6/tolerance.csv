@@ -1,0 +1,2 @@
+rule,threshold_f,threshold_ms,text,monotonicity
+"smallest tested f whose Delta_f 95 % CI lower bound > 0.03 (R1, RF, stft): 'meaningful loss established at f = <f> (<ms> ms)'; if none: 'no meaningful loss established up to f = 0.4'",0.05,28.0,meaningful loss established at f = 0.05 (28 ms),

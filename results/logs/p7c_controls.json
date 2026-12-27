@@ -1,0 +1,66 @@
+{
+ "epochs": [
+  {
+   "at_cap": 1,
+   "best_epoch_median": 3.0,
+   "control": "negative",
+   "epochs_run_median": 10.0,
+   "fits": 75,
+   "kind": "pf"
+  },
+  {
+   "at_cap": 2,
+   "best_epoch_median": 4.0,
+   "control": "negative",
+   "epochs_run_median": 11.0,
+   "fits": 75,
+   "kind": "pp"
+  },
+  {
+   "at_cap": 2,
+   "best_epoch_median": 6.0,
+   "control": "positive",
+   "epochs_run_median": 13.0,
+   "fits": 75,
+   "kind": "pf"
+  },
+  {
+   "at_cap": 0,
+   "best_epoch_median": 9.0,
+   "control": "positive",
+   "epochs_run_median": 16.0,
+   "fits": 75,
+   "kind": "pp"
+  }
+ ],
+ "n_fits": 300,
+ "negative": {
+  "passed": true,
+  "pf:A": true,
+  "pp:A": true,
+  "pp:F100": true
+ },
+ "per_seed_sd": {
+  "negative|pf:A": 0.023811511790518488,
+  "negative|pp:A": 0.041788371588278014,
+  "negative|pp:F100": 0.04023423371334416,
+  "positive|pf:A": 2.0916500663347926e-05,
+  "positive|pp:A": 0.0,
+  "positive|pp:F100": 0.0
+ },
+ "positive": {
+  "clean": true,
+  "collapse": true,
+  "passed": true,
+  "phase_free": true
+ },
+ "seconds_total": 396.1,
+ "seed_mean_auroc": {
+  "negative|pf:A": 0.51318,
+  "negative|pp:A": 0.49872250000000007,
+  "negative|pp:F100": 0.4778549999999999,
+  "positive|pf:A": 0.500005,
+  "positive|pp:A": 1.0,
+  "positive|pp:F100": 0.0
+ }
+}

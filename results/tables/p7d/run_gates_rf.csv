@@ -1,0 +1,7 @@
+gate,passed,detail
+"G-LOCK, G-FROZEN",True,locks verified; 1831 frozen files equal the manifests
+G-LABELS (RF audio),True,rebuilt Arm-A and PF feature files byte-identical to the frozen ones: 25/25 and 25/25 folds
+G-PF (RF),True,PF feature files on cs identical from either segmenter's labels: 25/25 folds
+G-ZERO (RF REFfull),True,4370/4370 scores equal the committed P6A_stft scores exactly; thresholds equal
+G-ZERO (RF PFfull),True,4370/4370 scores equal the committed P7PF_stft scores exactly; thresholds equal
+G-REPRO (RF),True,"RET-cs repeat 0, fold 0 rerun: scores and thresholds identical"

@@ -1,0 +1,29 @@
+D6 source-confound probe (PF stft, all 2,871 eligible recordings)
+(a) source from PF features, out-of-fold one-vs-rest AUROC (WEKA RF, 5-fold stratified on source):
+    source    n  ovr_auroc
+training-a  392     0.9858
+training-b  368     0.9926
+training-c   27     0.9512
+training-d   52     0.9787
+training-e 1924     0.9955
+training-f  108     1.0000
+macro OvR AUROC 0.9840; argmax accuracy 0.9352 (majority-class rate 0.6701)
+
+(b) top-5 PF features (sklearn RandomForestClassifier(300, random_state=1) impurity importance, label y, pooled); feature AUROC for abnormal (> 0.5: higher value in abnormal) pooled and within each source:
+             feature  importance  pooled_auroc  training-a  training-b  training-c  training-d  training-e  training-f  sources_opposite_sign_to_pooled
+stftPF_frame_entropy       0.066         0.233       0.520       0.508       0.236       0.726       0.101       0.628                                4
+      stftPF_burst09       0.065         0.785       0.464       0.495       0.343       0.226       0.929       0.574                                4
+      stftPF_burst10       0.063         0.793       0.427       0.498       0.336       0.361       0.927       0.554                                4
+      stftPF_burst11       0.056         0.793       0.416       0.512       0.400       0.373       0.946       0.537                                3
+      stftPF_burst08       0.045         0.764       0.399       0.498       0.350       0.179       0.879       0.584                                4
+
+(c) LOSO RF stft: held-out prevalence, training prevalence, mean held-out score, within-source AUROC and the source's share of within-source positive-negative pairs (= its weight in the stratified AUROC):
+test_source  fold  test_prevalence  train_prevalence  H_mean_score  H_within_source_auroc  PF_mean_score  PF_within_source_auroc  pos_neg_pairs  pair_share
+ training-a     0           0.7041            0.1186        0.3140                 0.6425         0.2986                  0.5639          32016      0.1023
+ training-b     1           0.1984            0.1986        0.5353                 0.5167         0.4862                  0.5867          21535      0.0688
+ training-c     2           0.7407            0.1934        0.3290                 0.5786         0.4400                  0.5643            140      0.0004
+ training-d     3           0.5000            0.1930        0.3435                 0.6531         0.3027                  0.6243            676      0.0022
+ training-e     4           0.0748            0.4498        0.6256                 0.4096         0.7376                  0.1360         256320      0.8187
+ training-f     5           0.2870            0.1951        0.4289                 0.4026         0.5207                  0.5932           2387      0.0076
+H: pair-weighted mean of the per-source AUROCs (= stratified AUROC) 0.4413; without training-e 0.5846
+PF: pair-weighted mean of the per-source AUROCs (= stratified AUROC) 0.2155; without training-e 0.5745

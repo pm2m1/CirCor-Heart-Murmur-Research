@@ -1,0 +1,7 @@
+clf,model,wacc_mean,wacc_sd,seed_range,note
+RF,A (P5A_stft = P6A_stft),0.7018867924528301,0.013192564127926432,,"not comparable with the Challenge leaderboard (hidden 3-class test set; here binary, Unknown excluded, CV on public data)"
+RF,Bbar_P5 (mean over seeds of per-seed means),0.581685534591195,0.010693918114294033,0.5527-0.6035,"not comparable with the Challenge leaderboard (hidden 3-class test set; here binary, Unknown excluded, CV on public data)"
+RF,W_stft (e1),0.6742138364779875,0.009465356568108433,,"not comparable with the Challenge leaderboard (hidden 3-class test set; here binary, Unknown excluded, CV on public data)"
+SMO,A (P5A_stft = P6A_stft),0.7339622641509432,0.004513427702643812,,"not comparable with the Challenge leaderboard (hidden 3-class test set; here binary, Unknown excluded, CV on public data)"
+SMO,Bbar_P5 (mean over seeds of per-seed means),0.5730817610062893,0.01420706941999414,0.5634-0.5780,"not comparable with the Challenge leaderboard (hidden 3-class test set; here binary, Unknown excluded, CV on public data)"
+SMO,W_stft (e1),0.6845283018867924,0.0063300566742571715,,"not comparable with the Challenge leaderboard (hidden 3-class test set; here binary, Unknown excluded, CV on public data)"

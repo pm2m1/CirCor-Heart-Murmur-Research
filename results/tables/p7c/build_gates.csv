@@ -1,0 +1,5 @@
+gate,passed,detail
+G-FOLDS,True,folds sha256 equals the JSON
+G1,True,"max abs diff 0, 25 folds"
+G-A7,True,25/25 rebuilt P7A_stft files byte-identical to Phase 7A
+"G-ELIG, G-SET, G-PF, G-NONEMPTY",True,"3300952 explicit checks, no failure"

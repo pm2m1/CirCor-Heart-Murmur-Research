@@ -1,0 +1,11 @@
+{
+ "amendment": "P7D1-A1", "protocol": "docs/PROTOCOL_PHASE7D1_A1.md", "amends": "configs/protocol_phase7d1.json", "date": "2026-12-25",
+ "governing": {"lock_file": "configs/protocol_phase7d1_lock_a1.sha256", "tag": "protocol-phase7d1-prereg-a1"},
+ "no_outcome_exists": true,
+ "auroc": {"primary": "per training seed: scores averaged over the 5 repeats; arm AUROC = mean of seed-level AUROCs", "sensitivity": "scores averaged over repeats and seeds, then one AUROC; no label"},
+ "heart_rate_split": {"limit_bpm": 125.0, "within": "hr <= 125", "source": "results/tables/p7e/design_hr_patients.csv", "contrasts": ["REF-cs - DEP-cs, RF", "REF-cs - DEP-cs, CNN"], "ci": [2.5, 97.5], "label": null,
+  "patients": {"within": {"patients": 736, "present": 155, "absent": 581}, "above": {"patients": 138, "present": 24, "absent": 114}},
+  "stated_in_advance": "a loss seen only above 125 bpm reflects a segmenter used outside its training range"},
+ "deployment_without_exclusions": {"arm": "DEP-all", "labels": "CinC-seg labels in the Arm-A window", "eligible": "coverage rule under CinC-seg labels alone", "loss": "AUROC(REF, full support) - AUROC(DEP-all), 874 patients, paired", "models": ["RF", "CNN", "linear", "contrast"], "ci": [2.5, 97.5], "label": null},
+ "secondary_order": ["RET-cs loss", "deployed minus retrained loss", "linear and contrast", "max(AUROC, 1 - AUROC)", "sensitivity and specificity at frozen thresholds (RF, CNN)", "expert-label arm", "disagreement tertiles", "agreement by murmur status", "A1.2 heart-rate split", "A1.3 deployment without exclusions", "A1.1 seed-averaged-score sensitivity"]
+}

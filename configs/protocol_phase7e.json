@@ -1,0 +1,167 @@
+{
+ "protocol": "docs/PROTOCOL_PHASE7E.md",
+ "phase": "7E",
+ "title": "Open CirCor questions E1-E6 (Part 1: audit and pre-registration)",
+ "preregistered": "2026-12-24",
+ "branch": "phase7e-open from tag phase7c-closed (f12827e)",
+ "governing": {
+  "lock_file": "configs/protocol_phase7e_lock.sha256",
+  "tag": "protocol-phase7e-prereg"
+ },
+ "authorization": "real-data Phase-7E fits, scoring and outcomes only after the reply APPROVE PHASE 7E RUN",
+ "frozen_inputs": {
+  "manifest": "configs/protocol_phase7e_inputs.sha256",
+  "rule": "every frozen input is read-only and its SHA-256 equals the manifest before it is read (G-FROZEN); Phase 5-7C outputs and checkpoints are never modified",
+  "phase6_feature_reference": "results/tables/p7/p6_feature_reference.sha256"
+ },
+ "data": {
+  "raw": "data/raw/circor_training_data",
+  "folds": "configs/folds_patient_level.csv",
+  "folds_sha256": "c4aa74c76946253bd3a5daa54d34ddfaa631d20405427993836ab247314e2339",
+  "patients": 874,
+  "subjects": 816,
+  "recordings": 3007,
+  "repeats": 5,
+  "outer_folds": 5,
+  "pipeline": "configs/protocol_v5.json pipeline (E4q windows, within-fold LR-HSMM labels, Arm-A eligibility, patient aggregation [median, max]) unchanged"
+ },
+ "bootstrap": {
+  "function": "ec418.evaluation.metrics.subject_bootstrap",
+  "unit": "linked subject (816)",
+  "n_boot": 2000,
+  "seed": 2,
+  "shared": "one joint bootstrap per analysis table, shared by every arm of that table (RF, CNN and baselines on the same 874 patients)",
+  "ci": {"95": [2.5, 97.5], "90": [5, 95]}
+ },
+ "auroc": "per seed: patient scores averaged over the 5 repeats (never across seeds); arm AUROC = mean of the seed-level AUROCs; loss = AUROC(correct phases) - AUROC(arm)",
+ "margin": 0.03,
+ "floor": {"rule": "Arm A (RF stft) AUROC lower 95 % >= 0.65", "known_value": "0.7995 [0.757, 0.841] (results/tables/p6/auroc.csv); recorded, already known to hold"},
+ "seeds": {"phase6_shift_seeds": [101, 202, 303, 404, 505], "cnn_training_seeds": [1, 2, 3, 4, 5], "cnn_pairing": "CNN training seed j paired with shift seed k_j = 101 j, as Phase 7C G005"},
+ "E1": {
+  "reference": "CirCor expert-reviewed .tsv segmentation, column_labels on the 8 ms grid; columns labelled by both the reference and the automatic lab0 (whole recording, before the E4q mask)",
+  "automatic_labels": "outer-test decodes: each recording decoded by the outer LR-HSMM of each repeat (5 decodes); per-recording measures are the mean over the 5 repeats",
+  "measures": {
+   "column_disagreement": "share of jointly labelled columns where reference != automatic",
+   "unmatched_onsets": "share of reference S1 and S2 onsets with no automatic onset of the same state within 150 ms (phase_shift_p6.onsets, match_onsets)",
+   "swap_rate_S1_S2": "share of jointly labelled columns with {reference, automatic} = {1, 3}",
+   "swap_rate_sys_dia": "share of jointly labelled columns with {reference, automatic} = {2, 4}"
+  },
+  "primary": "Present - Absent difference in mean column disagreement (recordings weighted equally), 95 % CI from the subject bootstrap",
+  "primary_rule": {"margin": 0.01, "worse": "lower 95 % > 0.01", "better": "upper 95 % < -0.01", "no_difference": "95 % CI inside (-0.01, 0.01)", "otherwise": "inconclusive", "also": "state whether the 95 % CI excludes 0", "source": "researcher 2026-12-24"},
+  "splits_reported": ["Present by systolic grade I/II/III (no diastolic murmur) vs all Absent", "Present by systolic timing holosystolic vs early/mid/late vs all Absent"],
+  "splits_descriptive": ["age group", "heart-rate tertile (E2 tertiles)", "site (campaign CC2014 / CC2015)"],
+  "known_before_registration": "Phase 7A audit (docs/P7_AUDIT.md A0.3): median matched onset disagreement 0.0204 (Present) vs 0.0190 (Absent) of a cycle, +0.0014 [0.0005, 0.0034]; no matched onset 7/616 vs 39/2,391 recordings (-0.5 pp [-1.5, +0.7]); >= 1 unmatched onset 26.9 % vs 33.4 % (-6.4 pp [-11.7, -1.0]); unmatched onsets 5.6 % vs 7.1 % (-1.6 pp [-3.3, +0.3])",
+  "leakage_1": {
+   "model": "RF (WEKA, Arm-A settings, R1 with inner-fold thresholds), set P7EQ_stft; patient aggregation [median, max] of the recording signals; Arm-A eligibility",
+   "quality_signals": [
+    "q1 mean over 50 Hz frames of the maximum LR-HSMM state posterior (lr_hsmm.state_probabilities)",
+    "q2 10th percentile over frames of the maximum state posterior",
+    "q3 decoded heart rate from the LR-HSMM autocorrelation period (decode info period_s), bpm",
+    "q4 heart rate from T_r (median complete-cycle length of lab0), bpm",
+    "q5 number of complete decoded cycles",
+    "q6 coefficient of variation of the complete-cycle lengths",
+    "q7 share of the recording's columns with a non-zero automatic label",
+    "q8 valid S1 columns inside the E4q selection (phase_counts)",
+    "q9 valid systole columns inside the E4q selection",
+    "q10 valid diastole columns inside the E4q selection",
+    "q11 number of E4q-selected columns"
+   ],
+   "labels_used": "each row's own decode (outer-test rows: outer HSMM; training rows: the cross-fitted inner HSMM), exactly as Arm A",
+   "rule": "segmentation behaviour itself carries label information if the quality-only AUROC lower 95 % > 0.60 (prompt)"
+  },
+  "leakage_2": {
+   "subset": "recordings whose E1 column disagreement (mean over the 5 outer-test decodes) <= 0.10 (prompt); the same recordings in every fold, for training and test rows",
+   "arm": "P7EAhq_stft: Arm A features restricted to the subset recordings, retrained (R1) as Arm A",
+   "patients": "evaluation set = patients with >= 1 subset recording; patients outside it are not scored in this contrast",
+   "loss": "AUROC(Arm A, all eligible recordings; evaluation set) - AUROC(P7EAhq; evaluation set), paired",
+   "rule": "segmentation error inflates the result if the loss is larger than the margin (lower 95 % > 0.03; prompt: drops by more than 0.03)",
+   "known_risk": "the subset size per class is not known at registration (computing it would reveal the E1 primary); it is reported first"
+  }
+ },
+ "E2": {
+  "arms_new": {
+   "ms28": {"set": "P7Ems28k{seed}_stft", "columns": 4, "realised_ms": 32, "note": "28 ms = 3.5 columns; max(1, round(28/8)) with Python round = 4 (researcher 2026-12-24)"},
+   "ms56": {"set": "P7Ems56k{seed}_stft", "columns": 7, "realised_ms": 56}
+  },
+  "offset": "d_r = s_r * max(1, round(d_ms / 8)) labelled positions, regardless of T_r; s_r = -1 if u < 0.5 else +1, u = default_rng(crc32(f'p7e:ms{d_ms}:{seed}:{rec_id}')).random(); then phase_shift.shift_labels(lab0, d_r), the E4q mask and aligned_stats (eligibility from A)",
+  "seed_strings": ["p7e:ms28:{seed}:{rec_id}", "p7e:ms56:{seed}:{rec_id}"],
+  "regimes": ["R1 retrained", "R2 deployed (Arm-A models and thresholds)"],
+  "arms_frozen": "Phase-6 G f = 0.05 and 0.1 (P6G05k*, P6G10k*), R1 and R2, from the committed predictions",
+  "strata": {"definition": "patient heart rate = 60 / (median over the patient's outer-test rows, 5 repeats, of T_r x 8 ms); tertiles over the 874 patients, numpy quantile 1/3, 2/3 (linear); low <= q1 < mid <= q2 < high", "boundaries_bpm": [96.7741935483871, 113.63636363636364], "table": "results/tables/p7e/design_hr_tertiles.csv", "patients": {"low": 296, "mid": 289, "high": 289}, "present": {"low": 64, "mid": 63, "high": 52}},
+  "loss_per_tertile": "AUROC(A) - AUROC(arm) on the patients of the tertile (seed-mean, repeat-averaged)",
+  "primary": "for each arm (G005, G010, ms28, ms56): slope = deployed loss (high tertile) - deployed loss (low tertile), 90 % CI",
+  "rule": {"rising": "lower 90 % > 0", "falling": "upper 90 % < 0", "flat": "90 % CI inside (-0.03, 0.03) (only if not rising or falling)", "otherwise": "inconclusive", "verdict": {"tolerance scales with the cycle": "both G arms flat and both ms arms rising", "tolerance fixed in ms": "both ms arms flat and both G arms falling", "otherwise": "inconclusive"}, "source": "prompt example; precedence and verdict confirmed by the researcher 2026-12-24"},
+  "stated_in_advance": "tertiles hold 289-296 patients (52-64 Present each), so the slope intervals are wide and 'inconclusive' is a likely outcome",
+  "retrained": "R1 slopes reported descriptively"
+ },
+ "E3": {
+  "levels_overlap": [0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5],
+  "overlap_registered": "sd24: among columns where masked A is systole or diastole, share where the masked shifted label equals the masked SW_sd label (p7e_estimands.overlap_sd24); mean over outer-test recording x repeat rows and the 5 seeds",
+  "overlap_values_sd24": {"0.02": 0.0000, "0.05": 0.0001, "0.1": 0.0002, "0.2": 0.0559, "0.3": 0.3061, "0.4": 0.5463, "0.5": 0.6395},
+  "overlap_descriptive": "the prompt's definition (all labelled columns; 0.368 at 0.02, 0.082 at 0.2, 0.386 at 0.5), SW_full overlap and residual agreement (results/tables/p7e/design_overlap.csv)",
+  "overlap_maximum": 0.5,
+  "arms_new": {"G30": "P7EG30k{seed}_stft", "G50": "P7EG50k{seed}_stft", "seed_strings": ["p6g:0.3:{seed}:{rec_id}", "p6g:0.5:{seed}:{rec_id}"], "offset": "Phase-6 graded offset d_r = s_r * max(1, round(f T_r)), tag p6g, f by str(float)", "regimes": ["R1", "R2"]},
+  "arms_frozen": "Phase-6 G f = 0.02, 0.05, 0.1, 0.2, 0.4, R1 and R2",
+  "known_before_registration": "f = 0.2 and 0.4 known for both regimes (Phase 6: R1 0.180, 0.118; R2 0.278, 0.156); only f = 0.3 and 0.5 are new",
+  "prediction": "the retrained loss falls as the swap overlap rises (no prediction for the deployed loss; the prompt's deployed prediction is removed because it conflicts with the known Phase-6 values)",
+  "rule": "supported if retrained L(0.5) - L(0.2) has a 90 % upper bound < 0; otherwise not supported (researcher 2026-12-24); the deployed curve is descriptive",
+  "descriptive": ["full curves R1 and R2 against overlap", "whether the retrained and the deployed loss at f = 0.5 are each closer to the matching SW_sd loss (Phase 6: R1 0.009, R2 0.203) than at f = 0.2 (|L(f) - L_SWsd| compared, with 90 % CIs of the two distances' difference)"],
+  "wording": "an overlap of 0.64 is a partial resemblance to a systole/diastole swap, not equivalence"
+ },
+ "E4": {
+  "source": "committed Phase-6 and Phase-7A predictions only (RF stft); no new fit",
+  "arms": ["A", "PF", "SW_sd R1/R2", "SW_full R1/R2", "SW_half R1/R2 (5 seeds)", "family F at p = 0.1, 0.25, 0.5, 0.75, 0.9, 1, R1/R2"],
+  "metrics": {"brier": "mean squared error of the repeat-averaged patient score", "calibration": "logistic recalibration of logit(score clipped to [1e-3, 1 - 1e-3]): slope and intercept (p7_estimands.calibration)", "ece": "10 equal-width bins on [0, 1] (p7e_estimands.ece; researcher 2026-12-24)", "threshold": "sensitivity and specificity at the frozen train-selected thr_spec80 and thr_wacc (R2: Arm A's thresholds), per repeat and seed"},
+  "key_question": "deployed mismatch: change in sensitivity and in specificity vs Arm A (deployed arm - A), each with paired subject-bootstrap 95 % CIs; descriptive"
+ },
+ "E5": {
+  "models": "saved Phase-7C REF checkpoints (375; state SHA-256 checked against results/tables/p7c/checkpoint_hashes.sha256), inference only",
+  "arms": "deployed graded shifts f = 0.02, 0.1, 0.2, 0.3, 0.4, 0.5 (p6g seed strings) and fixed 28 (4 columns) and 56 ms (E2 seed strings) on the same shifted labels as the RF arms; f = 0.05 from the frozen 7C output (R2_G005)",
+  "rf_counterparts": "RF stft R2 arms on the same 874 patients (Phase-6 G, E3 G30/G50, E2 ms)",
+  "report": "loss per level for CNN and RF; paired RF - CNN difference in loss; AUROC - matching phase-free model (CNN PF from 7C, RF PF from 7A); 95 % and 90 % CIs",
+  "primary": "paired RF - CNN difference in deployed loss at f = 0.1",
+  "primary_rule": "Phase-7A difference labels with the 0.03 margin (p7e_estimands.e5_label): 'RF loss exceeds CNN loss by more than the margin' if lower 95 % > 0.03; '...; a difference >= 0.03 is not established' if 0 < lower 95 % <= 0.03; 'CNN loss exceeds RF loss' if upper 95 % < 0; else 'no significant difference'; plus 'practically equivalent within +/-0.03' if the 90 % CI is inside (-0.03, 0.03) (researcher 2026-12-24)",
+  "known_before_registration": "f = 0.05: CNN deployed loss 0.011 [0.004, 0.018], RF 0.081 [0.047, 0.113], CNN - RF -0.070 [-0.101, -0.036] (docs/P7C_ADDENDUM.md section 3; verified against results/tables/p7c/contrasts.csv)",
+  "per_model": ["largest tested shift whose deployed loss has a 90 % CI inside (-0.03, 0.03)", "smallest tested shift at which AUROC - phase-free has a 95 % upper bound < 0"],
+  "memory": "each scoring task in a fresh process with the P7C-A3 memory guard (swap growth > 4 GB or available < 6 GB pauses; exit 3 after 10 min); 8 slots"
+ },
+ "E6": {
+  "status": "exploratory, post hoc (the 7C audit values 0.859 and 0.894 were seen before registration); no confirmatory label",
+  "inputs": "frozen 7C log-mel cache (32 Slaney mel bands, 25-900 Hz, 8 ms grid) and each arm's masked labels; Arm-A eligibility",
+  "baselines": {
+   "contrast": "recording value = mean log-mel over the valid selected systole columns minus over the diastole columns (all 32 bands, raw log-mel, no normalisation); patient = mean over eligible recordings; sign fixed positive a priori; nothing fitted",
+   "linear": "per recording the per-phase (S1, systole, diastole) mean log-mel (96 values); patient = [mean, max] over eligible recordings (192); standardised on training patients; L2 logistic regression (lbfgs), C in {0.001, 0.01, 0.1, 1, 10} selected by mean AUROC over the registered inner folds, refitted on the outer training set"
+  },
+  "arms": ["correct phases", "SW_sd and SW_full R1/R2", "family F p = 0.5 R1/R2 (k seeds)", "the E5 deployed shift curve"],
+  "report": "AUROC and paired differences vs RF, CNN and both phase-free models; for every deployed swap arm and every model AUROC and max(AUROC, 1 - AUROC); descriptive comparison of input representation, patient aggregation and window support of RF vs the contrast (the RF is not changed or retuned)",
+  "hyperparameters_note": "the C grid and the contrast definition were set by Claude Code in Part 1 (not decision thresholds); flagged for the researcher"
+ },
+ "gates": {
+  "G-LOCK": "the governing lock is verified by every Phase-7E script before any parameter is read",
+  "G-FROZEN": "every frozen input matches configs/protocol_phase7e_inputs.sha256 and is opened read-only",
+  "G-FOLDS": "folds SHA-256 equals the JSON",
+  "G1": "detectors equal results/logs/e4_models (max |diff| < 1e-8)",
+  "G-LABELS": "rebuilt masked Arm-A labels equal the 7C fold cache lab_A exactly; T_r, Phase-6 offsets and residual agreement equal the Phase-6 shift log (as scripts/p7e_00_design.py)",
+  "G-CODEPATH": "the new shift-arm code, given the Phase-6 f = 0.05 seed strings, rebuilds P6G05k*_stft feature files byte-identical to results/tables/p7/p6_feature_reference.sha256",
+  "G-KEYS": "every arm and seed: 874 patients x 5 repeats with identical keys, subject and y (rowbind)",
+  "G-R2ZERO": "deployed equals retrained at zero shift: R2 with test arm A reproduces R1 Arm A scores and thresholds exactly",
+  "G-REPRO": "deterministic retraining: one new set (P7Ems28k101_stft, repeat 0, fold 0) rerun reproduces scores and thresholds exactly",
+  "G-E5": "E5 at zero shift reproduces the 7C REF scores, and at f = 0.05 the frozen 7C R2_G005 scores, within 1e-6 (rowbind by patient ID and input hash)",
+  "G-FLOOR": "Arm A lower 95 % >= 0.65 (known: 0.757; recorded)"
+ },
+ "compute": {"estimate_table": "results/tables/p7e/compute_estimate.csv", "estimate_hours_excluding_E6_and_analysis": 0.37, "new_R1_WEKA_jobs": 2200, "new_R2_WEKA_jobs": 500, "E5_scoring_tasks": 125},
+ "part1_outputs": {
+  "design_script": "scripts/p7e_00_design.py",
+  "design_log": "results/logs/p7e_design.log",
+  "design_tables": "results/tables/p7e/design_{rows.csv.gz,coverage,overlap,hr_tertiles,hr_patients}.csv, design_summary.json",
+  "compute_script": "scripts/p7e_00_compute_estimate.py",
+  "manifest_script": "scripts/p7e_00_manifest.py"
+ },
+ "lock_files": [
+  "docs/PROTOCOL_PHASE7E.md",
+  "configs/protocol_phase7e.json",
+  "configs/protocol_phase7e_inputs.sha256",
+  "src/ec418/evaluation/p7e_estimands.py",
+  "tests/test_p7e_protocol.py"
+ ]
+}

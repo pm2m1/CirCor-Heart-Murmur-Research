@@ -1,0 +1,23 @@
+p7e_gate_r1: WEKA 48 jobs in 3 s
+           set clf  repeat  fold  n_new  n_ref  identical  max_abs_score_diff
+P6G05k101_stft  RF       0     0    175    175       True                 0.0
+P6G05k101_stft SMO       0     0    175    175       True                 0.0
+P6G05k202_stft  RF       1     1    175    175       True                 0.0
+P6G05k202_stft SMO       1     1    175    175       True                 0.0
+P6G05k303_stft  RF       2     2    175    175       True                 0.0
+P6G05k303_stft SMO       2     2    175    175       True                 0.0
+P6G05k404_stft  RF       3     3    175    175       True                 0.0
+P6G05k404_stft SMO       3     3    175    175       True                 0.0
+P6G05k505_stft  RF       4     4    175    175       True                 0.0
+P6G05k505_stft SMO       4     4    175    175       True                 0.0
+P6G40k303_stft  RF       4     0    174    174       True                 0.0
+P6G40k303_stft SMO       4     0    174    174       True                 0.0
+p7e_gate_r2zero: WEKA 25 jobs in 3 s
+G-R2ZERO: 25/25 folds identical
+G-CODEPATH parts 2-3 passed; G-R2ZERO passed
+p7e_r1: WEKA 2300 jobs in 166 s
+saved R1 (100510, 10)
+p7e_repro: WEKA 4 jobs in 1 s
+G-REPRO passed
+p7e_r2: WEKA 500 jobs in 33 s
+saved R2 (87400, 12)
