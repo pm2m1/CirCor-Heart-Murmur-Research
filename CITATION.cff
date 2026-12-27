@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
 type: software
-title: "Cardiac Phase Labels and Heart-Murmur Classifiers on CirCor: EMBC 2027 Paper and EC418 Research Project"
-abstract: "Pre-registered, patient-independent study of heart-murmur detection on the PhysioNet CirCor DigiScope v1.0.3 dataset (874 patients, subject-grouped cross-validation). Phases 4 to 7 and the EMBC 2027 paper (paper_embc/) measure how a random forest, a CNN and an exploratory linear model respond when their cardiac phase labels change after training: consistent and mixed phase exchanges, timing shifts and a replacement LR-HSMM segmenter trained on PhysioNet/CinC 2016, each with and without retraining and against phase-free models. Phases 1 to 3 are the earlier EC418 course project: wavelet-packet, Fourier (STFT) and wavelet-scattering features with cardiac-cycle timing controls, automatic segmentation, shortcut-learning controls and an external test on ZCHSound. National Institute of Technology Warangal."
+title: "Heart Murmur Detection Under Segmentation Change"
+abstract: "Pre-registered, patient-independent study of heart-murmur detection on the PhysioNet CirCor DigiScope v1.0.3 dataset (874 patients, subject-grouped cross-validation). The current work (Phases 4 to 7, paper in paper_embc/) measures how a random forest, a CNN and an exploratory linear model respond when their cardiac phase labels change after training: consistent and mixed phase exchanges, timing shifts and a replacement LR-HSMM segmenter trained on PhysioNet/CinC 2016, each with and without retraining and against phase-free models. Phases 1 to 3 are the earlier EC418 course project: wavelet-packet, Fourier (STFT) and wavelet-scattering features with cardiac-cycle timing controls, automatic segmentation, shortcut-learning controls and an external test on ZCHSound. National Institute of Technology Warangal."
 authors:
   - family-names: Mishra
     given-names: Parth

@@ -1,7 +1,7 @@
 [project]
 name = "ec418-circor"
 version = "0.1.0"
-description = "EC418: patient-level, leakage-audited wavelet murmur detection on CirCor (WEKA + Python)"
+description = "Heart-murmur classifiers under changed cardiac phase labels, on the CirCor dataset"
 requires-python = ">=3.11"
 dependencies = [
   "numpy", "scipy", "pandas", "pywavelets", "scikit-learn", "matplotlib",

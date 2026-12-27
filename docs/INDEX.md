@@ -4,6 +4,8 @@ The study ran in phases on 2026-10-27/29. Each phase was pre-registered before i
 
 ## Research overview
 - [`../README.md`](../README.md) — project overview, key results, installation, reproduction summary.
+- [`EXPERIMENTS.md`](EXPERIMENTS.md) — Phases 5 to 7 and the paper: protocol, results and tag of every experiment.
+- [`COURSE_PROJECT.md`](COURSE_PROJECT.md) — *historical*: the original README of the EC418 course project (Phases 1 to 3).
 - [`INTERPRETATION_GUIDE.md`](INTERPRETATION_GUIDE.md) — which conclusions the results support and which they do not.
 - [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md) — final Phase 1–2 results, every hypothesis, decomposition, design timeline.
 - [`P3_RESULTS.md`](P3_RESULTS.md) — Phase 3: scattering (G4), external test on ZCHSound (G1a), shortcut-free E4q (G2), conditioning gaps (G3a).
