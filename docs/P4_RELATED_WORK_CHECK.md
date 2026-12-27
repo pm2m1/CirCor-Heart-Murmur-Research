@@ -84,6 +84,6 @@ text (8 pages).
    CinC 2016 and Yaseen 2018. The report cites them.
 2. Author decision (2026-10-29): the allowed claim is "to our knowledge the first evaluation of CirCor-trained murmur models on
    ZCHSound, an independent paediatric CHD cohort, with a pre-registered physiology (subtype-ordering) check", and only if
-   the pending G3b full-text checks find no other CirCor → ZCHSound evaluation (see `docs/P4_FRAMING.md`).
+   the pending G3b full-text checks find no other CirCor → ZCHSound evaluation.
 3. Ladislaus et al. 2026 are cited next to the oracle-conditioning message as related work on evaluation choices. No claim of
    novelty is made for patient-level folds or leakage checks.
