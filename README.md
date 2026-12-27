@@ -43,6 +43,13 @@ sh paper_embc/build.sh                           # paper_embc/main.pdf
 **Earlier course project.** Phases 1 to 3, described below, are the earlier EC418 course project; the sections below are
 kept as they were.
 
+**Also on `main` (course project documents, kept in this merge).** Start with [`docs/INDEX.md`](docs/INDEX.md) (all
+documents, in order), [`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md), [`docs/INTERPRETATION_GUIDE.md`](docs/INTERPRETATION_GUIDE.md)
+and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); errata in [`docs/ERRATA_PHASE2.md`](docs/ERRATA_PHASE2.md).
+The WEKA 3.9.7 JARs are no longer tracked in Git: install them with `.venv/bin/python scripts/install_weka_jars.py`
+(see [`tools/WEKA_DEPENDENCIES.md`](tools/WEKA_DEPENDENCIES.md)). This replaces the note in Setup below that the JARs are
+committed in `tools/`. Citation: [`CITATION.cff`](CITATION.cff); third-party notices: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
 ---
 
 # EC418 — Patient-level, leakage-audited wavelet murmur detection on CirCor (WEKA + Python)

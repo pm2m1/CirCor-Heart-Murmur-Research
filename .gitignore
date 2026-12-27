@@ -29,3 +29,12 @@ paper_embc/*.bbl
 paper_embc/*.blg
 paper_embc/*.log
 paper_embc/*.out
+
+# Coursework submission artifacts (maintained locally)
+submission/
+report/EC418_report.pdf
+report/EC418_report.tex
+report/EC418_slides.pptx
+
+# Java dependencies obtained separately for local WEKA execution
+tools/*.jar
