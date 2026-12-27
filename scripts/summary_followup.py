@@ -1,4 +1,4 @@
-"""Paired differences that exist in no committed table (paper_numbers_missing items 1-6), computed AFTER the Phase-7E
+"""Paired differences that exist in no committed table (numbers_missing items 1-6), computed AFTER the Phase-7E
 results from committed predictions with the registered bootstrap. Descriptive (RF / CNN) or exploratory (linear model,
 contrast); no verdict.
 
@@ -9,9 +9,9 @@ percentile CIs. The resamples depend only on the subject rows, so they equal tho
 Check 1 (reproduction): every committed E5 CNN loss, E6 baseline row and CNN / E6 deployed-arm AUROC is recomputed and
 must match the committed table within 1e-9, else RuntimeError.
 Check 2 (audit): every quantity that docs/P7E_AUDIT.md reports is compared with it (point and CI bounds); any difference
-> 0.002 -> RuntimeError (results are still written, for inspection, to results/paper/paper_extra_vs_audit.csv).
-Outputs: results/paper/paper_extra.csv, results/paper/paper_extra_vs_audit.csv.
-usage: .venv/bin/python scripts/paper_extra.py
+> 0.002 -> RuntimeError (results are still written, for inspection, to results/summary/followup_vs_audit.csv).
+Outputs: results/summary/followup.csv, results/summary/followup_vs_audit.csv.
+usage: .venv/bin/python scripts/summary_followup.py
 """
 import os
 import re
@@ -27,7 +27,7 @@ import p7e_common as C  # verifies the A1 lock and the folds file on import (rea
 from ec418.evaluation.metrics import subject_bootstrap
 from ec418.evaluation.p7_estimands import percentile_ci
 
-OUT = "results/paper"
+OUT = "results/summary"
 NB, BSEED = C.CFG["bootstrap"]["n_boot"], C.CFG["bootstrap"]["seed"]
 if (NB, BSEED) != (2000, 2):
     raise RuntimeError(f"registered bootstrap is not 2,000 / seed 2: {NB}, {BSEED}")
@@ -281,12 +281,12 @@ EX = pd.DataFrame(extra)
 EX["abs_diff"] = (EX.computed - EX.audit).abs()
 CMP = pd.concat([CMP, EX], ignore_index=True).rename(columns={"audit": "reference"})
 os.makedirs(OUT, exist_ok=True)
-CMP.to_csv(f"{OUT}/paper_extra_vs_audit.csv", index=False, lineterminator="\n", float_format="%.17g")
+CMP.to_csv(f"{OUT}/followup_vs_audit.csv", index=False, lineterminator="\n", float_format="%.17g")
 NEW[["id", "item", "status", "definition", "estimate", "lo95", "hi95", "lo90", "hi90"]].to_csv(
-    f"{OUT}/paper_extra.csv", index=False, lineterminator="\n", float_format="%.17g")
+    f"{OUT}/followup.csv", index=False, lineterminator="\n", float_format="%.17g")
 worst = CMP.abs_diff.max()
 print(f"check 2: {len(CMP)} comparisons ({CMP.id.nunique()} quantities), max |diff| {worst:.4f}", flush=True)
 if not worst <= TOL_AUDIT:
     print(CMP[CMP.abs_diff > TOL_AUDIT].to_string())
     raise RuntimeError(f"check 2 failed: difference > {TOL_AUDIT} from the audit / committed reference")
-print(f"{len(NEW)} quantities -> {OUT}/paper_extra.csv; comparison -> {OUT}/paper_extra_vs_audit.csv")
+print(f"{len(NEW)} quantities -> {OUT}/followup.csv; comparison -> {OUT}/followup_vs_audit.csv")

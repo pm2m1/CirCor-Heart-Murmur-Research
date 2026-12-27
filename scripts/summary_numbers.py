@@ -1,31 +1,31 @@
-"""Paper numbers for the CinC paper: one row per number, read from committed outputs only (never recomputed).
+"""Summary numbers: one row per number, read from committed outputs only (never recomputed).
 
 Every number is located by (source_file, source_key) and copied as written in the source (CSV cells are read as text
-and parsed with float()). Key grammar (also used by tests/test_paper_numbers.py, which re-reads every source):
+and parsed with float()). Key grammar (also used by tests/test_summary_numbers.py, which re-reads every source):
   CSV : "<col>=<text> && <col>=<text> :: <value col>[|<low col>|<high col>]"   (exactly one row must match)
   JSON: "json:<dotted.path>[|<dotted.path low>|<dotted.path high>]"         (list items by integer index)
   text: "re:<regular expression with one group, or three: value, low, high>"  (exactly one match; "−" read as "-")
-Numbers that exist in no committed output are listed in results/paper/paper_numbers_missing.csv, not computed here.
+Numbers that exist in no committed output are listed in results/summary/numbers_missing.csv, not computed here.
 Phase 7D-1 numbers that exist only in the audit (docs/P7D1_AUDIT.md, post hoc) are read from its text as printed and are not
 recomputed; their status is "post hoc (audit)".
-Exception: rows from results/paper/paper_extra.csv (scripts/paper_extra.py) were computed after the results from committed
+Exception: rows from results/summary/followup.csv (scripts/summary_followup.py) were computed after the results from committed
 predictions with the registered bootstrap; their status says so and their phase_tag is "none".
-Outputs: results/paper/paper_numbers.csv, results/paper/paper_numbers_missing.csv.
-usage: .venv/bin/python scripts/paper_numbers.py
+Outputs: results/summary/numbers.csv, results/summary/numbers_missing.csv.
+usage: .venv/bin/python scripts/summary_numbers.py
 """
 import csv
 import json
 import os
 import re
 
-OUT = "results/paper"
+OUT = "results/summary"
 COLS = ["id", "value", "CI_low", "CI_high", "CI_level", "unit", "description", "status", "source_file", "source_key", "phase_tag"]
 TAGS = [("results/tables/p7d/agreement", "protocol-phase7d1-prereg"), ("results/tables/p7d/disagreement_bands.csv", "protocol-phase7d1-prereg"),
         ("results/tables/p7d/evaluation_sets.csv", "protocol-phase7d1-prereg"), ("results/tables/p7d/forecast.csv", "protocol-phase7d1-prereg"),
         ("results/tables/p7d/a1_", "protocol-phase7d1-prereg-a1"), ("results/tables/p7d/", "phase7d1-results"), ("docs/P7D1_AUDIT.md", "phase7d1-closed"),
         ("results/tables/p6/", "phase6-results"), ("results/tables/p7/", "phase7a-results"), ("results/tables/p7b/", "phase7b-results"),
         ("results/p7b_diagnostics/", "phase7b-closed"), ("results/tables/p7c/", "phase7c-results"), ("results/tables/p7e/", "phase7e-results"),
-        ("configs/protocol_phase7e.json", "protocol-phase7e-prereg"), ("results/paper/paper_extra.csv", "none: computed after results (paper-cinc)")]
+        ("configs/protocol_phase7e.json", "protocol-phase7e-prereg"), ("results/summary/followup.csv", "none: computed after results")]
 
 
 def phase_tag(path):
@@ -379,8 +379,8 @@ for id_, key, u, d, lvl in [
         ("p7d_audit_cnn_share_le0", r"re:^(\d\.\d+) % of the registered resamples give a loss", "percent of resamples", "post hoc: registered resamples with CNN loss <= 0", None)]:
     add(id_, AUD, key, u, "Phase 7D-1 audit, " + d + " (as printed in docs/P7D1_AUDIT.md)", "post hoc (audit)", lvl)
 
-# ------------------------------------------------------------------ computed after results (scripts/paper_extra.py; missing items 1-6)
-PX = OUT + "/paper_extra.csv"
+# ------------------------------------------------------------------ computed after results (scripts/summary_followup.py; missing items 1-6)
+PX = OUT + "/followup.csv"
 for row in _csv_rows(PX):
     unit = "AUROC difference" if ("minus" in row["id"] or "flipped" in row["id"]) else "AUROC loss"
     add(row["id"], PX, f"id={row['id']} :: estimate|lo95|hi95", unit, row["definition"], row["status"], 95)
@@ -392,12 +392,12 @@ os.makedirs(OUT, exist_ok=True)
 ids = [r["id"] for r in ROWS]
 if len(ids) != len(set(ids)):
     raise RuntimeError("duplicate id: " + str([i for i in ids if ids.count(i) > 1][:5]))
-with open(f"{OUT}/paper_numbers.csv", "w", newline="") as fh:
+with open(f"{OUT}/numbers.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, COLS, lineterminator="\n")
     w.writeheader()
     w.writerows(ROWS)
-with open(f"{OUT}/paper_numbers_missing.csv", "w", newline="") as fh:
+with open(f"{OUT}/numbers_missing.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, ["id", "description", "available_only_in"], lineterminator="\n")
     w.writeheader()
     w.writerows(MISSING)
-print(f"{len(ROWS)} numbers -> {OUT}/paper_numbers.csv; {len(MISSING)} missing -> {OUT}/paper_numbers_missing.csv")
+print(f"{len(ROWS)} numbers -> {OUT}/numbers.csv; {len(MISSING)} missing -> {OUT}/numbers_missing.csv")

@@ -1,18 +1,16 @@
-"""Candidate CinC figures, drawn only from results/paper/paper_numbers.csv (itself read from committed outputs).
+"""Summary figures, drawn only from results/summary/numbers.csv (itself read from committed outputs).
 
 fig_shift_curves : AUROC of the not retrained models vs realised shift (median ms) for RF, CNN and linear, with 95 % CIs,
                    the original-label AUROC at 0 ms and the RF / CNN phase-free lines.
 fig_swap_losses  : retrained vs deployed AUROC loss (95 % CI) by swap type (SW_sd, SW_full, F p=0.5) for RF and CNN.
-                   The CNN F p=0.5 losses (tick marked *) were computed after the results (scripts/paper_extra.py).
+                   The CNN F p=0.5 losses (tick marked *) were computed after the results (scripts/summary_followup.py).
 fig_real_segmenter: Phase 7D-1 AUROC loss (original - new labels, 95 % CI) for RF and CNN: all patients (co-primary; its
                    registered 97.5 % CI is in the text), heart rate <= 125 bpm and > 125 bpm (A1 secondary), and the expert
                    labels (another support: 838 patients). n = patients with a murmur. Caption must carry the heart-rate and
                    few-patients qualifier of docs/P7D1_ADDENDUM.md section 1.
-fig_shift_curves and fig_real_segmenter are drawn at the CinC column width (232.957 TeX pt), so that no text is scaled in the paper;
-all their text is 9 pt. fig_swap_losses (3.35 in) is not in the paper. Outputs: results/paper/fig_*.pdf and .png (PDF without creation date).
-draw_shift_curves() and draw_real_segmenter() take width, height and font size, so that scripts/paper_embc_figures.py can draw the
-same figures at another size; importing this file draws nothing.
-usage: .venv/bin/python scripts/paper_figures.py
+Outputs: results/summary/fig_*.pdf and .png (PDF without creation date). draw_shift_curves() and draw_real_segmenter() take width,
+height and font size, so the same figures can be drawn at another size; importing this file draws nothing.
+usage: .venv/bin/python scripts/summary_figures.py
 """
 import csv
 
@@ -21,34 +19,34 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-OUT = "results/paper"
+OUT = "results/summary"
 W = 3.35
 WC = 232.957 / 72.27  # \columnwidth of cinc.cls, inches
 FS = 9
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.2,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "lines.linewidth": 1.2,
-                     "pdf.fonttype": 42, "font.family": "DejaVu Sans", "svg.hashsalt": "paper"})
+                     "pdf.fonttype": 42, "font.family": "DejaVu Sans", "svg.hashsalt": "summary"})
 BASE = dict(plt.rcParams)
 
 
-def paper_rc(fs=FS):
+def compact_rc(fs=FS):
     return {"font.size": fs, "axes.labelsize": fs, "xtick.labelsize": fs, "ytick.labelsize": fs, "legend.fontsize": fs,
             "font.family": "STIXGeneral", "mathtext.fontset": "stix"}
 
 
-PAPER = paper_rc()
+COMPACT = compact_rc()
 # Okabe-Ito (colour-blind safe); every model also has its own marker
 COL = {"RF": "#E69F00", "CNN": "#0072B2", "linear": "#009E73"}
 MRK = {"RF": "o", "CNN": "s", "linear": "^"}
 NAME = {"RF": "RF", "CNN": "CNN", "linear": "Linear (exploratory)"}
 
-with open(f"{OUT}/paper_numbers.csv", newline="") as fh:
+with open(f"{OUT}/numbers.csv", newline="") as fh:
     NUM = {r["id"]: r for r in csv.DictReader(fh)}
 
 
 def g(i):
     if i not in NUM:
-        raise RuntimeError(f"paper number {i} missing")
+        raise RuntimeError(f"summary number {i} missing")
     r = NUM[i]
     v = float(r["value"])
     return v, (float(r["CI_low"]) if r["CI_low"] else None), (float(r["CI_high"]) if r["CI_high"] else None)
@@ -77,7 +75,7 @@ def dep_id(m, lev):
 def draw_shift_curves(width=WC, height=3.1, fs=FS):
     xs = [0.0] + [g(f"realised_ms_{a}")[0] for a, _ in LEV]
 
-    plt.rcParams.update(paper_rc(fs))
+    plt.rcParams.update(compact_rc(fs))
     fig, ax = plt.subplots(figsize=(width, height))
     ax.axhline(0.5, color="#888888", lw=0.6, ls=":", zorder=0)
     ax.text(286, 0.505, "chance", color="#666666", ha="right", va="bottom")
@@ -113,7 +111,7 @@ RMRK = {"retrained": "o", "deployed": "s"}
 
 
 def draw_swap_losses():
-    plt.rcParams.update({k: BASE[k] for k in PAPER})
+    plt.rcParams.update({k: BASE[k] for k in COMPACT})
     fig, axes = plt.subplots(1, 2, figsize=(W, 1.95), sharey=True)
     for ax, m in zip(axes, ["RF", "CNN"]):
         for j, (lab, key) in enumerate(SW):
@@ -144,7 +142,7 @@ GRP = [("All\npatients", "p7d_cs_set_present", "p7d_loss_{m}_95"), ("Up to\n125 
 
 
 def draw_real_segmenter(width=WC, height=2.9, fs=FS):
-    plt.rcParams.update(paper_rc(fs))
+    plt.rcParams.update(compact_rc(fs))
     fig, ax = plt.subplots(figsize=(width, height))
     ax.axhline(0, color="#888888", lw=0.6, zorder=0)
     ax.axhline(0.03, color="#888888", lw=0.6, ls=(0, (3, 2)), zorder=0)
@@ -169,7 +167,7 @@ def main():
     save(draw_shift_curves(), "fig_shift_curves")
     save(draw_swap_losses(), "fig_swap_losses")
     save(draw_real_segmenter(), "fig_real_segmenter")
-    print("figures -> results/paper/fig_shift_curves.{pdf,png}, fig_swap_losses.{pdf,png}, fig_real_segmenter.{pdf,png}")
+    print("figures -> results/summary/fig_shift_curves.{pdf,png}, fig_swap_losses.{pdf,png}, fig_real_segmenter.{pdf,png}")
 
 
 if __name__ == "__main__":

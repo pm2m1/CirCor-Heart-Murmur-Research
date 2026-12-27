@@ -44,7 +44,7 @@ forest and a CNN lose, with and without retraining.
   <img src="docs/assets/shift_curves.png" width="560" alt="AUROC of the RF, CNN and linear model, not retrained, as the phase labels are shifted by up to half a cardiac cycle. The CNN and linear model fall below chance; the RF does not.">
 </p>
 
-Confidence intervals and the source of every number: [`results/paper/paper_numbers.csv`](results/paper/paper_numbers.csv).
+Confidence intervals and the source of every number: [`results/summary/numbers.csv`](results/summary/numbers.csv).
 
 ## Architecture
 
@@ -121,7 +121,7 @@ script (Phases 5 to 7). The CNN environment is in [`configs/environment_deep.txt
 src/ec418/    library code             configs/      locked protocols and folds
 scripts/      experiment runners       results/      predictions, tables, figures, logs
 tests/        test suite               docs/         protocols, results, audits
-examples/     small runnable demo      paper_embc/   manuscript source
+examples/     small runnable demo      weka_demo/    WEKA command-line demo
 ```
 
 ## Limitations
@@ -135,11 +135,11 @@ examples/     small runnable demo      paper_embc/   manuscript source
 
 ## More
 
-- **Paper:** manuscript source in [`paper_embc/`](paper_embc), experiments in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md)
+- **Experiments:** [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md)
 - **All documents:** [`docs/INDEX.md`](docs/INDEX.md)
 - **Origin:** started as a course project at NIT Warangal ([`docs/COURSE_PROJECT.md`](docs/COURSE_PROJECT.md)), then continued
   independently
-- **AI use:** Claude Code was used to write and run the analysis code ([details](paper_embc/AI_USE.md))
+- **AI use:** Claude Code was used to write and run the analysis code
 - **Cite:** [`CITATION.cff`](CITATION.cff)
 - **Data:** [CirCor DigiScope v1.0.3](https://doi.org/10.13026/tshs-mw03) (Oliveira et al.), used under ODC-By 1.0
 

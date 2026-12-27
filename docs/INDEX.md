@@ -4,7 +4,7 @@ The study ran in phases on 2026-10-27/29. Each phase was pre-registered before i
 
 ## Research overview
 - [`../README.md`](../README.md) — project overview, key results, installation, reproduction summary.
-- [`EXPERIMENTS.md`](EXPERIMENTS.md) — Phases 5 to 7 and the paper: protocol, results and tag of every experiment.
+- [`EXPERIMENTS.md`](EXPERIMENTS.md) — Phases 5 to 7: protocol, results and tag of every experiment.
 - [`COURSE_PROJECT.md`](COURSE_PROJECT.md) — *historical*: the original README of the EC418 course project (Phases 1 to 3).
 - [`INTERPRETATION_GUIDE.md`](INTERPRETATION_GUIDE.md) — which conclusions the results support and which they do not.
 - [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md) — final Phase 1–2 results, every hypothesis, decomposition, design timeline.
@@ -47,7 +47,6 @@ The study ran in phases on 2026-10-27/29. Each phase was pre-registered before i
 ## Write-up and literature research
 - [`P4_CASE_STUDY.md`](P4_CASE_STUDY.md) — two 2024–26 papers that use expert segmentation on test data, and why their numbers are not on our scale.
 - [`P4_RELATED_WORK_CHECK.md`](P4_RELATED_WORK_CHECK.md) — Kutlu & Çolak 2026, Ladislaus et al. 2026.
-- [`P4_FRAMING.md`](P4_FRAMING.md), [`P4_TITLE.md`](P4_TITLE.md) — *historical* research-framing and title decisions.
 - [`../references/g3b/`](../references/g3b/) — literature search, deduplication and screening records (documentation only; amendment A3).
 
 ## Reproduction and tooling
