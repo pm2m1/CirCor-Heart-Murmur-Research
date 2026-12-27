@@ -146,5 +146,4 @@ examples/     small runnable demo      weka_demo/    WEKA command-line demo
 **License.** My code is under [GPL-3.0-or-later](LICENSE). Third-party files keep their own licences
 ([list](THIRD_PARTY_NOTICES.md)). The datasets, data derived from them and the material in `references/` aren't covered.
 
-**Author.** Parth Mishra, final-year ECE student, NIT Warangal · [GitHub](https://github.com/pm2m1) ·
-[mishraparth787@gmail.com](mailto:mishraparth787@gmail.com)
+**Author.** Parth Mishra
