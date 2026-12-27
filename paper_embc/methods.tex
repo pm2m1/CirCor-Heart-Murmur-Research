@@ -19,7 +19,7 @@ As shown in Fig.~\ref{fig:design}, retrained models were trained and tested usin
 
 \subsection{Evaluation}
 We performed five-fold cross-validation five times, keeping all visits from each individual together and balancing murmur status across folds. Classification thresholds and early stopping were determined using the inner folds only, and the CNN was trained with five random seeds.
-Two thresholds were selected using the inner folds, one targeting at least 80\% specificity and the other maximising the weighted accuracy of the 2022 PhysioNet Challenge, and both remained fixed during test-time label changes, while no threshold was selected for the Linear model.
+Two thresholds were selected using the inner folds, one targeting at least 80\% specificity and the other maximising a two-class version of the 2022 PhysioNet Challenge weighted accuracy, and both remained fixed during test-time label changes, while no threshold was selected for the Linear model.
 
 Our primary performance metric was the patient-level area under the receiver operating characteristic curve (AUROC). We defined loss as the AUROC obtained with the original labels minus that obtained with the modified labels.
 Patient scores were averaged across the five repeats before calculating AUROC, with AUROC values then averaged across the five CNN training seeds and, where applicable, across the random label seeds; each CNN training seed was paired with one label seed.

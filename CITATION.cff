@@ -1,13 +1,14 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite it as below. No licence has been chosen yet (see docs/LICENSING_DECISION_REQUIRED.md)."
+message: "If you use this repository, please cite it as below."
 type: software
-title: "Cardiac-Cycle Timing and Wavelet–Fourier Features for Patient-Independent Heart-Murmur Screening"
-abstract: "Pre-registered, patient-independent comparison of wavelet-packet, Fourier (STFT) and wavelet-scattering features for heart-murmur detection on the PhysioNet CirCor DigiScope v1.0.3 dataset, with cardiac-cycle timing controls, automatic segmentation, shortcut-learning controls and an external test on ZCHSound. EC418 course project, National Institute of Technology Warangal."
+title: "Cardiac Phase Labels and Heart-Murmur Classifiers on CirCor: EMBC 2027 Paper and EC418 Research Project"
+abstract: "Pre-registered, patient-independent study of heart-murmur detection on the PhysioNet CirCor DigiScope v1.0.3 dataset (874 patients, subject-grouped cross-validation). Phases 4 to 7 and the EMBC 2027 paper (paper_embc/) measure how a random forest, a CNN and an exploratory linear model respond when their cardiac phase labels change after training: consistent and mixed phase exchanges, timing shifts and a replacement LR-HSMM segmenter trained on PhysioNet/CinC 2016, each with and without retraining and against phase-free models. Phases 1 to 3 are the earlier EC418 course project: wavelet-packet, Fourier (STFT) and wavelet-scattering features with cardiac-cycle timing controls, automatic segmentation, shortcut-learning controls and an external test on ZCHSound. National Institute of Technology Warangal."
 authors:
   - family-names: Mishra
     given-names: Parth
     affiliation: "National Institute of Technology Warangal"
-repository-code: "https://github.com/pm2m1/ec418-circor-research"
+repository-code: "https://github.com/pm2m1/CirCor-Heart-Murmur-Research"
+license: GPL-3.0-or-later
 keywords:
   - phonocardiogram
   - heart murmur

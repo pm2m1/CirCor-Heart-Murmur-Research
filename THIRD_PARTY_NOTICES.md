@@ -2,8 +2,9 @@
 
 Components in this repository that are not the author's own work, with the licence **as verified in the files** (or
 marked as not verified), what is redistributed, and the obligations that follow. This is an inventory, not legal advice;
-items under "Open questions" are unresolved. The project's own licence is not yet chosen: see
-[`docs/LICENSING_DECISION_REQUIRED.md`](docs/LICENSING_DECISION_REQUIRED.md).
+items under "Open questions" are unresolved. The project's own code is licensed under GPL-3.0-or-later
+([`LICENSE`](LICENSE); decision recorded on 2026-12-27 in [`docs/LICENSING_DECISION_REQUIRED.md`](docs/LICENSING_DECISION_REQUIRED.md)); that licence
+does not cover the components below, except where a row says so.
 
 | Component | Path | Source / version | Copyright holder | Licence (verification) | Redistributed? | Obligations |
 |---|---|---|---|---|---|---|
@@ -11,7 +12,7 @@ items under "Open questions" are unresolved. The project's own licence is not ye
 | Matrix Toolkits Java (MTJ) | `tools/mtj.jar` (local-only) | Version 1.0.4 (embedded Maven POM); python-weka-wrapper3 0.3.3 | MTJ authors | GNU LGPL (POM does not specify version; upstream terms must be verified) | Not in current Git tree; distributed historically | Preserve upstream LGPL notices and compliance for previous distributions. |
 | netlib-java core | `tools/core.jar` (local-only) | Version 1.1.2 (embedded Maven POM) | netlib-java authors | BSD-style upstream; exact bundled-file notice to be confirmed | Not in current Git tree; distributed historically | Preserve applicable upstream copyright and licence notices for historical distributions. |
 | ARPACK (F2J build) | `tools/arpack_combined.jar` (local-only) | F2J/ARPACK JAR from python-weka-wrapper3 0.3.3 | ARPACK/netlib authors | Precise bundled-file licence unverified | Not in current Git tree; distributed historically | Identify the original licence/notice if redistributing this binary again; historical compliance is separate. |
-| WekaBatchRunner | `src/ec418/weka/WekaBatchRunner.java`, `tools/build/` | written for this project; links against WEKA | the author | project code (see licensing decision); a program that links GPL-3.0 WEKA is likely subject to GPL-3.0 when distributed | yes | see decision document. |
+| WekaBatchRunner | `src/ec418/weka/WekaBatchRunner.java`, `tools/build/` | written for this project; links against WEKA | the author | GPL-3.0-or-later (project code, `LICENSE`); links against GPL-3.0 WEKA | yes | distribute with the GPL-3.0 licence text. |
 | Springer LR-HSMM segmentation, Python port | `src/ec418/segmentation/lr_hsmm.py` | port of PhysioNet "hss" v1.0 MATLAB/C reference code (DOI 10.13026/vnt9-kf93); Springer, Tarassenko & Clifford, IEEE TBME 2016 | original: D. Springer and co-authors; port: the author | GPL-3.0 (reference code GPL-3.0 per `docs/E1b_RESULTS.md`; the file declares the port GPL-3.0) | yes, source | derivative of GPL-3.0 code: distribute under GPL-3.0 with licence text and attribution. |
 | Baseline repository snapshot | `references/baseline_repo/` | github.com/chihoon1/Murmur, commit `56b9846` | Chihoon Lee (2023) | MIT (`references/baseline_repo/LICENSE`) | yes, source + feature CSVs | keep the MIT notice. The shipped `case_features/`, `control_features/` are derived from CirCor data, which is ODC-By (row below); the MIT notice does not change the data licence. |
 | Baseline DWT port | `src/ec418/wavelets/dwtr_port.py` | NumPy port of `references/baseline_repo/MatlabFunctions/dwtr.m` | the `dwtr.m` file has **no author or licence header**; distributed in the MIT repository above | MIT via the baseline repository (origin of `dwtr.m` not established) | yes, source | keep MIT notice; see open questions. |
@@ -24,8 +25,8 @@ items under "Open questions" are unresolved. The project's own licence is not ye
 ## Open questions (not resolved here)
 1. **Previously tracked binary dependencies:** WEKA, MTJ, netlib-core and ARPACK JARs were removed from the current Git tree but remain accessible through historical commits. Reproduction now uses a pinned source archive and SHA-256 verification (`tools/WEKA_DEPENDENCIES.md`). Historical licence/source obligations should still be reviewed; the full GPL-3.0 text must accompany any GPL-derived source distributed under it.
 
-2. **GPL-3.0 reach:** `lr_hsmm.py` is a GPL-3.0 derivative and `WekaBatchRunner.java` links WEKA. Whether the whole project
-   must be distributed under GPL-3.0, or only these files, is a decision for the owner (see the decision document).
+2. **GPL-3.0 reach (resolved 2026-12-27):** `lr_hsmm.py` is a GPL-3.0 derivative and `WekaBatchRunner.java` links WEKA. The
+   owner licensed all of the project's own code under GPL-3.0-or-later (`LICENSE`), so the question no longer arises.
 3. **Origin of `dwtr.m`:** it may come from an earlier wavelet toolbox rather than from the baseline authors; if so, its
    original licence governs `dwtr_port.py`.
 4. **Derived data:** per-patient features and predictions derived from CirCor (ODC-By) and ZCHSound (CC BY 4.0) are
