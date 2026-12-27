@@ -1,5 +1,5 @@
 % EMBC 2027 paper. Template: IEEEtran V1.8b, conference mode, US letter (get_ieee_template.sh). Build: build.sh.
-% Check: .venv/bin/python scripts/check_paper_embc.py [--final]. Every sentence of the paper is written by the author.
+% Check: .venv/bin/python scripts/check_paper_embc.py [--final]. Who wrote what is recorded in AI_USE.md.
 % Pages 1-4: everything except the acknowledgement and the references; \clearpage puts those two alone on page 5.
 \documentclass[conference,letterpaper]{IEEEtran}
 \usepackage{graphicx}
@@ -48,7 +48,7 @@ mishraparth787@gmail.com}}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_real_segmenter}
-\caption{AUROC losses without retraining after segmenter replacement and, on the right, with expert-reviewed labels. Error bars show 95\% confidence intervals (97.5\% intervals for all patients are given in the text), and the dashed line indicates the practical equivalence margin of 0.03. Here, n denotes the number of patients with murmurs, and results above 125\,bpm should be interpreted cautiously because this group contained only 24 such patients.}
+\caption{AUROC losses without retraining after segmenter replacement and, on the right, with expert-reviewed labels. Error bars show 95\% confidence intervals (97.5\% intervals for all patients are given in the text), and the dashed line indicates the practical equivalence margin of 0.03. Here, n denotes the number of patients with murmurs.}
 \label{fig:real}
 \end{figure}
 
